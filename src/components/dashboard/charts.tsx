@@ -151,7 +151,7 @@ export function DepartmentChart() {
               fontSize: "13px",
               boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
             }}
-            formatter={(value: number) => [`${value}%`, "Placed"]}
+            formatter={(value) => [`${value}%`, "Placed"]}
           />
           <Bar dataKey="placements" fill="#171717" radius={[8, 8, 0, 0]} />
         </BarChart>
