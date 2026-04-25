@@ -6,10 +6,12 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useActionState } from "react";
+import { loginAdmin } from "@/modules/auth/auth.controller";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const [state, formAction, isPending] = useActionState(loginAdmin, undefined);
 
   return (
     <div className="min-h-screen flex">
@@ -132,13 +134,20 @@ export default function LoginPage() {
           </div>
 
           {/* Email/Password Form */}
-          <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+          <form className="space-y-4" action={formAction}>
+            {state?.error && (
+              <div className="p-3 bg-red-50 border border-red-200 text-red-600 rounded-xl text-[13px] font-medium">
+                {state.error}
+              </div>
+            )}
             <div>
               <label className="block text-[13px] font-medium text-neutral-700 mb-1.5">
                 Email
               </label>
               <Input
+                name="email"
                 type="email"
+                required
                 placeholder="you@institution.edu"
                 className="h-11 rounded-xl border-neutral-200 focus:border-neutral-400 text-[14px]"
               />
@@ -157,6 +166,8 @@ export default function LoginPage() {
               </div>
               <div className="relative">
                 <Input
+                  name="password"
+                  required
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••"
                   className="h-11 rounded-xl border-neutral-200 focus:border-neutral-400 text-[14px] pr-10"
@@ -175,12 +186,14 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <Link href="/dashboard">
-              <Button className="w-full h-11 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-[14px] font-medium mt-2">
-                Sign In
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-            </Link>
+            <Button 
+              type="submit" 
+              disabled={isPending}
+              className="w-full h-11 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-[14px] font-medium mt-2"
+            >
+              {isPending ? "Signing In..." : "Sign In"}
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
           </form>
 
           <p className="text-center text-[13px] text-neutral-500 mt-6">
