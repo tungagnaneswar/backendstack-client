@@ -49,7 +49,7 @@ export function CTASection() {
             <Button
               size="lg"
               variant="outline"
-              className="h-14 px-10 text-[16px] font-bold rounded-2xl border-white/20 text-white hover:bg-white/10 hover:border-white/40 transition-all duration-300"
+              className="h-14 px-10 text-[16px] font-bold rounded-2xl bg-transparent border-white/20 text-white hover:bg-white/10 hover:border-white/40 transition-all duration-300"
             >
               Talk to Sales
             </Button>
