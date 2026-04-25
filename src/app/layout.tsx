@@ -1,31 +1,18 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Gnanadhan | AI Platform for Students, Schools & Careers",
   description:
-    "Modern AI-powered platform for education, placements, institutions and growth. Build the future of learning in India.",
+    "Modern AI-powered platform for education, career development, institutions and growth. Build the future of learning in India.",
   keywords: [
     "education",
     "AI",
     "students",
     "schools",
     "colleges",
-    "placements",
+    "careers",
+    "career development",
     "India",
     "EdTech",
     "SaaS",
@@ -34,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Gnanadhan | AI Platform for Students, Schools & Careers",
     description:
-      "Modern AI-powered platform for education, placements, institutions and growth.",
+      "Modern AI-powered platform for education, career development, institutions and growth.",
     type: "website",
     locale: "en_IN",
     siteName: "Gnanadhan",
@@ -43,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Gnanadhan | AI Platform for Students, Schools & Careers",
     description:
-      "Modern AI-powered platform for education, placements, institutions and growth.",
+      "Modern AI-powered platform for education, career development, institutions and growth.",
   },
   robots: {
     index: true,
@@ -57,11 +44,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    // <html lang="en" className="h-full antialiased">
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className="min-h-full flex flex-col font-sans">
+        {children}
+      </body>
     </html>
   );
 }

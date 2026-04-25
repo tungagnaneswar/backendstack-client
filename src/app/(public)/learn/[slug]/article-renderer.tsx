@@ -1,0 +1,592 @@
+"use client";
+
+import { useState, useEffect, useRef, useCallback } from "react";
+import { FadeIn } from "@/components/ui/motion-wrapper";
+import { Badge } from "@/components/ui/badge";
+import {
+  Clock,
+  BookOpen,
+  ChevronUp,
+  Link as LinkIcon,
+  Check,
+  List,
+  User,
+  Calendar,
+} from "lucide-react";
+import type { Article } from "@/content/articles";
+
+// Simple markdown-to-JSX renderer
+function renderMarkdown(content: string) {
+  const lines = content.split("\n");
+  const elements: React.ReactNode[] = [];
+  let i = 0;
+  let key = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    // Code blocks
+    if (line.startsWith("```")) {
+      const lang = line.slice(3).trim();
+      const codeLines: string[] = [];
+      i++;
+      while (i < lines.length && !lines[i].startsWith("```")) {
+        codeLines.push(lines[i]);
+        i++;
+      }
+      i++; // skip closing ```
+      elements.push(
+        <div key={key++} className="my-6 group relative">
+          {lang && (
+            <div className="flex items-center justify-between px-4 py-2.5 bg-neutral-800 border border-neutral-700/50 rounded-t-xl">
+              <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">
+                {lang}
+              </span>
+              <CopyButton text={codeLines.join("\n")} />
+            </div>
+          )}
+          <pre
+            className={`bg-neutral-900 text-neutral-100 p-5 overflow-x-auto text-[13.5px] leading-relaxed font-mono ${
+              lang
+                ? "rounded-b-xl border border-t-0 border-neutral-700/50"
+                : "rounded-xl border border-neutral-700/50"
+            }`}
+          >
+            <code>{codeLines.join("\n")}</code>
+          </pre>
+        </div>
+      );
+      continue;
+    }
+
+    // Empty line
+    if (line.trim() === "") {
+      i++;
+      continue;
+    }
+
+    // H3
+    if (line.startsWith("### ")) {
+      elements.push(
+        <h3
+          key={key++}
+          className="text-[19px] font-bold text-neutral-900 mt-10 mb-4 tracking-tight"
+        >
+          {renderInline(line.slice(4))}
+        </h3>
+      );
+      i++;
+      continue;
+    }
+
+    // H4
+    if (line.startsWith("#### ")) {
+      elements.push(
+        <h4
+          key={key++}
+          className="text-[16px] font-semibold text-neutral-800 mt-8 mb-3"
+        >
+          {renderInline(line.slice(5))}
+        </h4>
+      );
+      i++;
+      continue;
+    }
+
+    // Blockquote
+    if (line.startsWith("> ")) {
+      const quoteLines: string[] = [line.slice(2)];
+      i++;
+      while (i < lines.length && lines[i].startsWith("> ")) {
+        quoteLines.push(lines[i].slice(2));
+        i++;
+      }
+      elements.push(
+        <blockquote
+          key={key++}
+          className="my-6 border-l-[3px] border-neutral-900 bg-neutral-50 pl-5 pr-4 py-4 rounded-r-lg text-[15px] text-neutral-700 leading-relaxed italic"
+        >
+          {renderInline(quoteLines.join(" "))}
+        </blockquote>
+      );
+      continue;
+    }
+
+    // Table
+    if (line.includes("|") && line.trim().startsWith("|")) {
+      const tableLines: string[] = [line];
+      i++;
+      while (i < lines.length && lines[i].includes("|") && lines[i].trim().startsWith("|")) {
+        tableLines.push(lines[i]);
+        i++;
+      }
+      
+      const rows = tableLines
+        .filter((l) => !l.match(/^\|\s*[-:]+/)) // skip separator row
+        .map((l) =>
+          l
+            .split("|")
+            .filter((c) => c.trim() !== "")
+            .map((c) => c.trim())
+        );
+      
+      if (rows.length > 0) {
+        const headerRow = rows[0];
+        const bodyRows = rows.slice(1);
+        elements.push(
+          <div key={key++} className="my-6 overflow-x-auto rounded-xl border border-neutral-200/80">
+            <table className="w-full text-[14px]">
+              <thead>
+                <tr className="bg-neutral-50">
+                  {headerRow.map((cell, ci) => (
+                    <th
+                      key={ci}
+                      className="px-4 py-3 text-left font-semibold text-neutral-700 border-b border-neutral-200/80"
+                    >
+                      {renderInline(cell)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {bodyRows.map((row, ri) => (
+                  <tr
+                    key={ri}
+                    className="border-b border-neutral-100 last:border-0 hover:bg-neutral-50/50 transition-colors"
+                  >
+                    {row.map((cell, ci) => (
+                      <td
+                        key={ci}
+                        className="px-4 py-3 text-neutral-600"
+                      >
+                        {renderInline(cell)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+        continue;
+      }
+    }
+
+    // Unordered list
+    if (line.startsWith("- ")) {
+      const listItems: string[] = [line.slice(2)];
+      i++;
+      while (i < lines.length && lines[i].startsWith("- ")) {
+        listItems.push(lines[i].slice(2));
+        i++;
+      }
+      elements.push(
+        <ul key={key++} className="my-4 space-y-2.5">
+          {listItems.map((item, idx) => (
+            <li
+              key={idx}
+              className="flex items-start gap-3 text-[15px] text-neutral-700 leading-relaxed"
+            >
+              <span className="mt-2 w-1.5 h-1.5 rounded-full bg-neutral-400 shrink-0" />
+              <span>{renderInline(item)}</span>
+            </li>
+          ))}
+        </ul>
+      );
+      continue;
+    }
+
+    // Ordered list
+    if (/^\d+\.\s/.test(line)) {
+      const listItems: string[] = [line.replace(/^\d+\.\s/, "")];
+      i++;
+      while (i < lines.length && /^\d+\.\s/.test(lines[i])) {
+        listItems.push(lines[i].replace(/^\d+\.\s/, ""));
+        i++;
+      }
+      elements.push(
+        <ol key={key++} className="my-4 space-y-2.5 counter-reset-list">
+          {listItems.map((item, idx) => (
+            <li
+              key={idx}
+              className="flex items-start gap-3 text-[15px] text-neutral-700 leading-relaxed"
+            >
+              <span className="mt-0.5 w-6 h-6 rounded-full bg-neutral-100 flex items-center justify-center shrink-0 text-[12px] font-semibold text-neutral-500">
+                {idx + 1}
+              </span>
+              <span>{renderInline(item)}</span>
+            </li>
+          ))}
+        </ol>
+      );
+      continue;
+    }
+
+    // Regular paragraph
+    elements.push(
+      <p
+        key={key++}
+        className="text-[15.5px] text-neutral-700 leading-[1.85] mb-4"
+      >
+        {renderInline(line)}
+      </p>
+    );
+    i++;
+  }
+
+  return elements;
+}
+
+// Render inline markdown: bold, italic, code, links
+function renderInline(text: string): React.ReactNode {
+  const parts: React.ReactNode[] = [];
+  let remaining = text;
+  let key = 0;
+
+  while (remaining.length > 0) {
+    // Bold + italic
+    const boldItalicMatch = remaining.match(/\*\*\*(.*?)\*\*\*/);
+    // Bold
+    const boldMatch = remaining.match(/\*\*(.*?)\*\*/);
+    // Italic
+    const italicMatch = remaining.match(/\*(.*?)\*/);
+    // Inline code
+    const codeMatch = remaining.match(/`(.*?)`/);
+
+    // Find earliest match
+    const matches = [
+      boldItalicMatch ? { type: "bolditalic", match: boldItalicMatch } : null,
+      boldMatch ? { type: "bold", match: boldMatch } : null,
+      italicMatch ? { type: "italic", match: italicMatch } : null,
+      codeMatch ? { type: "code", match: codeMatch } : null,
+    ]
+      .filter(Boolean)
+      .sort((a, b) => a!.match.index! - b!.match.index!);
+
+    if (matches.length === 0) {
+      parts.push(remaining);
+      break;
+    }
+
+    const earliest = matches[0]!;
+    const idx = earliest.match.index!;
+
+    // Add text before match
+    if (idx > 0) {
+      parts.push(remaining.slice(0, idx));
+    }
+
+    switch (earliest.type) {
+      case "bolditalic":
+        parts.push(
+          <strong key={key++} className="font-bold italic text-neutral-900">
+            {earliest.match[1]}
+          </strong>
+        );
+        break;
+      case "bold":
+        parts.push(
+          <strong key={key++} className="font-semibold text-neutral-900">
+            {earliest.match[1]}
+          </strong>
+        );
+        break;
+      case "italic":
+        parts.push(
+          <em key={key++} className="italic text-neutral-600">
+            {earliest.match[1]}
+          </em>
+        );
+        break;
+      case "code":
+        parts.push(
+          <code
+            key={key++}
+            className="px-1.5 py-0.5 bg-neutral-100 text-neutral-800 rounded-md text-[13.5px] font-mono border border-neutral-200/60"
+          >
+            {earliest.match[1]}
+          </code>
+        );
+        break;
+    }
+
+    remaining = remaining.slice(idx + earliest.match[0].length);
+  }
+
+  return parts;
+}
+
+// Copy button for code blocks
+function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <button
+      onClick={handleCopy}
+      className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium text-neutral-400 hover:text-white hover:bg-neutral-700 transition-all duration-200"
+    >
+      {copied ? (
+        <>
+          <Check className="w-3 h-3" />
+          Copied
+        </>
+      ) : (
+        <>
+          <LinkIcon className="w-3 h-3" />
+          Copy
+        </>
+      )}
+    </button>
+  );
+}
+
+export function ArticleRenderer({ article }: { article: Article }) {
+  const [activeSection, setActiveSection] = useState(article.sections[0]?.id || "");
+  const [showTocMobile, setShowTocMobile] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [readProgress, setReadProgress] = useState(0);
+  const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
+
+  const handleScroll = useCallback(() => {
+    const scrollY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    setReadProgress(Math.min((scrollY / docHeight) * 100, 100));
+    setShowScrollTop(scrollY > 500);
+
+    // Determine active section
+    const offsets = article.sections
+      .map((s) => ({
+        id: s.id,
+        top: sectionRefs.current[s.id]?.offsetTop || 0,
+      }))
+      .sort((a, b) => a.top - b.top);
+
+    for (let i = offsets.length - 1; i >= 0; i--) {
+      if (scrollY >= offsets[i].top - 160) {
+        setActiveSection(offsets[i].id);
+        break;
+      }
+    }
+  }, [article.sections]);
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
+
+  const scrollToSection = (id: string) => {
+    const el = sectionRefs.current[id];
+    if (el) {
+      window.scrollTo({ top: el.offsetTop - 120, behavior: "smooth" });
+      setShowTocMobile(false);
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <>
+
+      {/* Reading progress bar */}
+      <div className="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-transparent">
+        <div
+          className="h-full bg-gradient-to-r from-neutral-900 via-neutral-700 to-neutral-500 transition-all duration-150 ease-out"
+          style={{ width: `${readProgress}%` }}
+        />
+      </div>
+
+
+        {/* Hero Section */}
+        <section className="pt-28 pb-12 lg:pt-36 lg:pb-16 border-b border-neutral-100">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <FadeIn>
+              <div className="flex items-center gap-3 mb-6">
+                <Badge className="bg-violet-100 text-violet-700 border-0 text-[11px] font-semibold px-3 py-1 rounded-full">
+                  {article.category}
+                </Badge>
+                <span className="text-[12px] text-neutral-400 font-medium uppercase tracking-wider">
+                  In-Depth Guide
+                </span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-neutral-900 tracking-tight leading-[1.15] mb-6">
+                {article.title}
+              </h1>
+
+              <p className="text-[17px] text-neutral-500 leading-relaxed max-w-3xl mb-8">
+                {article.description}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-5 text-[13px] text-neutral-400">
+                <span className="flex items-center gap-1.5">
+                  <User className="w-3.5 h-3.5" />
+                  {article.author}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5" />
+                  {article.date}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5" />
+                  {article.readTime}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  {article.sections.length} sections
+                </span>
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* Content Area */}
+        <section className="py-12 lg:py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex gap-12 relative">
+              {/* Sidebar TOC (Desktop) */}
+              <aside className="hidden lg:block w-64 shrink-0">
+                <div className="sticky top-28">
+                  <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-widest mb-4">
+                    On this page
+                  </p>
+                  <nav className="space-y-1">
+                    {article.sections.map((section) => (
+                      <button
+                        key={section.id}
+                        onClick={() => scrollToSection(section.id)}
+                        className={`block w-full text-left px-3 py-2 rounded-lg text-[13px] transition-all duration-200 ${
+                          activeSection === section.id
+                            ? "bg-neutral-100 text-neutral-900 font-semibold"
+                            : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-50"
+                        }`}
+                      >
+                        {section.title}
+                      </button>
+                    ))}
+                  </nav>
+
+                  {/* Progress indicator */}
+                  <div className="mt-8 pt-6 border-t border-neutral-100">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">
+                        Progress
+                      </span>
+                      <span className="text-[12px] font-semibold text-neutral-600">
+                        {Math.round(readProgress)}%
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-neutral-900 rounded-full transition-all duration-300 ease-out"
+                        style={{ width: `${readProgress}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </aside>
+
+              {/* Mobile TOC toggle */}
+              <button
+                onClick={() => setShowTocMobile(!showTocMobile)}
+                className="fixed bottom-20 right-4 z-40 lg:hidden w-12 h-12 rounded-full bg-neutral-900 text-white shadow-xl flex items-center justify-center hover:bg-neutral-800 transition-colors"
+              >
+                <List className="w-5 h-5" />
+              </button>
+
+              {/* Mobile TOC overlay */}
+              {showTocMobile && (
+                <div className="fixed inset-0 z-50 lg:hidden">
+                  <div
+                    className="absolute inset-0 bg-black/30 backdrop-blur-sm"
+                    onClick={() => setShowTocMobile(false)}
+                  />
+                  <div className="absolute bottom-0 left-0 right-0 bg-white rounded-t-2xl p-6 pb-10 max-h-[70vh] overflow-y-auto shadow-2xl">
+                    <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-widest mb-4">
+                      On this page
+                    </p>
+                    <nav className="space-y-1">
+                      {article.sections.map((section) => (
+                        <button
+                          key={section.id}
+                          onClick={() => scrollToSection(section.id)}
+                          className={`block w-full text-left px-3 py-2.5 rounded-lg text-[14px] transition-all duration-200 ${
+                            activeSection === section.id
+                              ? "bg-neutral-100 text-neutral-900 font-semibold"
+                              : "text-neutral-500 hover:text-neutral-700"
+                          }`}
+                        >
+                          {section.title}
+                        </button>
+                      ))}
+                    </nav>
+                  </div>
+                </div>
+              )}
+
+              {/* Main Article Content */}
+              <article className="flex-1 min-w-0 max-w-3xl">
+                {article.sections.map((section, idx) => (
+                  <div
+                    key={section.id}
+                    id={section.id}
+                    ref={(el) => {
+                      sectionRefs.current[section.id] = el;
+                    }}
+                    className={`${idx > 0 ? "mt-16 pt-16 border-t border-neutral-100" : ""}`}
+                  >
+                    <div className="flex items-center gap-3 mb-6">
+                      <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-neutral-100 text-[13px] font-bold text-neutral-500">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <h2 className="text-[26px] font-bold text-neutral-900 tracking-tight">
+                        {section.title}
+                      </h2>
+                    </div>
+
+                    <div className="article-content">
+                      {renderMarkdown(section.content)}
+                    </div>
+                  </div>
+                ))}
+
+                {/* End Card */}
+                <div className="mt-20 p-8 rounded-2xl border border-neutral-200/60 bg-gradient-to-br from-neutral-50 to-white text-center">
+                  <div className="w-14 h-14 rounded-2xl bg-neutral-900 flex items-center justify-center mx-auto mb-5">
+                    <BookOpen className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-[20px] font-bold text-neutral-900 mb-2">
+                    You made it to the end! 🎉
+                  </h3>
+                  <p className="text-[15px] text-neutral-500 max-w-md mx-auto leading-relaxed">
+                    If this article helped you understand {article.title.split("–")[0].trim()}, 
+                    share it with a friend who&apos;s learning too. Keep building, keep coding.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+
+      {/* Scroll to Top */}
+      {showScrollTop && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-6 right-4 lg:right-8 z-40 w-10 h-10 rounded-full bg-neutral-900/90 text-white shadow-lg flex items-center justify-center hover:bg-neutral-800 transition-all duration-300 backdrop-blur-sm"
+        >
+          <ChevronUp className="w-5 h-5" />
+        </button>
+      )}
+
+
+    </>
+  );
+}

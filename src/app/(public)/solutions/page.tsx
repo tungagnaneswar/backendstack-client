@@ -1,7 +1,5 @@
 "use client";
 
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 import { CTASection } from "@/components/sections/cta";
 import {
   SectionWrapper,
@@ -25,15 +23,16 @@ import Link from "next/link";
 const solutions = [
   {
     icon: GraduationCap,
-    title: "Campus Placement Automation",
+    title: "Campus Career Success",
     description:
-      "End-to-end placement management from job posting to offer letter. Automate scheduling, shortlisting, and communication with recruiters.",
+      "End-to-end career management from skill mapping to job readiness. Automate scheduling, shortlisting, and communication with partners.",
     benefits: [
-      "Reduce placement cycle by 60%",
-      "Automated recruiter management",
-      "Real-time offer tracking",
+      "Reduce career prep cycle by 60%",
+      "Automated partner management",
+      "Real-time outcome tracking",
       "NAAC & NIRF ready reports",
     ],
+    color: "indigo",
   },
   {
     icon: School,
@@ -46,6 +45,7 @@ const solutions = [
       "Paperless administration",
       "Multi-branch support",
     ],
+    color: "blue",
   },
   {
     icon: Users,
@@ -58,6 +58,7 @@ const solutions = [
       "Industry-aligned curriculum",
       "Company-specific preparation",
     ],
+    color: "violet",
   },
   {
     icon: Building2,
@@ -70,6 +71,7 @@ const solutions = [
       "Automated assessment workflows",
       "Onboarding program management",
     ],
+    color: "emerald",
   },
   {
     icon: TrendingUp,
@@ -82,6 +84,7 @@ const solutions = [
       "Revenue optimization",
       "Benchmark against peers",
     ],
+    color: "amber",
   },
   {
     icon: Globe,
@@ -94,25 +97,34 @@ const solutions = [
       "Standardized processes",
       "Scalable architecture",
     ],
+    color: "rose",
   },
 ];
+
+const colorClasses = {
+  indigo: "bg-indigo-50 text-indigo-600 border-indigo-100 group-hover:bg-indigo-600",
+  blue: "bg-blue-50 text-blue-600 border-blue-100 group-hover:bg-blue-600",
+  violet: "bg-violet-50 text-violet-600 border-violet-100 group-hover:bg-violet-600",
+  emerald: "bg-emerald-50 text-emerald-600 border-emerald-100 group-hover:bg-emerald-600",
+  amber: "bg-amber-50 text-amber-600 border-amber-100 group-hover:bg-amber-600",
+  rose: "bg-rose-50 text-rose-600 border-rose-100 group-hover:bg-rose-600",
+};
 
 export default function SolutionsPage() {
   return (
     <>
-      <Navbar />
-      <main className="flex-1">
-        <section className="pt-32 pb-20 lg:pt-40 lg:pb-28">
+        <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/50 via-white to-violet-50/50 -z-10" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <FadeIn>
-              <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-widest mb-3">
+              <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
                 Solutions
               </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-900 tracking-tight mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight mb-6 leading-tight">
                 Solve real problems,{" "}
-                <span className="text-neutral-400">at scale</span>
+                <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">at scale</span>
               </h1>
-              <p className="text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed font-medium">
                 Whether you&apos;re a school managing 500 students or a
                 university network with 50,000 — we have a solution built for
                 you.
@@ -124,41 +136,43 @@ export default function SolutionsPage() {
         <SectionWrapper className="pb-24 lg:pb-32">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <StaggerContainer
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
               staggerDelay={0.1}
             >
               {solutions.map((solution) => (
                 <StaggerItem key={solution.title}>
-                  <div className="group h-full rounded-2xl border border-neutral-200/60 bg-white p-8 hover:shadow-xl hover:shadow-neutral-900/[0.04] hover:border-neutral-300/80 transition-all duration-400">
-                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-neutral-100 group-hover:bg-neutral-900 transition-colors duration-300 mb-6">
-                      <solution.icon className="w-5 h-5 text-neutral-600 group-hover:text-white transition-colors duration-300" />
+                  <div className="group h-full rounded-3xl border border-slate-200/60 bg-white p-8 hover:shadow-2xl hover:shadow-indigo-500/10 hover:border-indigo-100/60 transition-all duration-400">
+                    <div className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl ${colorClasses[solution.color as keyof typeof colorClasses]} transition-all duration-300 mb-6 shadow-sm border`}>
+                      <solution.icon className="w-6 h-6 group-hover:text-white transition-colors duration-300" />
                     </div>
-                    <h3 className="text-lg font-semibold text-neutral-900 mb-3">
+                    <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
                       {solution.title}
                     </h3>
-                    <p className="text-[14px] text-neutral-500 leading-relaxed mb-6">
+                    <p className="text-[15px] text-slate-500 leading-relaxed mb-8">
                       {solution.description}
                     </p>
-                    <div className="space-y-2.5">
+                    <div className="space-y-3 mb-8">
                       {solution.benefits.map((benefit) => (
                         <div
                           key={benefit}
-                          className="flex items-start gap-2.5"
+                          className="flex items-start gap-3"
                         >
-                          <Check className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
-                          <span className="text-[13px] text-neutral-600">
+                          <div className="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-emerald-50 flex items-center justify-center">
+                            <Check className="w-3 h-3 text-emerald-600" />
+                          </div>
+                          <span className="text-[14px] font-medium text-slate-600">
                             {benefit}
                           </span>
                         </div>
                       ))}
                     </div>
-                    <Link href="/contact" className="block mt-8">
+                    <Link href="/contact" className="block mt-auto">
                       <Button
                         variant="ghost"
-                        className="text-[13px] text-neutral-500 hover:text-neutral-900 p-0 h-auto font-medium group/btn"
+                        className="text-[14px] text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 px-4 -ml-4 h-10 font-bold group/btn"
                       >
                         Learn more
-                        <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover/btn:translate-x-1" />
+                        <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
                       </Button>
                     </Link>
                   </div>
@@ -169,8 +183,6 @@ export default function SolutionsPage() {
         </SectionWrapper>
 
         <CTASection />
-      </main>
-      <Footer />
     </>
   );
 }

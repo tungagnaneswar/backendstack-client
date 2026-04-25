@@ -1,10 +1,8 @@
 "use client";
 
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 import { PricingSection } from "@/components/sections/pricing";
 import { FadeIn, SectionWrapper } from "@/components/ui/motion-wrapper";
-import { Check, HelpCircle } from "lucide-react";
+import { HelpCircle } from "lucide-react";
 
 const faqs = [
   {
@@ -36,8 +34,6 @@ const faqs = [
 export default function PricingPage() {
   return (
     <>
-      <Navbar />
-      <main className="flex-1">
         <section className="pt-32 pb-4 lg:pt-40 lg:pb-4">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <FadeIn>
@@ -92,8 +88,6 @@ export default function PricingPage() {
             </div>
           </div>
         </SectionWrapper>
-      </main>
-      <Footer />
     </>
   );
 }

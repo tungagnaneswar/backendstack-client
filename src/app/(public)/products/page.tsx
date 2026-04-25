@@ -1,7 +1,5 @@
 "use client";
 
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 import { CTASection } from "@/components/sections/cta";
 import {
   SectionWrapper,
@@ -29,7 +27,6 @@ import {
   ClipboardCheck,
   Award,
   ArrowRight,
-  Check,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -40,9 +37,12 @@ const productDetails = [
     title: "For Students",
     subtitle: "Your career launchpad",
     description:
-      "From building your first resume to acing your dream placement — Gnanadhan equips you with AI-powered tools designed for the Indian job market.",
+      "From building your first resume to preparing for your dream career — Gnanadhan equips you with AI-powered tools designed for the Indian job market.",
     icon: GraduationCap,
     gradient: "from-blue-600 to-indigo-600",
+    shadow: "shadow-blue-500/20",
+    iconBg: "bg-blue-50",
+    iconColor: "text-blue-600",
     features: [
       {
         icon: FileText,
@@ -52,7 +52,7 @@ const productDetails = [
       },
       {
         icon: Target,
-        title: "Placement Preparation",
+        title: "Career Readiness",
         description:
           "Mock interviews, aptitude tests, and company-specific prep guides.",
       },
@@ -78,6 +78,9 @@ const productDetails = [
       "Digitize your entire school ecosystem. From attendance to parent communication, automate the workflows that matter.",
     icon: School,
     gradient: "from-emerald-600 to-teal-600",
+    shadow: "shadow-emerald-500/20",
+    iconBg: "bg-emerald-50",
+    iconColor: "text-emerald-600",
     features: [
       {
         icon: Users,
@@ -108,17 +111,20 @@ const productDetails = [
   {
     id: "colleges",
     title: "For Colleges",
-    subtitle: "The placement engine",
+    subtitle: "The career engine",
     description:
-      "Transform your placement cell with data-driven insights, recruiter management, and student readiness tracking.",
+      "Transform your career cell with data-driven insights, talent management, and student readiness tracking.",
     icon: Building2,
     gradient: "from-violet-600 to-purple-600",
+    shadow: "shadow-violet-500/20",
+    iconBg: "bg-violet-50",
+    iconColor: "text-violet-600",
     features: [
       {
         icon: BarChart3,
-        title: "Placement Dashboard",
+        title: "Career Dashboard",
         description:
-          "Real-time visibility into offers, CTCs, company-wise statistics.",
+          "Real-time visibility into student progress, skill gaps, and career outcomes.",
       },
       {
         icon: TrendingUp,
@@ -128,9 +134,9 @@ const productDetails = [
       },
       {
         icon: UserCheck,
-        title: "Recruiter Portal",
+        title: "Partner Portal",
         description:
-          "Self-service recruiter onboarding, JD publishing, and shortlisting.",
+          "Self-service partner onboarding, opportunity publishing, and shortlisting.",
       },
       {
         icon: Award,
@@ -148,6 +154,9 @@ const productDetails = [
       "Find, assess, and train talent with modern tools. Built for companies hiring from campuses and beyond.",
     icon: Briefcase,
     gradient: "from-amber-600 to-orange-600",
+    shadow: "shadow-amber-500/20",
+    iconBg: "bg-amber-50",
+    iconColor: "text-amber-600",
     features: [
       {
         icon: BookOpen,
@@ -180,20 +189,19 @@ const productDetails = [
 export default function ProductsPage() {
   return (
     <>
-      <Navbar />
-      <main className="flex-1">
         {/* Hero */}
-        <section className="pt-32 pb-20 lg:pt-40 lg:pb-28">
+        <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/50 via-white to-violet-50/30 -z-10" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <FadeIn>
-              <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-widest mb-3">
+              <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
                 Products
               </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-900 tracking-tight mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight mb-6 leading-tight">
                 Tools for every{" "}
-                <span className="text-neutral-400">stakeholder</span>
+                <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">stakeholder</span>
               </h1>
-              <p className="text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed font-medium">
                 Modular, powerful products that work independently or together as a
                 complete education operating system.
               </p>
@@ -205,47 +213,49 @@ export default function ProductsPage() {
         {productDetails.map((product, idx) => (
           <SectionWrapper
             key={product.id}
-            className={`py-20 lg:py-28 ${
-              idx % 2 === 0 ? "bg-white" : "bg-neutral-50/50"
+            className={`py-24 lg:py-32 ${
+              idx % 2 === 0 ? "bg-white" : "bg-slate-50/50"
             }`}
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
                 <div className={idx % 2 !== 0 ? "lg:order-2" : ""}>
                   <div
-                    className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br ${product.gradient} mb-6`}
+                    className={`inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-br ${product.gradient} mb-8 shadow-lg ${product.shadow}`}
                   >
-                    <product.icon className="w-6 h-6 text-white" />
+                    <product.icon className="w-8 h-8 text-white" />
                   </div>
-                  <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-widest mb-2">
+                  <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-2">
                     {product.subtitle}
                   </p>
-                  <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 tracking-tight mb-4">
+                  <h2 className="text-3xl lg:text-4xl font-black text-slate-900 tracking-tight mb-6">
                     {product.title}
                   </h2>
-                  <p className="text-[16px] text-neutral-500 leading-relaxed mb-8">
+                  <p className="text-[17px] text-slate-500 leading-relaxed mb-10 font-medium">
                     {product.description}
                   </p>
                   <Link href="/contact">
-                    <Button className="h-11 px-6 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-[14px] font-medium">
-                      Learn More
+                    <Button className={`h-12 px-8 rounded-2xl bg-gradient-to-r ${product.gradient} text-white text-[15px] font-bold shadow-lg ${product.shadow} hover:scale-105 transition-transform`}>
+                      Get Started
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
                   </Link>
                 </div>
 
                 <StaggerContainer
-                  className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-6"
                   staggerDelay={0.1}
                 >
                   {product.features.map((feature) => (
                     <StaggerItem key={feature.title}>
-                      <div className="p-5 rounded-2xl bg-white border border-neutral-200/60 hover:shadow-md hover:border-neutral-300/80 transition-all duration-300">
-                        <feature.icon className="w-5 h-5 text-neutral-400 mb-3" />
-                        <h3 className="text-[15px] font-semibold text-neutral-900 mb-1.5">
+                      <div className="group p-6 rounded-3xl bg-white border border-slate-200/60 hover:shadow-2xl hover:shadow-indigo-500/5 hover:border-indigo-100 transition-all duration-400">
+                        <div className={`w-10 h-10 rounded-xl ${product.iconBg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                          <feature.icon className={`w-5 h-5 ${product.iconColor}`} />
+                        </div>
+                        <h3 className="text-[16px] font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">
                           {feature.title}
                         </h3>
-                        <p className="text-[13px] text-neutral-500 leading-relaxed">
+                        <p className="text-[14px] text-slate-500 leading-relaxed font-medium">
                           {feature.description}
                         </p>
                       </div>
@@ -258,8 +268,6 @@ export default function ProductsPage() {
         ))}
 
         <CTASection />
-      </main>
-      <Footer />
     </>
   );
 }

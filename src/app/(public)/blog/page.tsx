@@ -1,7 +1,5 @@
 "use client";
 
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Clock } from "lucide-react";
@@ -20,7 +18,7 @@ const featuredPost = {
 
 const posts = [
   {
-    title: "How AI Resume Builders Are Changing Campus Placements",
+    title: "How AI Resume Builders Are Changing Campus Careers",
     excerpt:
       "Students at 50+ colleges are using AI to craft resumes that actually get shortlisted. Here's what we've learned.",
     category: "Product",
@@ -28,9 +26,9 @@ const posts = [
     readTime: "5 min read",
   },
   {
-    title: "The Complete Guide to Automating Your Placement Cell",
+    title: "The Complete Guide to Automating Your Career Cell",
     excerpt:
-      "A step-by-step playbook for TPOs looking to digitize their entire placement workflow in under 2 weeks.",
+      "A step-by-step playbook for TPOs looking to digitize their entire career success workflow in under 2 weeks.",
     category: "Guide",
     date: "Apr 5, 2026",
     readTime: "12 min read",
@@ -52,9 +50,9 @@ const posts = [
     readTime: "10 min read",
   },
   {
-    title: "Building a Placement Analytics Dashboard That TPOs Actually Use",
+    title: "Building a Career Analytics Dashboard That TPOs Actually Use",
     excerpt:
-      "We interviewed 30 placement officers to understand what data matters. Here's what we built.",
+      "We interviewed 30 career officers to understand what data matters. Here's what we built.",
     category: "Product",
     date: "Mar 15, 2026",
     readTime: "7 min read",
@@ -62,7 +60,7 @@ const posts = [
   {
     title: "The State of Campus Hiring in India: 2026 Report",
     excerpt:
-      "Key insights from analyzing 10,000+ placement drives across 100+ institutions.",
+      "Key insights from analyzing 10,000+ career drives across 100+ institutions.",
     category: "Research",
     date: "Mar 8, 2026",
     readTime: "15 min read",
@@ -81,8 +79,6 @@ const categoryColors: Record<string, string> = {
 export default function BlogPage() {
   return (
     <>
-      <Navbar />
-      <main className="flex-1">
         {/* Header */}
         <section className="pt-32 pb-16 lg:pt-40 lg:pb-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -199,8 +195,6 @@ export default function BlogPage() {
             </StaggerContainer>
           </div>
         </section>
-      </main>
-      <Footer />
     </>
   );
 }

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { ArrowRight, Eye, EyeOff } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState, useActionState } from "react";
 import { loginAdmin } from "@/modules/auth/auth.controller";
@@ -14,13 +14,13 @@ export default function LoginPage() {
   const [state, formAction, isPending] = useActionState(loginAdmin, undefined);
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex bg-white">
       {/* Left: Branding Panel */}
-      <div className="hidden lg:flex lg:w-1/2 bg-neutral-950 relative overflow-hidden items-center justify-center p-16">
+      <div className="hidden lg:flex lg:w-1/2 bg-indigo-950 relative overflow-hidden items-center justify-center p-16">
         {/* Background decoration */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-        <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-gradient-to-br from-violet-900/20 to-transparent rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-gradient-to-tl from-blue-900/15 to-transparent rounded-full blur-3xl" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
+        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-gradient-to-br from-indigo-500/30 to-transparent rounded-full blur-[100px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-gradient-to-tl from-violet-500/20 to-transparent rounded-full blur-[80px]" />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -28,32 +28,42 @@ export default function LoginPage() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="relative text-center max-w-md"
         >
-          <Link href="/" className="inline-flex items-center gap-3 mb-10">
-            <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
-              <span className="text-neutral-900 font-bold text-lg">G</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/10 mb-8 backdrop-blur-md">
+            <Sparkles className="w-4 h-4 text-amber-400" />
+            <span className="text-[12px] font-bold text-indigo-100 tracking-wider uppercase">
+              India&apos;s Education OS
+            </span>
+          </div>
+
+          <Link href="/" className="flex items-center justify-center gap-3 mb-10 group">
+            <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow-2xl shadow-white/20 group-hover:scale-110 transition-transform">
+              <span className="text-indigo-900 font-black text-xl">G</span>
             </div>
-            <span className="text-xl font-semibold text-white tracking-tight">
+            <span className="text-2xl font-black text-white tracking-tight">
               Gnanadhan
             </span>
           </Link>
 
-          <h2 className="text-3xl font-bold text-white tracking-tight mb-4">
-            The platform powering India&apos;s education revolution
+          <h2 className="text-3xl lg:text-4xl font-black text-white tracking-tight mb-6 leading-tight">
+            Powering the next generation of{" "}
+            <span className="bg-gradient-to-r from-indigo-300 via-violet-200 to-white bg-clip-text text-transparent">
+              Indian learners.
+            </span>
           </h2>
-          <p className="text-neutral-400 leading-relaxed">
+          <p className="text-lg text-indigo-100/70 leading-relaxed mb-12 font-medium">
             AI-powered tools for students, schools, colleges, and career success. Join thousands of institutions already on Gnanadhan.
           </p>
 
           {/* Stats */}
-          <div className="grid grid-cols-3 gap-6 mt-12 pt-12 border-t border-neutral-800">
+          <div className="grid grid-cols-3 gap-8 pt-12 border-t border-white/10">
             {[
-              { value: "100+", label: "Institutions" },
-              { value: "50K+", label: "Students" },
-              { value: "99.9%", label: "Uptime" },
+              { value: "100+", label: "Institutions", color: "text-blue-400" },
+              { value: "50K+", label: "Students", color: "text-violet-400" },
+              { value: "99.9%", label: "Uptime", color: "text-emerald-400" },
             ].map((stat) => (
               <div key={stat.label}>
-                <p className="text-2xl font-bold text-white">{stat.value}</p>
-                <p className="text-[12px] text-neutral-500 mt-1">{stat.label}</p>
+                <p className={`text-2xl font-black ${stat.color}`}>{stat.value}</p>
+                <p className="text-[11px] font-bold text-indigo-200/50 uppercase tracking-widest mt-1">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -61,40 +71,40 @@ export default function LoginPage() {
       </div>
 
       {/* Right: Login Form */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-8 lg:p-16 bg-white">
+      <div className="flex-1 flex items-center justify-center p-6 sm:p-8 lg:p-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="w-full max-w-[400px]"
+          className="w-full max-w-[420px]"
         >
           {/* Mobile logo */}
           <Link
             href="/"
-            className="lg:hidden flex items-center gap-2.5 mb-10"
+            className="lg:hidden flex items-center gap-3 mb-10 group"
           >
-            <div className="w-8 h-8 rounded-xl bg-neutral-900 flex items-center justify-center">
-              <span className="text-white font-bold text-sm">G</span>
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+              <span className="text-white font-black text-lg">G</span>
             </div>
-            <span className="font-semibold text-[17px] tracking-tight">
+            <span className="font-black text-xl tracking-tight text-slate-900">
               Gnanadhan
             </span>
           </Link>
 
-          <h1 className="text-2xl font-bold text-neutral-900 tracking-tight mb-2">
+          <h1 className="text-3xl font-black text-slate-900 tracking-tight mb-3">
             Welcome back
           </h1>
-          <p className="text-[14px] text-neutral-500 mb-8">
-            Sign in to your account to continue
+          <p className="text-[15px] text-slate-500 mb-10 font-medium">
+            Sign in to your account to continue your journey.
           </p>
 
           {/* Social Login */}
-          <div className="grid grid-cols-2 gap-3 mb-6">
+          <div className="grid grid-cols-2 gap-4 mb-8">
             <Button
               variant="outline"
-              className="h-11 rounded-xl border-neutral-200 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+              className="h-12 rounded-2xl border-slate-200 text-[14px] font-bold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-all"
             >
-              <svg className="w-4 h-4 mr-2" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
                 <path
                   d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
                   fill="#4285F4"
@@ -116,52 +126,53 @@ export default function LoginPage() {
             </Button>
             <Button
               variant="outline"
-              className="h-11 rounded-xl border-neutral-200 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+              className="h-12 rounded-2xl border-slate-200 text-[14px] font-bold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-all"
             >
-              <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
               </svg>
               GitHub
             </Button>
           </div>
 
-          <div className="flex items-center gap-4 mb-6">
-            <Separator className="flex-1" />
-            <span className="text-[12px] text-neutral-400 font-medium">
-              or continue with email
+          <div className="flex items-center gap-4 mb-8">
+            <Separator className="flex-1 bg-slate-100" />
+            <span className="text-[12px] text-slate-400 font-bold uppercase tracking-widest">
+              or use email
             </span>
-            <Separator className="flex-1" />
+            <Separator className="flex-1 bg-slate-100" />
           </div>
 
           {/* Email/Password Form */}
-          <form className="space-y-4" action={formAction}>
+          <form className="space-y-5" action={formAction}>
             {state?.error && (
-              <div className="p-3 bg-red-50 border border-red-200 text-red-600 rounded-xl text-[13px] font-medium">
+              <div className="p-4 bg-rose-50 border border-rose-100 text-rose-600 rounded-2xl text-[14px] font-bold flex items-center gap-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-pulse" />
                 {state.error}
               </div>
             )}
-            <div>
-              <label className="block text-[13px] font-medium text-neutral-700 mb-1.5">
-                Email
+            <div className="space-y-2">
+              <label className="text-[13px] font-bold text-slate-700 ml-1 uppercase tracking-wider">
+                Email Address
               </label>
               <Input
                 name="email"
                 type="email"
                 required
                 placeholder="you@institution.edu"
-                className="h-11 rounded-xl border-neutral-200 focus:border-neutral-400 text-[14px]"
+                className="h-12 rounded-2xl border-slate-200 focus:border-indigo-400 focus:ring-indigo-100 text-[15px] px-5 transition-all"
               />
             </div>
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="text-[13px] font-medium text-neutral-700">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between ml-1">
+                <label className="text-[13px] font-bold text-slate-700 uppercase tracking-wider">
                   Password
                 </label>
                 <Link
                   href="#"
-                  className="text-[12px] text-neutral-500 hover:text-neutral-700 transition-colors"
+                  className="text-[12px] font-bold text-indigo-500 hover:text-indigo-600 transition-colors"
                 >
-                  Forgot password?
+                  Forgot?
                 </Link>
               </div>
               <div className="relative">
@@ -170,17 +181,17 @@ export default function LoginPage() {
                   required
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••"
-                  className="h-11 rounded-xl border-neutral-200 focus:border-neutral-400 text-[14px] pr-10"
+                  className="h-12 rounded-2xl border-slate-200 focus:border-indigo-400 focus:ring-indigo-100 text-[15px] px-5 pr-12 transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-indigo-500 transition-colors"
                 >
                   {showPassword ? (
-                    <EyeOff className="w-4 h-4" />
+                    <EyeOff className="w-5 h-5" />
                   ) : (
-                    <Eye className="w-4 h-4" />
+                    <Eye className="w-5 h-5" />
                   )}
                 </button>
               </div>
@@ -189,20 +200,20 @@ export default function LoginPage() {
             <Button 
               type="submit" 
               disabled={isPending}
-              className="w-full h-11 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-[14px] font-medium mt-2"
+              className="w-full h-14 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-[16px] font-black shadow-xl shadow-indigo-500/20 transform hover:-translate-y-1 transition-all mt-4"
             >
-              {isPending ? "Signing In..." : "Sign In"}
-              <ArrowRight className="w-4 h-4 ml-2" />
+              {isPending ? "Signing In..." : "Sign In Account"}
+              <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
           </form>
 
-          <p className="text-center text-[13px] text-neutral-500 mt-6">
+          <p className="text-center text-[14px] text-slate-500 mt-8 font-medium">
             Don&apos;t have an account?{" "}
             <Link
-              href="/contact"
-              className="text-neutral-900 font-medium hover:underline underline-offset-4"
+              href="/register"
+              className="text-indigo-600 font-bold hover:underline underline-offset-4"
             >
-              Get started
+              Create one now
             </Link>
           </p>
         </motion.div>
