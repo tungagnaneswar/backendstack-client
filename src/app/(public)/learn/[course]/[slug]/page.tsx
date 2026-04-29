@@ -1,20 +1,22 @@
-import { getArticleBySlug, getAllArticles } from "@/content/articles";
 import { notFound } from "next/navigation";
+import { getArticleByCourseAndSlug, getAllArticles, getCourseSlugForArticle } from "@/content/articles";
+import { ArticleRenderer } from "../../components/article-renderer";
 import type { Metadata } from "next";
-import { ArticleRenderer } from "./article-renderer";
 
 type Props = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ course: string; slug: string }>;
 };
 
 export async function generateStaticParams() {
-  const articles = getAllArticles();
-  return articles.map((article) => ({ slug: article.slug }));
+  return getAllArticles().map((article) => {
+    const courseSlug = getCourseSlugForArticle(article);
+    return { course: courseSlug, slug: article.slug };
+  });
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const { course, slug } = await params;
+  const article = getArticleByCourseAndSlug(course, slug);
 
   if (!article) {
     return { title: "Article Not Found" };
@@ -42,12 +44,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LearnArticlePage({ params }: Props) {
-  const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const { course, slug } = await params;
+  const article = getArticleByCourseAndSlug(course, slug);
 
   if (!article) {
     notFound();
   }
 
-  return <ArticleRenderer article={article} />;
+  const courseArticles = getAllArticles().filter(
+    (a) => getCourseSlugForArticle(a) === course
+  );
+
+  return <ArticleRenderer article={article} courseArticles={courseArticles} courseSlug={course} />;
 }

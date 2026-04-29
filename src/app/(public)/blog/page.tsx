@@ -8,7 +8,7 @@ import Link from "next/link";
 const featuredPost = {
   title: "Why India's Education System Needs an AI Infrastructure Layer",
   excerpt:
-    "India has 1.5 million schools and 40,000 colleges. Most still run on spreadsheets and WhatsApp groups. Here's our vision for changing that.",
+    "India has 1.5 million colleges and 40,000 colleges. Most still run on spreadsheets and WhatsApp groups. Here's our vision for changing that.",
   category: "Vision",
   date: "Apr 15, 2026",
   readTime: "8 min read",

@@ -33,7 +33,7 @@ export async function loginAdmin(prevState: unknown, formData: FormData) {
     return { error: error.message || "Unknown error" };
   }
   
-  redirect("/dashboard");
+  redirect("/");
 }
 
 export async function registerStudent(prevState: unknown, formData: FormData) {
@@ -65,5 +65,11 @@ export async function registerStudent(prevState: unknown, formData: FormData) {
     return { error: error.message || "Unknown error" };
   }
   
-  redirect("/dashboard");
+  redirect("/");
+}
+
+export async function logoutUser() {
+  const cookieStore = await cookies();
+  cookieStore.delete("session_id");
+  redirect("/");
 }

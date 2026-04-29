@@ -4,9 +4,7 @@ import { Separator } from "@/components/ui/separator";
 const footerLinks = {
   Product: [
     { href: "/products", label: "For Students" },
-    { href: "/products", label: "For Schools" },
     { href: "/products", label: "For Colleges" },
-    { href: "/products", label: "For Businesses" },
     { href: "/pricing", label: "Pricing" },
   ],
   Company: [
@@ -50,7 +48,7 @@ export function Footer() {
                 </span>
               </Link>
               <p className="text-sm text-slate-400 leading-relaxed max-w-xs mb-8">
-                AI-powered platform for students, schools, colleges, and career
+                AI-powered platform for students, colleges, and career
                 growth. Building the future of learning in India.
               </p>
               <div className="flex items-center gap-4">

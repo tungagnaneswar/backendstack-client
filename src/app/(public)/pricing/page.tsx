@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     q: "Do you offer discounts for government institutions?",
-    a: "Yes, we offer special pricing for government schools, colleges, and universities. Contact our sales team.",
+    a: "Yes, we offer special pricing for government colleges, and universities. Contact our sales team.",
   },
   {
     q: "Is there a setup fee?",

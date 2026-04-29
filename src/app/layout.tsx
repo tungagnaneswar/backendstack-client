@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Gnanadhan | AI Platform for Students, Schools & Careers",
+  title: "Gnanadhan | AI Platform for Students & Careers",
   description:
     "Modern AI-powered platform for education, career development, institutions and growth. Build the future of learning in India.",
   keywords: [
     "education",
     "AI",
     "students",
-    "schools",
     "colleges",
     "careers",
     "career development",
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Gnanadhan" }],
   openGraph: {
-    title: "Gnanadhan | AI Platform for Students, Schools & Careers",
+    title: "Gnanadhan | AI Platform for Students & Careers",
     description:
       "Modern AI-powered platform for education, career development, institutions and growth.",
     type: "website",
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gnanadhan | AI Platform for Students, Schools & Careers",
+    title: "Gnanadhan | AI Platform for Students & Careers",
     description:
       "Modern AI-powered platform for education, career development, institutions and growth.",
   },

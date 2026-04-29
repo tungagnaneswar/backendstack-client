@@ -10,7 +10,7 @@ export function HeroSection() {
     <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden">
       {/* Vibrant background gradient mesh */}
       <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-purple-50" />
-      
+
       {/* Background grid with color tint */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#e0e7ff_1px,transparent_1px),linear-gradient(to_bottom,#e0e7ff_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)]" />
 
@@ -63,7 +63,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.35 }}
             className="text-lg sm:text-xl text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed"
           >
-            AI-powered software for students, schools, colleges, and career
+            AI-powered software for students, colleges, and career
             success. One platform to transform every step of the education
             journey.
           </motion.p>
@@ -75,7 +75,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Link href="/learn/java-basics">
+            <Link href="/learn/java">
               <Button
                 size="lg"
                 className="h-12 px-7 text-[15px] font-medium rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-lg shadow-indigo-500/25 hover:shadow-xl hover:shadow-indigo-500/30 transition-all duration-300"
@@ -163,8 +163,8 @@ export function HeroSection() {
                   <div className="space-y-4">
                     {[
                       { item: "Introduction to Java", status: "Completed", date: "2 days ago", icon: "✅" },
-                      { item: "Data Structures Basics", status: "In Progress", date: "Today", icon: "⚡" },
-                      { item: "Spring Boot Pro", status: "Upcoming", date: "Next week", icon: "📚" },
+                      { item: "Data Structures & Algorithems", status: "In Progress", date: "Today", icon: "⚡" },
+                      { item: "System Design", status: "Upcoming", date: "Next week", icon: "📚" },
                     ].map((act, i) => (
                       <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100">
                         <div className="flex items-center gap-3">
@@ -174,10 +174,9 @@ export function HeroSection() {
                             <p className="text-[10px] text-slate-500">{act.date}</p>
                           </div>
                         </div>
-                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
-                          act.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' : 
-                          act.status === 'In Progress' ? 'bg-amber-100 text-amber-700' : 'bg-slate-200 text-slate-600'
-                        }`}>
+                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${act.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' :
+                            act.status === 'In Progress' ? 'bg-amber-100 text-amber-700' : 'bg-slate-200 text-slate-600'
+                          }`}>
                           {act.status}
                         </span>
                       </div>

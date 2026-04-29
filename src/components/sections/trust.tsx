@@ -2,8 +2,6 @@
 
 import {
   SectionWrapper,
-  StaggerContainer,
-  StaggerItem,
 } from "@/components/ui/motion-wrapper";
 import { Shield, Zap, Server, Award } from "lucide-react";
 
@@ -11,7 +9,7 @@ const trustItems = [
   {
     icon: Award,
     label: "Trusted by ambitious institutions",
-    description: "100+ schools and colleges across India",
+    description: "100+ colleges across India",
     color: "from-amber-500 to-orange-500",
     bgColor: "bg-amber-50",
     iconColor: "text-amber-600",

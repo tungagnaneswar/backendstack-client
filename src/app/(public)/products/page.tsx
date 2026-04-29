@@ -9,22 +9,14 @@ import {
 } from "@/components/ui/motion-wrapper";
 import {
   GraduationCap,
-  School,
   Building2,
-  Briefcase,
   FileText,
   Target,
   Code2,
   Bot,
-  Users,
-  DollarSign,
-  MessageSquare,
-  Bell,
   BarChart3,
   TrendingUp,
   UserCheck,
-  BookOpen,
-  ClipboardCheck,
   Award,
   ArrowRight,
 } from "lucide-react";
@@ -71,44 +63,6 @@ const productDetails = [
     ],
   },
   {
-    id: "schools",
-    title: "For Schools",
-    subtitle: "Modern school management",
-    description:
-      "Digitize your entire school ecosystem. From attendance to parent communication, automate the workflows that matter.",
-    icon: School,
-    gradient: "from-emerald-600 to-teal-600",
-    shadow: "shadow-emerald-500/20",
-    iconBg: "bg-emerald-50",
-    iconColor: "text-emerald-600",
-    features: [
-      {
-        icon: Users,
-        title: "Attendance System",
-        description:
-          "Biometric and app-based attendance with automated notifications.",
-      },
-      {
-        icon: DollarSign,
-        title: "Fee Management",
-        description:
-          "Online payments, receipts, reminders, and financial reports.",
-      },
-      {
-        icon: MessageSquare,
-        title: "Parent Communication",
-        description:
-          "Real-time updates, PTM scheduling, and direct messaging.",
-      },
-      {
-        icon: Bell,
-        title: "Digital Notice Board",
-        description:
-          "Announcements, circulars, and event notifications to all stakeholders.",
-      },
-    ],
-  },
-  {
     id: "colleges",
     title: "For Colleges",
     subtitle: "The career engine",
@@ -145,45 +99,7 @@ const productDetails = [
           "Skill-based rankings, CGPA tracking, and readiness scoring.",
       },
     ],
-  },
-  {
-    id: "businesses",
-    title: "For Businesses",
-    subtitle: "Talent at scale",
-    description:
-      "Find, assess, and train talent with modern tools. Built for companies hiring from campuses and beyond.",
-    icon: Briefcase,
-    gradient: "from-amber-600 to-orange-600",
-    shadow: "shadow-amber-500/20",
-    iconBg: "bg-amber-50",
-    iconColor: "text-amber-600",
-    features: [
-      {
-        icon: BookOpen,
-        title: "Training Platform",
-        description:
-          "Onboarding programs, skill development courses, and certifications.",
-      },
-      {
-        icon: Users,
-        title: "Hiring Suite",
-        description:
-          "Post JDs, schedule interviews, manage candidates end-to-end.",
-      },
-      {
-        icon: ClipboardCheck,
-        title: "Assessments",
-        description:
-          "Custom assessments, coding challenges, and psychometric tests.",
-      },
-      {
-        icon: BarChart3,
-        title: "Workforce Analytics",
-        description:
-          "Track performance, identify skill gaps, and plan L&D initiatives.",
-      },
-    ],
-  },
+  }
 ];
 
 export default function ProductsPage() {

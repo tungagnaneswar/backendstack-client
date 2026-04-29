@@ -51,7 +51,7 @@ export default function LoginPage() {
             </span>
           </h2>
           <p className="text-lg text-indigo-100/70 leading-relaxed mb-12 font-medium">
-            AI-powered tools for students, schools, colleges, and career success. Join thousands of institutions already on Gnanadhan.
+            AI-powered tools for students, colleges, and career success. Join thousands of institutions already on Gnanadhan.
           </p>
 
           {/* Stats */}

@@ -7,22 +7,14 @@ import {
 } from "@/components/ui/motion-wrapper";
 import {
   GraduationCap,
-  School,
   Building2,
-  Briefcase,
   FileText,
   Target,
   Code2,
   Bot,
-  Users,
-  DollarSign,
-  MessageSquare,
-  Bell,
   BarChart3,
   TrendingUp,
   UserCheck,
-  BookOpen,
-  ClipboardCheck,
   Award,
   ArrowRight,
 } from "lucide-react";
@@ -48,24 +40,6 @@ const products = [
     ],
   },
   {
-    title: "For Schools",
-    description:
-      "Digitize operations and create a seamless experience for parents and teachers.",
-    icon: School,
-    color: "from-emerald-500/10 to-teal-500/10",
-    hoverBg: "hover:bg-emerald-50",
-    iconColor: "text-emerald-600",
-    iconBg: "bg-emerald-100",
-    borderColor: "border-emerald-100",
-    featureBg: "bg-emerald-50/50",
-    features: [
-      { icon: Users, label: "Attendance System" },
-      { icon: DollarSign, label: "Fee Management" },
-      { icon: MessageSquare, label: "Parent Communication" },
-      { icon: Bell, label: "Notice Board" },
-    ],
-  },
-  {
     title: "For Colleges",
     description:
       "Transform your career cell into a data-driven powerhouse.",
@@ -82,25 +56,7 @@ const products = [
       { icon: UserCheck, label: "Partner Tools" },
       { icon: Award, label: "Student Rankings" },
     ],
-  },
-  {
-    title: "For Businesses",
-    description:
-      "Find, train, and assess talent with modern AI-powered tools.",
-    icon: Briefcase,
-    color: "from-amber-500/10 to-orange-500/10",
-    hoverBg: "hover:bg-amber-50",
-    iconColor: "text-amber-600",
-    iconBg: "bg-amber-100",
-    borderColor: "border-amber-100",
-    featureBg: "bg-amber-50/50",
-    features: [
-      { icon: BookOpen, label: "Training Platform" },
-      { icon: Users, label: "Hiring Suite" },
-      { icon: ClipboardCheck, label: "Assessments" },
-      { icon: BarChart3, label: "Workforce Analytics" },
-    ],
-  },
+  }
 ];
 
 export function ProductsSection() {

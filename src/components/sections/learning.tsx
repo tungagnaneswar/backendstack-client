@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BookOpen, ArrowRight, Clock, User, Tag } from "lucide-react";
 import Link from "next/link";
-import { getAllArticles } from "@/content/articles";
+import { getAllArticles, getArticleHref } from "@/content/articles";
 
 export function LearningSection() {
   const articles = getAllArticles();
@@ -57,7 +57,7 @@ export function LearningSection() {
                   </div>
                 </div>
 
-                <Link href={`/learn/${article.slug}`}>
+                <Link href={getArticleHref(article)}>
                   <Button
                     className="w-full h-12 rounded-2xl text-[15px] font-bold bg-slate-900 hover:bg-indigo-600 text-white transition-all duration-300"
                   >
@@ -68,7 +68,7 @@ export function LearningSection() {
               </div>
             </div>
           ))}
-          
+
           {/* Placeholder for more content */}
           <div className="group relative bg-gradient-to-br from-indigo-600 to-violet-700 rounded-3xl p-8 text-white shadow-xl shadow-indigo-500/20 flex flex-col justify-center items-center text-center">
             <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
