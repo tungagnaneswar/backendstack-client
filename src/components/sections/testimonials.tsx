@@ -24,7 +24,7 @@ const testimonials = [
   },
   {
     quote:
-      "Finally, an EdTech product that understands Indian institutions. The multi-language support was a game changer for us.",
+      "Finally, an EdTech product that understands modern educational institutions. The multi-language support was a game changer for us.",
     author: "Anita Desai",
     role: "Principal",
     org: "DPS Bangalore",

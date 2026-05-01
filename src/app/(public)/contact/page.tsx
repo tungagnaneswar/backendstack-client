@@ -35,7 +35,7 @@ const contactMethods = [
     icon: MapPin,
     title: "Visit Us",
     description: "Our headquarters",
-    value: "Hyderabad, India",
+    value: "University Campus",
     action: "#",
     color: "violet",
   },

@@ -10,7 +10,7 @@ import {
   Globe,
   Languages,
   Rocket,
-  IndianRupee,
+  Wallet,
   Headphones,
 } from "lucide-react";
 
@@ -24,9 +24,9 @@ const features = [
   },
   {
     icon: Globe,
-    title: "Built for India",
+    title: "Built for Students",
     description:
-      "Designed for Indian education systems, compliance standards, and local workflows.",
+      "Designed for modern education systems, compliance standards, and student workflows.",
     color: "blue",
   },
   {
@@ -44,10 +44,10 @@ const features = [
     color: "emerald",
   },
   {
-    icon: IndianRupee,
+    icon: Wallet,
     title: "Affordable Pricing",
     description:
-      "Transparent pricing designed for Indian institutions. No hidden costs.",
+      "Transparent pricing designed for educational institutions. No hidden costs.",
     color: "amber",
   },
   {
@@ -77,12 +77,12 @@ export function WhySection() {
             Why Gnanadhan
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 tracking-tight mb-4">
-            Built different,{" "}
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">built better</span>
+            Why choose{" "}
+            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">Gnanadhan</span>
           </h2>
           <p className="text-[16px] text-slate-500 leading-relaxed">
-            We&apos;re not another EdTech tool. We&apos;re building the infrastructure
-            layer for education in India.
+            More than just courses — we&apos;re building the complete learning
+            infrastructure to take you from beginner to job-ready.
           </p>
         </div>
 

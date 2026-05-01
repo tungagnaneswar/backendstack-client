@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Gnanadhan | AI Platform for Students & Careers",
   description:
-    "Modern AI-powered platform for education, career development, institutions and growth. Build the future of learning in India.",
+    "Modern AI-powered platform for education, career development, institutions and growth. Build the future of academic excellence.",
   keywords: [
     "education",
     "AI",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "colleges",
     "careers",
     "career development",
-    "India",
+    "Studies",
     "EdTech",
     "SaaS",
   ],

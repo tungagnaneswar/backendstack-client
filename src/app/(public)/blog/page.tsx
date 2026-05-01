@@ -6,9 +6,9 @@ import { ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
 
 const featuredPost = {
-  title: "Why India's Education System Needs an AI Infrastructure Layer",
+  title: "Why Modern Education Systems Need an AI Infrastructure Layer",
   excerpt:
-    "India has 1.5 million colleges and 40,000 colleges. Most still run on spreadsheets and WhatsApp groups. Here's our vision for changing that.",
+    "Millions of colleges globally still run on spreadsheets and legacy systems. Here's our vision for changing that.",
   category: "Vision",
   date: "Apr 15, 2026",
   readTime: "8 min read",
@@ -44,7 +44,7 @@ const posts = [
   {
     title: "From 0 to 100 Institutions: Our Growth Playbook",
     excerpt:
-      "The strategies, mistakes, and breakthroughs from our first year of scaling Gnanadhan across India.",
+      "The strategies, mistakes, and breakthroughs from our first year of scaling Gnanadhan globally.",
     category: "Growth",
     date: "Mar 20, 2026",
     readTime: "10 min read",
@@ -58,7 +58,7 @@ const posts = [
     readTime: "7 min read",
   },
   {
-    title: "The State of Campus Hiring in India: 2026 Report",
+    title: "The State of Campus Hiring Globally: 2026 Report",
     excerpt:
       "Key insights from analyzing 10,000+ career drives across 100+ institutions.",
     category: "Research",
@@ -92,7 +92,7 @@ export default function BlogPage() {
               </h1>
               <p className="text-lg text-neutral-500 max-w-2xl leading-relaxed">
                 Thoughts on education, technology, AI, and building the future
-                of learning in India.
+                of learning.
               </p>
             </FadeIn>
           </div>

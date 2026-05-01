@@ -11,7 +11,7 @@ import {
   ChevronUp,
   ChevronLeft,
   ChevronRight,
-  Link as LinkIcon,
+  Clipboard,
   Check,
   List,
   User,
@@ -29,6 +29,7 @@ import {
   X,
   ArrowUp,
 } from "lucide-react";
+import { getCourseBySlug } from "@/content/courses";
 import type { Article } from "@/content/articles";
 
 // Map section titles to icons for visual identification
@@ -286,6 +287,8 @@ function renderInline(text: string): React.ReactNode {
     const italicMatch = remaining.match(/\*(.*?)\*/);
     // Inline code
     const codeMatch = remaining.match(/`(.*?)`/);
+    // Markdown links [text](url)
+    const linkMatch = remaining.match(/\[([^\]]+)\]\(([^)]+)\)/);
 
     // Find earliest match
     const matches = [
@@ -293,6 +296,7 @@ function renderInline(text: string): React.ReactNode {
       boldMatch ? { type: "bold", match: boldMatch } : null,
       italicMatch ? { type: "italic", match: italicMatch } : null,
       codeMatch ? { type: "code", match: codeMatch } : null,
+      linkMatch ? { type: "link", match: linkMatch } : null,
     ]
       .filter(Boolean)
       .sort((a, b) => a!.match.index! - b!.match.index!);
@@ -342,6 +346,19 @@ function renderInline(text: string): React.ReactNode {
           </code>
         );
         break;
+      case "link":
+        parts.push(
+          <a
+            key={key++}
+            href={earliest.match[2]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-violet-600 hover:text-violet-800 underline underline-offset-2 decoration-violet-300 hover:decoration-violet-500 transition-colors"
+          >
+            {earliest.match[1]}
+          </a>
+        );
+        break;
     }
 
     remaining = remaining.slice(idx + earliest.match[0].length);
@@ -372,7 +389,7 @@ function CopyButton({ text }: { text: string }) {
         </>
       ) : (
         <>
-          <LinkIcon className="w-3 h-3" />
+          <Clipboard className="w-3 h-3" />
           Copy
         </>
       )}
@@ -381,6 +398,9 @@ function CopyButton({ text }: { text: string }) {
 }
 
 export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" }: { article: Article, courseArticles?: Article[], courseSlug?: string }) {
+  // Resolve course title for breadcrumb
+  const courseData = courseSlug ? getCourseBySlug(courseSlug) : null;
+  const courseTitle = courseData?.title || courseSlug;
   const [activeSection, setActiveSection] = useState(article.sections[0]?.id || "");
   const [showTocMobile, setShowTocMobile] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -470,10 +490,10 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
           <FadeIn>
             {/* Breadcrumb */}
             {courseSlug && (
-              <nav className="flex items-center gap-2 text-[13px] text-neutral-400 mb-6">
-                <Link href="/learn" className="hover:text-neutral-600 transition-colors">Learn</Link>
+              <nav className="flex items-center gap-2 text-[13px] text-neutral-400 mb-6" aria-label="Breadcrumb">
+                <Link href="/courses" className="hover:text-neutral-600 transition-colors">Courses</Link>
                 <ChevronRight className="w-3.5 h-3.5" />
-                <Link href={`/learn/${courseSlug}`} className="hover:text-neutral-600 transition-colors capitalize">{courseSlug}</Link>
+                <Link href={`/courses/${courseSlug}`} className="hover:text-neutral-600 transition-colors">{courseTitle}</Link>
                 <ChevronRight className="w-3.5 h-3.5" />
                 <span className="text-neutral-600 font-medium truncate max-w-[200px]">{article.title}</span>
               </nav>
@@ -530,13 +550,13 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                 <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-widest mb-4">
                   Course Lessons
                 </p>
-                <nav className="space-y-1">
+                <nav className="space-y-1 max-h-[calc(100vh-10rem)] overflow-y-auto pr-1">
                   {courseArticles.map((a, idx) => {
                     const isActive = a.slug === article.slug;
                     return (
                       <Link
                         key={a.slug}
-                        href={`/learn/${courseSlug}/${a.slug}`}
+                        href={`/courses/${courseSlug}/${a.slug}`}
                         className={`block w-full text-left px-3 py-2 rounded-lg text-[13px] transition-all duration-200 ${isActive
                           ? "bg-violet-50 text-violet-700 font-semibold"
                           : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-50"
@@ -642,7 +662,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                   >
                     <div className="flex items-center gap-3 mb-6">
                       <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-violet-50 text-violet-600">
-                        <SectionIcon className="w-4.5 h-4.5" />
+                        <SectionIcon className="w-[18px] h-[18px]" />
                       </span>
                       <div className="flex items-center gap-2.5">
                         <span className="text-[12px] font-semibold text-neutral-400">
@@ -669,14 +689,32 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                 <h3 className="text-[20px] font-bold text-neutral-900 mb-2">
                   You made it to the end! 🎉
                 </h3>
-                <p className="text-[15px] text-neutral-500 max-w-md mx-auto leading-relaxed mb-6">
+                <p className="text-[15px] text-neutral-500 max-w-md mx-auto leading-relaxed mb-4">
                   If this article helped you understand {article.title.split("–")[0].trim()},
                   share it with a friend who&apos;s learning too. Keep building, keep coding.
                 </p>
-                <div className="flex items-center justify-center gap-2 text-[13px] text-neutral-400">
+                <div className="flex items-center justify-center gap-2 text-[13px] text-neutral-400 mb-6">
                   <Check className="w-4 h-4 text-emerald-500" />
                   <span>{visitedSections.size} of {article.sections.length} sections visited</span>
                 </div>
+                {nextArticle && (
+                  <Link
+                    href={`/courses/${courseSlug}/${nextArticle.slug}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-neutral-900 text-white text-[13px] font-semibold rounded-xl hover:bg-neutral-800 transition-all duration-300 shadow-md hover:-translate-y-0.5"
+                  >
+                    Continue to Next Lesson
+                    <ChevronRight className="w-4 h-4" />
+                  </Link>
+                )}
+                {!nextArticle && courseSlug && (
+                  <Link
+                    href={`/courses/${courseSlug}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-neutral-900 text-white text-[13px] font-semibold rounded-xl hover:bg-neutral-800 transition-all duration-300 shadow-md hover:-translate-y-0.5"
+                  >
+                    Back to Course Overview
+                    <ChevronRight className="w-4 h-4" />
+                  </Link>
+                )}
               </div>
 
               {/* Next / Previous Lesson Navigation */}
@@ -684,7 +722,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                 <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {prevArticle ? (
                     <Link
-                      href={`/learn/${courseSlug}/${prevArticle.slug}`}
+                      href={`/courses/${courseSlug}/${prevArticle.slug}`}
                       className="group flex items-center gap-3 p-5 rounded-2xl border border-neutral-200/60 hover:border-violet-200 hover:bg-violet-50/30 transition-all duration-300"
                     >
                       <ChevronLeft className="w-5 h-5 text-neutral-400 group-hover:text-violet-500 transition-colors shrink-0" />
@@ -696,7 +734,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                   ) : <div />}
                   {nextArticle && (
                     <Link
-                      href={`/learn/${courseSlug}/${nextArticle.slug}`}
+                      href={`/courses/${courseSlug}/${nextArticle.slug}`}
                       className="group flex items-center justify-end gap-3 p-5 rounded-2xl border border-neutral-200/60 hover:border-violet-200 hover:bg-violet-50/30 transition-all duration-300 text-right"
                     >
                       <div className="min-w-0">

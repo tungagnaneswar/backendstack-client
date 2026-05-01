@@ -32,6 +32,7 @@ const products = [
     iconBg: "bg-blue-100",
     borderColor: "border-blue-100",
     featureBg: "bg-blue-50/50",
+    featureHoverBorder: "group-hover:border-blue-100",
     features: [
       { icon: FileText, label: "AI Resume Builder" },
       { icon: Target, label: "Career Prep" },
@@ -50,6 +51,7 @@ const products = [
     iconBg: "bg-violet-100",
     borderColor: "border-violet-100",
     featureBg: "bg-violet-50/50",
+    featureHoverBorder: "group-hover:border-violet-100",
     features: [
       { icon: BarChart3, label: "Career Dashboard" },
       { icon: TrendingUp, label: "Analytics & Reports" },
@@ -73,7 +75,7 @@ export function ProductsSection() {
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 tracking-tight mb-4">
             One platform,{" "}
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">every stakeholder</span>
+            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">built for everyone</span>
           </h2>
           <p className="text-[16px] text-slate-500 leading-relaxed">
             Purpose-built tools for every part of the education ecosystem.
@@ -117,7 +119,7 @@ export function ProductsSection() {
                     {product.features.map((feature) => (
                       <div
                         key={feature.label}
-                        className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl ${product.featureBg} group-hover:bg-white border border-transparent group-hover:border-${product.borderColor} transition-all duration-300 shadow-sm shadow-transparent group-hover:shadow-indigo-500/5`}
+                        className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl ${product.featureBg} group-hover:bg-white border border-transparent ${product.featureHoverBorder} transition-all duration-300 shadow-sm shadow-transparent group-hover:shadow-indigo-500/5`}
                       >
                         <feature.icon className={`w-4 h-4 ${product.iconColor} flex-shrink-0 opacity-80`} />
                         <span className="text-[13px] font-semibold text-slate-700">

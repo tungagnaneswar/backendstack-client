@@ -24,7 +24,7 @@ import Link from "next/link";
 const perks = [
   { icon: Heart, title: "Health Insurance", description: "Comprehensive coverage for you and your family" },
   { icon: Zap, title: "Flexible Hours", description: "Work when you're most productive" },
-  { icon: Globe, title: "Remote First", description: "Work from anywhere in India" },
+  { icon: Globe, title: "Remote First", description: "Work from anywhere in the world" },
   { icon: Coffee, title: "Team Retreats", description: "Quarterly offsites to recharge" },
   { icon: BookOpen, title: "Learning Budget", description: "₹50K/year for courses, conferences, books" },
   { icon: TrendingUp, title: "Equity (ESOPs)", description: "Own a piece of what you're building" },
@@ -34,7 +34,7 @@ const openings = [
   {
     title: "Senior Full Stack Engineer",
     department: "Engineering",
-    location: "Remote (India)",
+    location: "Remote (Global)",
     type: "Full-time",
     description: "Build and scale our core platform using Next.js, TypeScript, and PostgreSQL.",
   },
@@ -48,7 +48,7 @@ const openings = [
   {
     title: "Product Designer",
     department: "Design",
-    location: "Remote (India)",
+    location: "Remote (Global)",
     type: "Full-time",
     description: "Own the end-to-end design of our products. We care deeply about craft.",
   },
@@ -57,7 +57,7 @@ const openings = [
     department: "Marketing",
     location: "Hyderabad",
     type: "Full-time",
-    description: "Drive user acquisition and brand awareness across campuses in India.",
+    description: "Drive user acquisition and brand awareness across college campuses.",
   },
   {
     title: "Customer Success Lead",
@@ -69,7 +69,7 @@ const openings = [
   {
     title: "Content Writer (EdTech)",
     department: "Marketing",
-    location: "Remote (India)",
+    location: "Remote (Global)",
     type: "Full-time",
     description: "Create compelling content — blog posts, case studies, whitepapers — for our brand.",
   },
@@ -94,10 +94,10 @@ export default function CareersPage() {
               </p>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-900 tracking-tight mb-6 leading-tight">
                 Help us build the future of{" "}
-                <span className="text-neutral-400">Indian education</span>
+                <span className="text-neutral-400">modern education</span>
               </h1>
               <p className="text-lg text-neutral-500 leading-relaxed mb-8">
-                We&apos;re a small, ambitious team solving a massive problem.
+                We&apos;re a small, passionate team solving a massive problem.
                 If you want to do the most impactful work of your career — while
                 having fun — you&apos;ll fit right in.
               </p>

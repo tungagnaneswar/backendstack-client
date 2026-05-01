@@ -13,12 +13,6 @@ const footerLinks = {
     { href: "/blog", label: "Blog" },
     { href: "/contact", label: "Contact" },
   ],
-  Resources: [
-    { href: "#", label: "Documentation" },
-    { href: "#", label: "API Reference" },
-    { href: "#", label: "Changelog" },
-    { href: "#", label: "Status" },
-  ],
   Legal: [
     { href: "#", label: "Privacy" },
     { href: "#", label: "Terms" },
@@ -48,8 +42,8 @@ export function Footer() {
                 </span>
               </Link>
               <p className="text-sm text-slate-400 leading-relaxed max-w-xs mb-8">
-                AI-powered platform for students, colleges, and career
-                growth. Building the future of learning in India.
+                Platform for students, colleges, and career
+                growth.
               </p>
               <div className="flex items-center gap-4">
                 {[
@@ -97,17 +91,10 @@ export function Footer() {
         <Separator className="bg-slate-800" />
 
         {/* Bottom Bar */}
-        <div className="py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="py-10 flex flex-col sm:flex-row items-center justify-center gap-6">
           <p className="text-sm text-slate-500 font-medium">
             © 2026 Gnanadhan. All rights reserved.
           </p>
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-slate-500 font-medium">Built with</span>
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/50 border border-slate-700/50">
-              <span className="animate-pulse text-rose-500">❤️</span>
-              <span className="text-sm text-slate-300 font-bold">in India</span>
-            </div>
-          </div>
         </div>
       </div>
     </footer>

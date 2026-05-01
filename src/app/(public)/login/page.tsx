@@ -7,11 +7,11 @@ import { Separator } from "@/components/ui/separator";
 import { ArrowRight, Eye, EyeOff, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState, useActionState } from "react";
-import { loginAdmin } from "@/modules/auth/auth.controller";
+import { loginAction } from "@/apiService/authApi";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
-  const [state, formAction, isPending] = useActionState(loginAdmin, undefined);
+  const [state, formAction, isPending] = useActionState(loginAction, undefined);
 
   return (
     <div className="min-h-screen flex bg-white">
@@ -31,7 +31,7 @@ export default function LoginPage() {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/10 mb-8 backdrop-blur-md">
             <Sparkles className="w-4 h-4 text-amber-400" />
             <span className="text-[12px] font-bold text-indigo-100 tracking-wider uppercase">
-              India&apos;s Education OS
+              The Ultimate Education OS
             </span>
           </div>
 
@@ -47,7 +47,7 @@ export default function LoginPage() {
           <h2 className="text-3xl lg:text-4xl font-black text-white tracking-tight mb-6 leading-tight">
             Powering the next generation of{" "}
             <span className="bg-gradient-to-r from-indigo-300 via-violet-200 to-white bg-clip-text text-transparent">
-              Indian learners.
+              dedicated learners.
             </span>
           </h2>
           <p className="text-lg text-indigo-100/70 leading-relaxed mb-12 font-medium">
@@ -197,8 +197,8 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <Button 
-              type="submit" 
+            <Button
+              type="submit"
               disabled={isPending}
               className="w-full h-14 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-[16px] font-black shadow-xl shadow-indigo-500/20 transform hover:-translate-y-1 transition-all mt-4"
             >

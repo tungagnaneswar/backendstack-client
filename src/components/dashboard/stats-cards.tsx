@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Users, GraduationCap, TrendingUp, IndianRupee, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { Users, GraduationCap, TrendingUp, Wallet, ArrowUpRight, ArrowDownRight } from "lucide-react";
 
 const stats = [
   {
@@ -36,7 +36,7 @@ const stats = [
     value: "₹24.5L",
     change: "+18.1%",
     trend: "up" as const,
-    icon: IndianRupee,
+    icon: Wallet,
     color: "bg-amber-50 text-amber-600 border-amber-100",
     gradient: "from-amber-600 to-orange-600",
   },
@@ -55,18 +55,17 @@ export function StatsCards() {
         >
           {/* Subtle hover background highlight */}
           <div className={`absolute inset-0 bg-gradient-to-br ${stat.gradient} opacity-0 group-hover:opacity-[0.03] transition-opacity duration-500`} />
-          
+
           <div className="relative z-10">
             <div className="flex items-start justify-between mb-5">
               <div className={`w-12 h-12 rounded-2xl ${stat.color} flex items-center justify-center border shadow-sm group-hover:scale-110 transition-transform`}>
                 <stat.icon className="w-6 h-6" />
               </div>
               <div
-                className={`flex items-center gap-1 text-[12px] font-black px-2.5 py-1.5 rounded-xl border ${
-                  stat.trend === "up"
+                className={`flex items-center gap-1 text-[12px] font-black px-2.5 py-1.5 rounded-xl border ${stat.trend === "up"
                     ? "text-emerald-700 bg-emerald-50 border-emerald-100"
                     : "text-rose-700 bg-rose-50 border-rose-100"
-                }`}
+                  }`}
               >
                 {stat.trend === "up" ? (
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -76,7 +75,7 @@ export function StatsCards() {
                 {stat.change}
               </div>
             </div>
-            
+
             <p className="text-[14px] text-slate-500 font-bold uppercase tracking-widest mb-1">{stat.label}</p>
             <div className="flex items-baseline gap-2">
               <p className="text-3xl font-black text-slate-900 tracking-tighter group-hover:text-indigo-600 transition-colors">

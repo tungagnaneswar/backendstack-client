@@ -39,7 +39,7 @@ export function getCourseSlugForArticle(article: Article): string {
 
 export function getArticleHref(article: Article): string {
   const courseSlug = getCourseSlugForArticle(article);
-  return `/learn/${courseSlug}/${article.slug}`;
+  return `/courses/${courseSlug}/${article.slug}`;
 }
 
 export function getArticleBySlug(slug: string): Article | undefined {

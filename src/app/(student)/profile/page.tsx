@@ -248,7 +248,7 @@ export default function ProfilePage() {
                   {[
                     { icon: Mail, text: "gnaneswar@example.com" },
                     { icon: Phone, text: "+91 98765 43210" },
-                    { icon: MapPin, text: "Hyderabad, India" },
+                    { icon: MapPin, text: "Campus Library" },
                     { icon: Calendar, text: "Joined August 2023" },
                   ].map(({ icon: Icon, text }) => (
                     <div key={text} className="flex items-center gap-3 text-slate-500">

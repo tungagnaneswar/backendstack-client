@@ -14,7 +14,7 @@ const values = [
     icon: Target,
     title: "Mission-Driven",
     description:
-      "Every feature we build starts with one question: does this improve learning outcomes for students in India?",
+      "Every feature we build starts with one question: does this improve learning outcomes for students or not?",
     color: "indigo",
   },
   {
@@ -57,7 +57,7 @@ const team = [
   {
     name: "Engineering Team",
     role: "Product & Engineering",
-    bio: "Building world-class software from India, for India.",
+    bio: "Building world-class software for students, by students.",
     gradient: "from-violet-500 to-purple-500",
   },
   {
@@ -69,7 +69,7 @@ const team = [
 ];
 
 const timeline = [
-  { year: "2024", event: "Gnanadhan founded with a vision to transform Indian education", color: "bg-indigo-500" },
+  { year: "2024", event: "Gnanadhan founded with a vision to transform global education", color: "bg-indigo-500" },
   { year: "2024", event: "Launched MVP — career management for 5 pilot colleges", color: "bg-blue-500" },
   { year: "2025", event: "Expanded to school management and student career tools", color: "bg-violet-500" },
   { year: "2025", event: "100+ institutions onboarded across 10 states", color: "bg-emerald-500" },
@@ -89,11 +89,11 @@ export default function AboutPage() {
               </p>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight mb-6 leading-tight">
                 Building the infrastructure for{" "}
-                <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">India&apos;s education</span>
+                <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">modern education</span>
               </h1>
               <p className="text-lg text-slate-500 leading-relaxed max-w-2xl font-medium">
                 Gnanadhan (ज्ञानधन) means &ldquo;Knowledge is Wealth.&rdquo; We believe every
-                student in India deserves access to world-class tools to learn,
+                student deserves access to world-class tools to learn,
                 grow, and succeed. We&apos;re building the technology to make that
                 happen.
               </p>
@@ -111,7 +111,7 @@ export default function AboutPage() {
                 </h2>
                 <p className="text-[17px] text-slate-500 leading-relaxed mb-8 font-medium">
                   What started as a frustration with outdated career processes
-                  at Indian colleges has grown into a comprehensive platform
+                  at top colleges has grown into a comprehensive platform
                   serving the entire education ecosystem. We&apos;re just getting
                   started.
                 </p>

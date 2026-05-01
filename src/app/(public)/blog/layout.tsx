@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Blog | Gnanadhan",
   description:
-    "Insights on education technology, AI in learning, career trends, and building the future of education in India.",
+    "Insights on education technology, AI in learning, career trends, and building the future of education.",
 };
 
 export default function BlogLayout({ children }: { children: React.ReactNode }) {

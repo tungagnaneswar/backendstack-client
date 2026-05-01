@@ -8,8 +8,8 @@ import { Shield, Zap, Server, Award } from "lucide-react";
 const trustItems = [
   {
     icon: Award,
-    label: "Trusted by ambitious institutions",
-    description: "100+ colleges across India",
+    label: "Trusted by Top institutions",
+    description: "100+ colleges worldwide",
     color: "from-amber-500 to-orange-500",
     bgColor: "bg-amber-50",
     iconColor: "text-amber-600",
@@ -44,24 +44,6 @@ export function TrustSection() {
   return (
     <SectionWrapper className="py-20 lg:py-28 border-t border-indigo-100/60 bg-gradient-to-b from-white to-indigo-50/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Logos placeholder */}
-        <p className="text-center text-[13px] font-semibold text-indigo-400 uppercase tracking-widest mb-12">
-          Trusted by forward-thinking institutions
-        </p>
-
-        <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 mb-16">
-          {["IIT Delhi", "BITS Pilani", "VIT University", "NIT Trichy", "IIIT Hyderabad", "Manipal University"].map(
-            (name, i) => (
-              <div
-                key={name}
-                className="text-[15px] font-semibold text-indigo-200 hover:text-indigo-500 transition-colors duration-300 cursor-default"
-              >
-                {name}
-              </div>
-            )
-          )}
-        </div>
-
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {trustItems.map((item, i) => (
             <div

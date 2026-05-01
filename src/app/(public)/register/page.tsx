@@ -7,11 +7,11 @@ import { Separator } from "@/components/ui/separator";
 import { ArrowRight, Eye, EyeOff, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState, useActionState } from "react";
-import { registerStudent } from "@/modules/auth/auth.controller";
+import { registerAction } from "@/apiService/authApi";
 
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
-  const [state, formAction, isPending] = useActionState(registerStudent, undefined);
+  const [state, formAction, isPending] = useActionState(registerAction, undefined);
 
   return (
     <div className="min-h-screen flex bg-white">
@@ -150,7 +150,7 @@ export default function RegisterPage() {
                 {state.error}
               </div>
             )}
-            
+
             <div className="space-y-2">
               <label className="text-[13px] font-bold text-slate-700 ml-1 uppercase tracking-wider">
                 Full Name
@@ -163,7 +163,7 @@ export default function RegisterPage() {
                 className="h-12 rounded-2xl border-slate-200 focus:border-indigo-400 focus:ring-indigo-100 text-[15px] px-5 transition-all"
               />
             </div>
-            
+
             <div className="space-y-2">
               <label className="text-[13px] font-bold text-slate-700 ml-1 uppercase tracking-wider">
                 Email Address
@@ -176,7 +176,7 @@ export default function RegisterPage() {
                 className="h-12 rounded-2xl border-slate-200 focus:border-indigo-400 focus:ring-indigo-100 text-[15px] px-5 transition-all"
               />
             </div>
-            
+
             <div className="space-y-2">
               <div className="flex items-center justify-between ml-1">
                 <label className="text-[13px] font-bold text-slate-700 uppercase tracking-wider">
@@ -206,8 +206,8 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            <Button 
-              type="submit" 
+            <Button
+              type="submit"
               disabled={isPending}
               className="w-full h-14 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-[16px] font-black shadow-xl shadow-indigo-500/20 transform hover:-translate-y-1 transition-all mt-4"
             >

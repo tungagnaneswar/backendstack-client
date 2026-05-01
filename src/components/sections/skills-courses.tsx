@@ -1,43 +1,13 @@
 "use client";
 
-import {
-    SectionWrapper,
-    StaggerContainer,
-    StaggerItem,
-} from "@/components/ui/motion-wrapper";
-import {
-    Code2,
-    Zap,
-    Sparkles,
-    Database,
-    Cloud,
-    GitBranch,
-    Network,
-    ArrowRight,
-    Coffee,
-    Braces,
-    Atom,
-    Server,
-    Layers,
-} from "lucide-react";
+import { SectionWrapper, StaggerContainer, StaggerItem } from "@/components/ui/motion-wrapper";
+import { Code2, Zap, Sparkles, Database, Cloud, GitBranch, Network, ArrowRight, Coffee, Braces, Atom, Server, Layers } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { getCourses } from "@/content/courses";
 
 // Map icon names to actual icon components
-const iconMap: Record<string, any> = {
-    Code2,
-    Zap,
-    Sparkles,
-    Database,
-    Cloud,
-    GitBranch,
-    Network,
-    Coffee,
-    Braces,
-    Atom,
-    Server,
-    Layers,
-};
+const iconMap: Record<string, LucideIcon> = { Code2, Zap, Sparkles, Database, Cloud, GitBranch, Network, Coffee, Braces, Atom, Server, Layers, };
 
 export function SkillsCoursesSection() {
     const courses = getCourses();
@@ -76,7 +46,7 @@ export function SkillsCoursesSection() {
 
                         return (
                             <StaggerItem key={course.id}>
-                                <Link href={`/learn/${course.slug}`}>
+                                <Link href={`/courses/${course.slug}`}>
                                     <div
                                         className={`group relative rounded-2xl border ${course.borderColor} bg-white p-6 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-500 overflow-hidden h-full flex flex-col cursor-pointer`}
                                     >
@@ -149,19 +119,6 @@ export function SkillsCoursesSection() {
                         );
                     })}
                 </StaggerContainer>
-
-                {/* CTA Section */}
-                <div className="mt-16 lg:mt-20 text-center">
-                    <p className="text-slate-600 mb-4">
-                        Want to learn more or explore other topics?
-                    </p>
-                    <Link href="/contact">
-                        <button className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold hover:shadow-lg hover:shadow-indigo-500/30 transition-all duration-300 hover:scale-105">
-                            Get in Touch
-                            <ArrowRight className="w-4 h-4" />
-                        </button>
-                    </Link>
-                </div>
             </div>
         </SectionWrapper>
     );

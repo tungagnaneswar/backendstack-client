@@ -45,7 +45,7 @@ export default function PricingPage() {
                 <span className="text-neutral-400">your institution&apos;s future</span>
               </h1>
               <p className="text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-                Transparent pricing designed for Indian institutions. Start free
+                Transparent pricing designed for educational institutions. Start free
                 and scale as your needs grow.
               </p>
             </FadeIn>
