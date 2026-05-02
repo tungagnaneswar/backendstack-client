@@ -5,6 +5,7 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/ui/motion-wrapper";
+import { SectionHeader } from "@/components/ui/section-header";
 import {
   GraduationCap,
   Building2,
@@ -27,7 +28,6 @@ const products = [
       "Everything you need to build skills, prepare for careers, and launch your journey.",
     icon: GraduationCap,
     color: "from-blue-500/10 to-indigo-500/10",
-    hoverBg: "hover:bg-blue-50",
     iconColor: "text-blue-600",
     iconBg: "bg-blue-100",
     borderColor: "border-blue-100",
@@ -46,7 +46,6 @@ const products = [
       "Transform your career cell into a data-driven powerhouse.",
     icon: Building2,
     color: "from-violet-500/10 to-purple-500/10",
-    hoverBg: "hover:bg-violet-50",
     iconColor: "text-violet-600",
     iconBg: "bg-violet-100",
     borderColor: "border-violet-100",
@@ -63,34 +62,26 @@ const products = [
 
 export function ProductsSection() {
   return (
-    <SectionWrapper className="py-24 lg:py-32 bg-white relative overflow-hidden">
+    <SectionWrapper className="section-padding bg-white relative overflow-hidden">
       {/* Decorative background element */}
       <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[500px] h-[500px] bg-indigo-50/50 rounded-full blur-3xl opacity-50" />
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 lg:mb-20">
-          <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
-            Products
-          </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 tracking-tight mb-4">
-            One platform,{" "}
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">built for everyone</span>
-          </h2>
-          <p className="text-[16px] text-slate-500 leading-relaxed">
-            Purpose-built tools for every part of the education ecosystem.
-            Modular, powerful, and designed to work together.
-          </p>
-        </div>
+      <div className="container-page relative">
+        <SectionHeader
+          badge="Products"
+          title="One platform,"
+          gradientText="built for everyone"
+          subtitle="Purpose-built tools for every part of the education ecosystem. Modular, powerful, and designed to work together."
+        />
 
         {/* Product Cards */}
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6" staggerDelay={0.12}>
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8" staggerDelay={0.12}>
           {products.map((product) => (
             <StaggerItem key={product.title}>
-              <div className={`group relative rounded-3xl border ${product.borderColor} bg-white p-8 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-500 overflow-hidden`}>
+              <div className={`group relative rounded-[var(--card-radius-lg)] border ${product.borderColor} bg-white p-8 lg:p-10 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-500 overflow-hidden`}>
                 {/* Subtle gradient background on hover */}
                 <div
-                  className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${product.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                  className={`absolute inset-0 rounded-[var(--card-radius-lg)] bg-gradient-to-br ${product.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
                 />
 
                 <div className="relative">
@@ -119,7 +110,7 @@ export function ProductsSection() {
                     {product.features.map((feature) => (
                       <div
                         key={feature.label}
-                        className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl ${product.featureBg} group-hover:bg-white border border-transparent ${product.featureHoverBorder} transition-all duration-300 shadow-sm shadow-transparent group-hover:shadow-indigo-500/5`}
+                        className={`flex items-center gap-2.5 px-4 py-3.5 rounded-2xl ${product.featureBg} group-hover:bg-white border border-transparent ${product.featureHoverBorder} transition-all duration-300 shadow-sm shadow-transparent group-hover:shadow-indigo-500/5`}
                       >
                         <feature.icon className={`w-4 h-4 ${product.iconColor} flex-shrink-0 opacity-80`} />
                         <span className="text-[13px] font-semibold text-slate-700">

@@ -26,7 +26,7 @@ export function HeroSection() {
       <div className="absolute top-20 right-1/4 w-[500px] h-[500px] bg-gradient-to-bl from-amber-200/30 via-pink-200/25 to-transparent rounded-full blur-3xl" />
       <div className="absolute bottom-20 left-1/3 w-[400px] h-[400px] bg-gradient-to-tr from-emerald-200/20 via-cyan-200/15 to-transparent rounded-full blur-3xl" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-16 sm:pb-20">
+      <div className="relative container-page pt-28 sm:pt-32 pb-16 sm:pb-20">
         <div className="text-center max-w-4xl mx-auto">
           {/* Badge */}
           <motion.div

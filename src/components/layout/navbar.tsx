@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, ChevronRight, BookOpen, GraduationCap, Bot, FileText, Brain, LogOut, User, ChevronDown, } from "lucide-react";
+import { Menu, ChevronRight, BookOpen, GraduationCap, Bot, FileText, Brain, LogOut, User, ChevronDown, Zap, X } from "lucide-react";
 import { logoutAction } from "@/apiService/authApi";
 
 import type { LucideIcon } from "lucide-react";
@@ -32,11 +32,11 @@ const publicNavLinks: NavLink[] = [
 ];
 
 const authNavLinks: NavLink[] = [
+  { href: "/dashboard", label: "Dashboard", icon: Zap, badge: "New" },
   { href: "/courses", label: "Courses", icon: BookOpen },
   { href: "/my-courses", label: "My Courses", icon: GraduationCap },
-  { href: "/ai-assistant", label: "AI Assistant", icon: Bot, badge: "New" },
+  { href: "/ai-assistant", label: "AI Assistant", icon: Bot },
   { href: "/resume-builder", label: "Resume Builder", icon: FileText },
-  { href: "/quizzes", label: "Quizzes", icon: Brain },
 ];
 
 export function Navbar({ user }: { user?: NavUser | null }) {
@@ -84,6 +84,7 @@ export function Navbar({ user }: { user?: NavUser | null }) {
 
   return (
     <motion.header
+      data-slot="navbar-header"
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -248,6 +249,10 @@ export function Navbar({ user }: { user?: NavUser | null }) {
                       Gnanadhan
                     </span>
                   </Link>
+                  <Button variant="ghost" size="icon" onClick={() => setMobileOpen(false)} className="h-8 w-8 text-slate-500 hover:bg-slate-100 rounded-lg">
+                    <X className="h-5 w-5" />
+                    <span className="sr-only">Close menu</span>
+                  </Button>
                 </div>
 
                 {/* Logged-in user info in mobile */}

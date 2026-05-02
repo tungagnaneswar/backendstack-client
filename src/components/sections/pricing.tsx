@@ -1,6 +1,7 @@
 "use client";
 
 import { SectionWrapper } from "@/components/ui/motion-wrapper";
+import { SectionHeader } from "@/components/ui/section-header";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Check, ArrowRight, Sparkles } from "lucide-react";
@@ -12,7 +13,6 @@ const plans = [
     description: "Perfect for getting started with a single campus.",
     price: "₹4,999",
     period: "/month",
-    color: "blue",
     features: [
       "Up to 500 students",
       "Basic career tools",
@@ -29,7 +29,6 @@ const plans = [
     description: "For institutions ready to scale their impact.",
     price: "₹14,999",
     period: "/month",
-    color: "indigo",
     features: [
       "Up to 5,000 students",
       "Advanced AI features",
@@ -48,7 +47,6 @@ const plans = [
     description: "For university groups and large institutions.",
     price: "Custom",
     period: "",
-    color: "violet",
     features: [
       "Unlimited students",
       "Dedicated infrastructure",
@@ -66,26 +64,20 @@ const plans = [
 
 export function PricingSection() {
   return (
-    <SectionWrapper className="py-24 lg:py-32 bg-slate-50/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16 lg:mb-20">
-          <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
-            Pricing
-          </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 tracking-tight mb-4">
-            Simple, transparent{" "}
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">pricing</span>
-          </h2>
-          <p className="text-[16px] text-slate-500 leading-relaxed">
-            Start free, scale as you grow. No hidden fees, no surprises.
-          </p>
-        </div>
+    <SectionWrapper className="section-padding bg-slate-50/50">
+      <div className="container-page">
+        <SectionHeader
+          badge="Pricing"
+          title="Simple, transparent"
+          gradientText="pricing"
+          subtitle="Start free, scale as you grow. No hidden fees, no surprises."
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className={`relative rounded-3xl p-8 transition-all duration-500 ${
+              className={`relative rounded-[var(--card-radius-lg)] p-8 transition-all duration-500 ${
                 plan.popular
                   ? "bg-gradient-to-b from-indigo-600 to-violet-700 text-white shadow-2xl shadow-indigo-500/30 scale-[1.05] z-10 border-0"
                   : "bg-white border border-slate-200/80 hover:shadow-xl hover:shadow-indigo-500/5 hover:border-indigo-100"

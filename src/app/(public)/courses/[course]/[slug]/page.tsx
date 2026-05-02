@@ -55,5 +55,66 @@ export default async function LearnArticlePage({ params }: Props) {
     (a) => getCourseSlugForArticle(a) === course
   );
 
-  return <ArticleRenderer article={article} courseArticles={courseArticles} courseSlug={course} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: article.title,
+            description: article.description,
+            author: {
+              "@type": "Person",
+              name: article.author,
+            },
+            datePublished: article.date,
+            publisher: {
+              "@type": "Organization",
+              name: "Gnanadhan",
+              logo: {
+                "@type": "ImageObject",
+                url: "https://gnanadhan.com/favicon.ico",
+              },
+            },
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": `https://gnanadhan.com/courses/${course}/${slug}`,
+            },
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Courses",
+                item: "https://gnanadhan.com/courses",
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: course,
+                item: `https://gnanadhan.com/courses/${course}`,
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: article.title,
+                item: `https://gnanadhan.com/courses/${course}/${slug}`,
+              },
+            ],
+          }),
+        }}
+      />
+      <ArticleRenderer article={article} courseArticles={courseArticles} courseSlug={course} />
+    </>
+  );
 }

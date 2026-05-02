@@ -1,6 +1,7 @@
 "use client";
 
 import { SectionWrapper, StaggerContainer, StaggerItem } from "@/components/ui/motion-wrapper";
+import { SectionHeader } from "@/components/ui/section-header";
 import { Code2, Zap, Sparkles, Database, Cloud, GitBranch, Network, ArrowRight, Coffee, Braces, Atom, Server, Layers } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
@@ -13,28 +14,18 @@ export function SkillsCoursesSection() {
     const courses = getCourses();
 
     return (
-        <SectionWrapper className="py-24 lg:py-32 bg-gradient-to-b from-white via-slate-50/30 to-white relative overflow-hidden">
+        <SectionWrapper className="section-padding bg-gradient-to-b from-white via-slate-50/30 to-white relative overflow-hidden">
             {/* Decorative background elements */}
             <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[500px] h-[500px] bg-indigo-50/50 rounded-full blur-3xl opacity-50" />
             <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-[500px] h-[500px] bg-violet-50/50 rounded-full blur-3xl opacity-50" />
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-                {/* Section Header */}
-                <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
-                    <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
-                        Learn & Grow
-                    </p>
-                    <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 tracking-tight mb-4">
-                        Master the skills for your{" "}
-                        <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-                            future career
-                        </span>
-                    </h2>
-                    <p className="text-[16px] text-slate-500 leading-relaxed">
-                        Learn in-demand programming skills with our comprehensive courses. From fundamentals to advanced topics,
-                        designed to accelerate your career growth.
-                    </p>
-                </div>
+            <div className="container-page relative">
+                <SectionHeader
+                    badge="Learn & Grow"
+                    title="Master the skills for your"
+                    gradientText="future career"
+                    subtitle="Learn in-demand programming skills with our comprehensive courses. From fundamentals to advanced topics, designed to accelerate your career growth."
+                />
 
                 {/* Course Cards Grid */}
                 <StaggerContainer
@@ -48,15 +39,12 @@ export function SkillsCoursesSection() {
                             <StaggerItem key={course.id}>
                                 <Link href={`/courses/${course.slug}`}>
                                     <div
-                                        className={`group relative rounded-2xl border ${course.borderColor} bg-white p-6 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-500 overflow-hidden h-full flex flex-col cursor-pointer`}
+                                        className="group relative card-interactive p-6 hover:shadow-2xl hover:shadow-indigo-500/10 overflow-hidden h-full flex flex-col cursor-pointer"
                                     >
                                         {/* Subtle gradient background on hover */}
                                         <div
-                                            className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${course.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                                            className={`absolute inset-0 rounded-[var(--card-radius-lg)] bg-gradient-to-br ${course.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
                                         />
-
-                                        {/* Border gradient on hover */}
-                                        <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-400/0 to-violet-400/0 group-hover:from-indigo-400/10 group-hover:to-violet-400/10 transition-all duration-500 pointer-events-none" />
 
                                         <div className="relative">
                                             {/* Icon and Header */}

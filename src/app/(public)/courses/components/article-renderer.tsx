@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { getCourseBySlug } from "@/content/courses";
 import type { Article } from "@/content/articles";
+import { useProgress } from "@/hooks/useProgress";
 
 // Map section titles to icons for visual identification
 const sectionIconMap: Record<string, React.ElementType> = {
@@ -401,12 +402,15 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
   // Resolve course title for breadcrumb
   const courseData = courseSlug ? getCourseBySlug(courseSlug) : null;
   const courseTitle = courseData?.title || courseSlug;
+  const { completeLesson, isLessonCompleted } = useProgress();
   const [activeSection, setActiveSection] = useState(article.sections[0]?.id || "");
   const [showTocMobile, setShowTocMobile] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
   const [visitedSections, setVisitedSections] = useState<Set<string>>(new Set());
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
+  
+  const isCompleted = isLessonCompleted(courseSlug, article.slug);
 
   // Next/Previous lesson navigation
   const currentIndex = useMemo(() => courseArticles.findIndex(a => a.slug === article.slug), [courseArticles, article.slug]);
@@ -682,39 +686,52 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
               })}
 
               {/* End Card */}
-              <div className="mt-20 p-8 rounded-2xl border border-neutral-200/60 bg-gradient-to-br from-neutral-50 to-white text-center">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-violet-200">
-                  <BookOpen className="w-6 h-6 text-white" />
+              <div className="mt-20 p-10 rounded-[2.5rem] border border-indigo-100 bg-gradient-to-br from-indigo-50/50 via-white to-white text-center relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-100/30 rounded-full blur-3xl -mr-16 -mt-16" />
+                
+                <div className="relative z-10">
+                  <div className={`w-16 h-16 rounded-2xl ${isCompleted ? 'bg-emerald-500' : 'bg-gradient-to-br from-violet-600 to-indigo-600'} flex items-center justify-center mx-auto mb-6 shadow-xl shadow-indigo-500/20`}>
+                    {isCompleted ? <Check className="w-8 h-8 text-white" /> : <BookOpen className="w-8 h-8 text-white" />}
+                  </div>
+                  
+                  <h3 className="text-2xl font-black text-slate-900 mb-3 tracking-tight">
+                    {isCompleted ? "Lesson Mastered! 🏆" : "You made it to the end! 🎉"}
+                  </h3>
+                  
+                  <p className="text-[16px] text-slate-500 max-w-md mx-auto leading-relaxed mb-8">
+                    {isCompleted 
+                      ? "You've already earned 50 XP for this lesson. Great job staying consistent!"
+                      : `Mastered the concepts? Click below to claim your 50 XP and update your Gnan Score.`}
+                  </p>
+
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    {!isCompleted ? (
+                      <Button 
+                        onClick={() => completeLesson(courseSlug, article.slug)}
+                        className="w-full sm:w-auto px-8 py-6 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold text-[15px] shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-1"
+                      >
+                        <Zap className="w-4 h-4 mr-2 fill-current" />
+                        Complete Lesson & Claim XP
+                      </Button>
+                    ) : nextArticle ? (
+                      <Link
+                        href={`/courses/${courseSlug}/${nextArticle.slug}`}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-slate-900 text-white text-[15px] font-bold rounded-2xl hover:bg-slate-800 transition-all duration-300 shadow-md hover:-translate-y-1"
+                      >
+                        Next Lesson: {nextArticle.title.split('–')[0]}
+                        <ChevronRight className="w-4 h-4" />
+                      </Link>
+                    ) : (
+                      <Link
+                        href={`/courses/${courseSlug}`}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-slate-900 text-white text-[15px] font-bold rounded-2xl hover:bg-slate-800 transition-all duration-300 shadow-md hover:-translate-y-1"
+                      >
+                        Back to Course Overview
+                        <ChevronRight className="w-4 h-4" />
+                      </Link>
+                    )}
+                  </div>
                 </div>
-                <h3 className="text-[20px] font-bold text-neutral-900 mb-2">
-                  You made it to the end! 🎉
-                </h3>
-                <p className="text-[15px] text-neutral-500 max-w-md mx-auto leading-relaxed mb-4">
-                  If this article helped you understand {article.title.split("–")[0].trim()},
-                  share it with a friend who&apos;s learning too. Keep building, keep coding.
-                </p>
-                <div className="flex items-center justify-center gap-2 text-[13px] text-neutral-400 mb-6">
-                  <Check className="w-4 h-4 text-emerald-500" />
-                  <span>{visitedSections.size} of {article.sections.length} sections visited</span>
-                </div>
-                {nextArticle && (
-                  <Link
-                    href={`/courses/${courseSlug}/${nextArticle.slug}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-neutral-900 text-white text-[13px] font-semibold rounded-xl hover:bg-neutral-800 transition-all duration-300 shadow-md hover:-translate-y-0.5"
-                  >
-                    Continue to Next Lesson
-                    <ChevronRight className="w-4 h-4" />
-                  </Link>
-                )}
-                {!nextArticle && courseSlug && (
-                  <Link
-                    href={`/courses/${courseSlug}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-neutral-900 text-white text-[13px] font-semibold rounded-xl hover:bg-neutral-800 transition-all duration-300 shadow-md hover:-translate-y-0.5"
-                  >
-                    Back to Course Overview
-                    <ChevronRight className="w-4 h-4" />
-                  </Link>
-                )}
               </div>
 
               {/* Next / Previous Lesson Navigation */}

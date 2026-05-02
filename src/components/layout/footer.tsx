@@ -27,10 +27,10 @@ export function Footer() {
       {/* Subtle background decoration */}
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-indigo-500/5 rounded-full blur-[100px]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="container-page relative">
         {/* Main Footer */}
         <div className="py-20 lg:py-24">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-12 lg:gap-16">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-12 lg:gap-16">
             {/* Brand Column */}
             <div className="col-span-2 md:col-span-1">
               <Link href="/" className="flex items-center gap-3 mb-6 group">
@@ -91,10 +91,14 @@ export function Footer() {
         <Separator className="bg-slate-800" />
 
         {/* Bottom Bar */}
-        <div className="py-10 flex flex-col sm:flex-row items-center justify-center gap-6">
+        <div className="py-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <p className="text-sm text-slate-500 font-medium">
             © 2026 Gnanadhan. All rights reserved.
           </p>
+          <div className="flex items-center gap-6 text-sm text-slate-500">
+            <a href="#" className="hover:text-white transition-colors">Privacy</a>
+            <a href="#" className="hover:text-white transition-colors">Terms</a>
+          </div>
         </div>
       </div>
     </footer>

@@ -126,6 +126,25 @@
   --brand-muted: oklch(0.25 0.05 270);
 }
 
+/* ─── Design Tokens ─── */
+:root {
+  /* Layout */
+  --section-py: 6rem;
+  --section-py-lg: 8rem;
+  --container-max: 80rem;
+
+  /* Card system */
+  --card-radius: 1.5rem;
+  --card-radius-lg: 2rem;
+  --card-border: oklch(0.92 0.02 270);
+  --card-shadow-hover: 0 20px 40px -12px oklch(0.50 0.22 270 / 0.08);
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -136,7 +155,75 @@
   html {
     @apply font-sans scroll-smooth;
     scroll-padding-top: 5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+}
+
+/* ─── Utility Classes ─── */
+
+/* Consistent section spacing */
+.section-padding {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+}
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-top: var(--section-py-lg);
+    padding-bottom: var(--section-py-lg);
+  }
+}
+
+/* Brand gradient text */
+.gradient-text {
+  background: linear-gradient(to right, oklch(0.50 0.22 270), oklch(0.55 0.22 290));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Interactive card base */
+.card-interactive {
+  border-radius: var(--card-radius-lg);
+  border: 1px solid var(--card-border);
+  background: white;
+  transition: transform var(--duration-normal) var(--ease-out-expo),
+              box-shadow var(--duration-slow) var(--ease-out-expo),
+              border-color var(--duration-normal) var(--ease-out-expo);
+}
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: oklch(0.85 0.08 270);
+}
+
+/* Container utility */
+.container-page {
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 640px) {
+  .container-page {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container-page {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Label styling */
+.label-uppercase {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 /* Premium scrollbar */
@@ -158,4 +245,10 @@
 ::selection {
   background: oklch(0.55 0.20 270 / 25%);
   color: oklch(0.15 0.02 270);
+}
+
+/* Focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid oklch(0.55 0.20 270);
+  outline-offset: 2px;
 }

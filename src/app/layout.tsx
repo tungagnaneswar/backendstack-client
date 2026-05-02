@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import { ScrollManager } from "@/components/layout/ScrollManager";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
 
 export const metadata: Metadata = {
-  title: "Gnanadhan | AI Platform for Students & Careers",
+  metadataBase: new URL("https://gnanadhan.com"),
+  title: {
+    default: "Gnanadhan | AI Platform for Students & Careers",
+    template: "%s | Gnanadhan",
+  },
   description:
-    "Modern AI-powered platform for education, career development, institutions and growth. Build the future of academic excellence.",
+    "Gnanadhan is an AI-powered educational platform helping students master coding, prepare for careers, and build future-ready skills. Free courses, hands-on learning, and career development tools.",
   keywords: [
     "education",
     "AI",
@@ -12,30 +23,49 @@ export const metadata: Metadata = {
     "colleges",
     "careers",
     "career development",
-    "Studies",
+    "Learn to Code",
+    "Java",
+    "Python",
+    "DSA",
     "EdTech",
-    "SaaS",
+    "India",
   ],
-  authors: [{ name: "Gnanadhan" }],
+  authors: [{ name: "Gnanadhan Team" }],
+  creator: "Gnanadhan",
+  publisher: "Gnanadhan",
   openGraph: {
     title: "Gnanadhan | AI Platform for Students & Careers",
     description:
-      "Modern AI-powered platform for education, career development, institutions and growth.",
-    type: "website",
-    locale: "en_IN",
+      "Modern AI-powered platform for education, career development, and academic excellence.",
+    url: "https://gnanadhan.com",
     siteName: "Gnanadhan",
+    locale: "en_IN",
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gnanadhan | AI Platform for Students & Careers",
+    title: "Gnanadhan | AI-Powered Learning Platform",
     description:
-      "Modern AI-powered platform for education, career development, institutions and growth.",
+      "Master the skills for your future career with Gnanadhan's free courses and career prep tools.",
+    creator: "@gnanadhan",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
+
+// Define disabled paths outside the component to ensure a stable reference
+const globalDisabledPaths: (string | RegExp)[] = [
+  // Example: "/search-results", /^\/articles\/.*\/comments/
+];
 
 export default function RootLayout({
   children,
@@ -44,10 +74,18 @@ export default function RootLayout({
 }>) {
   return (
     // <html lang="en" className="h-full antialiased">
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
       <body className="min-h-full flex flex-col font-sans">
+        {/* Global Scroll Control */}
+        <ScrollManager 
+          scrollToTopOnMount={false} 
+          scrollToTopOnRouteChange={true} 
+          disabledPaths={globalDisabledPaths} 
+        />
         {children}
       </body>
     </html>
   );
 }
+
+

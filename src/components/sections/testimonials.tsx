@@ -1,6 +1,7 @@
 "use client";
 
 import { SectionWrapper } from "@/components/ui/motion-wrapper";
+import { SectionHeader } from "@/components/ui/section-header";
 import { Quote, Star } from "lucide-react";
 
 const testimonials = [
@@ -35,26 +36,22 @@ const testimonials = [
 
 export function TestimonialsSection() {
   return (
-    <SectionWrapper className="py-24 lg:py-32 bg-white relative overflow-hidden">
+    <SectionWrapper className="section-padding bg-white relative overflow-hidden">
       {/* Decorative background */}
       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_10%_20%,rgba(79,70,229,0.02),transparent_50%),radial-gradient(circle_at_90%_80%,rgba(139,92,246,0.02),transparent_50%)]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="text-center max-w-2xl mx-auto mb-16 lg:mb-20">
-          <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
-            Testimonials
-          </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 tracking-tight">
-            Loved by{" "}
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">educators everywhere</span>
-          </h2>
-        </div>
+      <div className="container-page relative">
+        <SectionHeader
+          badge="Testimonials"
+          title="Loved by"
+          gradientText="educators everywhere"
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((testimonial, i) => (
             <div
               key={i}
-              className={`group relative rounded-3xl border border-slate-200/60 bg-white p-8 hover:shadow-2xl hover:shadow-indigo-500/10 hover:border-indigo-100 transition-all duration-400`}
+              className="group relative rounded-[var(--card-radius-lg)] border border-slate-200/60 bg-white p-8 hover:shadow-2xl hover:shadow-indigo-500/10 hover:border-indigo-100 transition-all duration-400"
             >
               <div className="flex gap-1 mb-6">
                 {[1, 2, 3, 4, 5].map((s) => (

@@ -1,6 +1,7 @@
 "use client";
 
 import { SectionWrapper } from "@/components/ui/motion-wrapper";
+import { SectionHeader } from "@/components/ui/section-header";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BookOpen, ArrowRight, Clock, User, Tag } from "lucide-react";
@@ -11,26 +12,20 @@ export function LearningSection() {
   const articles = getAllArticles();
 
   return (
-    <SectionWrapper id="learn" className="py-24 lg:py-32 bg-slate-50/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16 lg:mb-20">
-          <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
-            Start Learning
-          </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 tracking-tight mb-4">
-            Master the skills for your{" "}
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">future career</span>
-          </h2>
-          <p className="text-[16px] text-slate-500 leading-relaxed">
-            Free, high-quality learning resources designed to help you land your dream job.
-          </p>
-        </div>
+    <SectionWrapper id="learn" className="section-padding bg-slate-50/50">
+      <div className="container-page">
+        <SectionHeader
+          badge="Start Learning"
+          title="Master the skills for your"
+          gradientText="future career"
+          subtitle="Free, high-quality learning resources designed to help you land your dream job."
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {articles.map((article) => (
             <div
               key={article.slug}
-              className="group relative bg-white rounded-3xl p-8 border border-slate-200/80 hover:shadow-2xl hover:shadow-indigo-500/10 hover:border-indigo-100 transition-all duration-500 flex flex-col h-full"
+              className="group relative bg-white rounded-[var(--card-radius-lg)] p-8 border border-slate-200/80 hover:shadow-2xl hover:shadow-indigo-500/10 hover:border-indigo-100 transition-all duration-500 flex flex-col h-full"
             >
               <div className="mb-6">
                 <Badge className="bg-indigo-50 text-indigo-600 hover:bg-indigo-100 border-0 mb-4 px-3 py-1 text-[12px] font-semibold">
@@ -70,7 +65,7 @@ export function LearningSection() {
           ))}
 
           {/* Placeholder for more content */}
-          <div className="group relative bg-gradient-to-br from-indigo-600 to-violet-700 rounded-3xl p-8 text-white shadow-xl shadow-indigo-500/20 flex flex-col justify-center items-center text-center">
+          <div className="group relative bg-gradient-to-br from-indigo-600 to-violet-700 rounded-[var(--card-radius-lg)] p-8 text-white shadow-xl shadow-indigo-500/20 flex flex-col justify-center items-center text-center">
             <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
               <BookOpen className="w-8 h-8 text-white" />
             </div>
