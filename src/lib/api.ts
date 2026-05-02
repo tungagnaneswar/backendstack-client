@@ -11,7 +11,8 @@ const api = axios.create({
 api.interceptors.response.use(
   (response) => response.data,
   (error) => {
-    const message = error.response?.data?.error || 'Something went wrong';
+    // Railway or other servers might return "message" instead of "error"
+    const message = error.response?.data?.error || error.response?.data?.message || 'Something went wrong';
     return Promise.reject(new Error(message));
   }
 );
