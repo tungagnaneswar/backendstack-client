@@ -7,14 +7,14 @@ import Link from "next/link";
 
 export function CTASection() {
   return (
-    <SectionWrapper className="section-padding bg-indigo-950 relative overflow-hidden rounded-[2.5rem] mx-4 sm:mx-6 mb-12 shadow-2xl shadow-indigo-900/40">
+    <SectionWrapper className="section-padding bg-indigo-950 relative overflow-hidden rounded-[2.5rem] mx-2 mb-12 shadow-2xl shadow-indigo-900/40">
       {/* Background patterns and orbs */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:3rem_3rem]" />
       <div className="absolute -top-24 -left-24 w-[500px] h-[500px] bg-gradient-to-br from-indigo-500/30 to-transparent rounded-full blur-[100px]" />
       <div className="absolute -bottom-24 -right-24 w-[400px] h-[400px] bg-gradient-to-tl from-violet-500/20 to-transparent rounded-full blur-[80px]" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(99,102,241,0.1),transparent_70%)]" />
 
-      <div className="relative max-w-4xl mx-auto px-6 sm:px-8 text-center">
+      <div className="relative max-w-4xl mx-auto px-2 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/10 mb-8 backdrop-blur-md">
           <Sparkles className="w-4 h-4 text-amber-400" />
           <span className="text-[13px] font-bold text-indigo-100 tracking-wide uppercase">

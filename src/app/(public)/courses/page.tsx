@@ -36,7 +36,7 @@ export default function LearnPage() {
       />
 
       {/* Courses Grid */}
-      <section className="section-padding bg-white relative z-10">
+      <section className="section-padding !pt-8 lg:!pt-12 bg-white relative z-10">
         <div className="container-page">
           {courses.length > 0 ? (
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">

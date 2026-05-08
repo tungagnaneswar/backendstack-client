@@ -491,7 +491,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
 
       {/* Hero Section */}
       <section className="pt-28 pb-12 lg:pt-36 lg:pb-16 border-b border-neutral-100 bg-gradient-to-b from-neutral-50/80 to-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-page max-w-4xl">
           <FadeIn>
             {/* Breadcrumb */}
             {courseSlug && (
@@ -547,7 +547,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
 
       {/* Content Area */}
       <section className="py-12 lg:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-page">
           <div className="flex gap-12 relative">
             {/* Left Sidebar (Course Lessons Desktop) */}
             <aside className="hidden lg:block w-64 shrink-0">

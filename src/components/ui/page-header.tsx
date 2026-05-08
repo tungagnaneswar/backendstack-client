@@ -46,7 +46,7 @@ export function PageHeader({
   return (
     <section
       className={cn(
-        "relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden",
+        "relative pt-24 pb-6 sm:pt-32 lg:pt-40 lg:pb-8 overflow-hidden",
         className
       )}
     >
@@ -55,13 +55,13 @@ export function PageHeader({
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-indigo-100/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-violet-100/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="container-page relative">
         <div className={maxWidth}>
           {/* Back link */}
           {backLink && (
             <Link
               href={backLink.href}
-              className="inline-flex items-center text-[13px] font-bold text-indigo-500 uppercase tracking-wider mb-8 hover:text-indigo-600 transition-colors group"
+              className="inline-flex items-center text-[12px] sm:text-[13px] font-bold text-indigo-500 uppercase tracking-wider mb-6 sm:mb-8 hover:text-indigo-600 transition-colors group"
             >
               <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform" />
               {backLink.label}
@@ -83,13 +83,13 @@ export function PageHeader({
           )}
 
           {/* Title */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.08] mb-6">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.1] mb-4 sm:mb-6">
             {title}
           </h1>
 
           {/* Subtitle */}
           {subtitle && (
-            <p className="text-lg sm:text-xl text-slate-500 leading-relaxed font-medium mb-10">
+            <p className="text-[15px] sm:text-lg lg:text-xl text-slate-500 leading-relaxed font-medium mb-4">
               {subtitle}
             </p>
           )}

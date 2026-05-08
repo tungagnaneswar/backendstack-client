@@ -93,7 +93,7 @@ export function Navbar({ user }: { user?: NavUser | null }) {
         : "bg-transparent"
         }`}
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav className="container-page">
         <div className="flex items-center justify-between h-16 lg:h-[72px]">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
