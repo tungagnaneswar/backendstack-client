@@ -1,5 +1,3 @@
-import type { Article } from "../../articles/index";
-
 export type CourseModule = {
   id: string;
   title: string;

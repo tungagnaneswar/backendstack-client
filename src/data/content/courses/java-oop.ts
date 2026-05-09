@@ -1,6 +1,6 @@
-import type { Article } from "./index";
+import type { Course } from "./index";
 
-export const classVsObject: Article = {
+export const classVsObject: Course = {
   slug: "class-vs-object",
   title: "Class vs Object",
   description: "Understand the fundamental difference between a Class and an Object in Java with real-world analogies.",
@@ -115,7 +115,7 @@ Yes! A method inside one object can absolutely contain the \`new\` keyword to sp
   ]
 };
 
-export const constructorInJava: Article = {
+export const constructorInJava: Course = {
   slug: "constructor-in-java",
   title: "Constructor in Java",
   description: "Learn what a constructor is, why it's used, and the different types of constructors in Java.",
@@ -234,7 +234,7 @@ Yes! You can use \`this()\` to call one constructor from inside another construc
   ]
 };
 
-export const inheritance: Article = {
+export const inheritance: Course = {
   slug: "inheritance-in-java",
   title: "Inheritance",
   description: "Master Inheritance in Java. Learn how classes can inherit properties and behaviors from other classes to maximize code reuse.",
@@ -357,7 +357,7 @@ No, constructors are not inherited. However, the parent's constructor is execute
   ]
 };
 
-export const interfaceVsAbstractClass: Article = {
+export const interfaceVsAbstractClass: Course = {
   slug: "interface-vs-abstract-class",
   title: "Interface vs Abstract Class",
   description: "Stop getting confused between Interfaces and Abstract Classes. Learn exactly when to use which in Java.",
@@ -470,7 +470,7 @@ No. Even though Java 8 added \`default\` methods to interfaces, interfaces still
   ]
 };
 
-export const methodOverloadingVsOverriding: Article = {
+export const methodOverloadingVsOverriding: Course = {
   slug: "method-overloading-vs-overriding",
   title: "Method Overloading vs Overriding",
   description: "Clear the confusion between Method Overloading (Compile-time polymorphism) and Method Overriding (Runtime polymorphism).",
@@ -579,4 +579,4 @@ class Cat extends Animal {
   ]
 };
 
-export const javaOopArticles = [classVsObject, constructorInJava, inheritance, interfaceVsAbstractClass, methodOverloadingVsOverriding];
+export const javaOopCourses = [classVsObject, constructorInJava, inheritance, interfaceVsAbstractClass, methodOverloadingVsOverriding];

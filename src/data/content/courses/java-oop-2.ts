@@ -1,6 +1,6 @@
-import type { Article } from "./index";
+import type { Course } from "./index";
 
-export const polymorphism: Article = {
+export const polymorphism: Course = {
   slug: "polymorphism-in-java",
   title: "Polymorphism",
   description: "Understand Polymorphism in Java. Learn how a single entity can take multiple forms, making your code highly flexible and reusable.",
@@ -113,7 +113,7 @@ public class Main {
   ]
 };
 
-export const encapsulation: Article = {
+export const encapsulation: Course = {
   slug: "encapsulation-in-java",
   title: "Encapsulation",
   description: "Learn Encapsulation in Java. Discover how to protect your object's internal state and hide sensitive data from unauthorized access.",
@@ -216,7 +216,7 @@ public class Main {
   ]
 };
 
-export const abstraction: Article = {
+export const abstraction: Course = {
   slug: "abstraction-in-java",
   title: "Abstraction",
   description: "Demystify Abstraction in Java. Learn how hiding complex implementation details makes your code incredibly easy to use.",
@@ -306,7 +306,7 @@ public class Main {
   ]
 };
 
-export const stringInJava: Article = {
+export const stringInJava: Course = {
   slug: "string-in-java",
   title: "String in Java",
   description: "Everything you need to know about Strings in Java. Discover the String Pool, immutability, and essential String methods.",
@@ -391,4 +391,4 @@ public class StringDemo {
   ]
 };
 
-export const javaOopArticles2 = [polymorphism, encapsulation, abstraction, stringInJava];
+export const javaOopCourses2 = [polymorphism, encapsulation, abstraction, stringInJava];

@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
-import { courses } from "@/content/courses";
-import { getAllArticles, getCourseSlugForArticle } from "@/content/articles";
+import { courses } from "@/data/content/course-catalog";
+import { getAllLessons, getCourseSlugForLesson } from "@/data/content/lessons";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://gnanadhan.com";
@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
     "/about",
+    "/articles",
     "/courses",
     "/careers",
     "/contact",
@@ -30,16 +31,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  // Article/Lesson routes
-  const articleRoutes = getAllArticles().map((article) => {
-    const courseSlug = getCourseSlugForArticle(article);
+  // Lesson routes
+  const lessonRoutes = getAllLessons().map((lesson) => {
+    const courseSlug = getCourseSlugForLesson(lesson);
     return {
-      url: `${baseUrl}/courses/${courseSlug}/${article.slug}`,
-      lastModified: new Date(article.date || new Date()),
+      url: `${baseUrl}/courses/${courseSlug}/${lesson.slug}`,
+      lastModified: new Date(lesson.date || new Date()),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     };
   });
 
-  return [...routes, ...courseRoutes, ...articleRoutes];
+  return [...routes, ...courseRoutes, ...lessonRoutes];
 }

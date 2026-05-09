@@ -5,7 +5,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { Code2, Zap, Sparkles, Database, Cloud, GitBranch, Network, ArrowRight, Coffee, Braces, Atom, Server, Layers } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { getCourses } from "@/content/courses";
+import { getCourses } from "@/data/content/course-catalog";
 
 // Map icon names to actual icon components
 const iconMap: Record<string, LucideIcon> = { Code2, Zap, Sparkles, Database, Cloud, GitBranch, Network, Coffee, Braces, Atom, Server, Layers, };

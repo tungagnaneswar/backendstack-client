@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { getCourseBySlug } from "@/content/courses";
-import { getAllArticles, getCourseSlugForArticle } from "@/content/articles";
+import { getCourseBySlug } from "@/data/content/course-catalog";
+import { getAllCourses, getCourseSlugForCourse } from "@/data/content/courses";
 import Link from "next/link";
 import {
   BookOpen,
@@ -52,9 +52,8 @@ export default async function CoursePage({ params }: Props) {
     notFound();
   }
 
-  // Find articles belonging to this course
-  const articles = getAllArticles().filter(
-    (article) => getCourseSlugForArticle(article) === courseData.slug
+  const lessons = getAllCourses().filter(
+    (c) => getCourseSlugForCourse(c) === course
   );
 
   const IconComponent =
@@ -62,8 +61,8 @@ export default async function CoursePage({ params }: Props) {
     Icons.BookOpen;
 
   // Calculate total estimated read time
-  const totalMinutes = articles.reduce((sum, a) => {
-    const match = a.readTime.match(/(\d+)/);
+  const totalMinutes = lessons.reduce((sum, c) => {
+    const match = c.readTime.match(/(\d+)/);
     return sum + (match ? parseInt(match[1], 10) : 0);
   }, 0);
 
@@ -85,7 +84,7 @@ export default async function CoursePage({ params }: Props) {
                 </Badge>
                 <span className="flex items-center gap-1.5 text-[12px] sm:text-[13px] font-semibold text-slate-400">
                   <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  {articles.length} Lessons
+                  {lessons.length} Lessons
                 </span>
               </div>
               <span className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.1]">
@@ -98,9 +97,9 @@ export default async function CoursePage({ params }: Props) {
         maxWidth="max-w-4xl"
         actions={
           <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4 sm:gap-6">
-            {articles.length > 0 && (
+            {lessons.length > 0 && (
               <Link
-                href={`/courses/${courseData.slug}/${articles[0].slug}`}
+                href={`/courses/${course}/${lessons[0].slug}`}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-[14px] sm:text-[15px] font-bold rounded-2xl hover:from-indigo-700 hover:to-violet-700 transition-all duration-300 shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/35 hover:-translate-y-1 group"
               >
                 <Play className="w-4 h-4 fill-current" />
@@ -132,21 +131,21 @@ export default async function CoursePage({ params }: Props) {
               </p>
             </div>
             <div className="hidden sm:block text-[13px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-lg">
-              {articles.length} LESSONS
+              {lessons.length} LESSONS
             </div>
           </div>
 
           <div className="relative">
             {/* Vertical timeline connector */}
-            {articles.length > 1 && (
+            {lessons.length > 1 && (
               <div className="absolute left-[31px] top-[40px] bottom-[40px] w-0.5 bg-gradient-to-b from-indigo-100 via-indigo-50 to-transparent hidden sm:block" />
             )}
 
             <div className="grid gap-4">
-              {articles.map((article, index) => (
+              {lessons.map((lesson, index) => (
                 <Link
-                  key={article.slug}
-                  href={`/courses/${courseData.slug}/${article.slug}`}
+                  key={lesson.slug}
+                  href={`/courses/${course}/${lesson.slug}`}
                   className="group relative flex items-center bg-white rounded-[var(--card-radius-lg)] border border-slate-200/60 p-4 sm:p-6 hover:shadow-2xl hover:shadow-indigo-500/5 hover:border-indigo-200 transition-all duration-400 ease-out"
                 >
                   {/* Step number */}
@@ -157,14 +156,14 @@ export default async function CoursePage({ params }: Props) {
                   <div className="flex-1 min-w-0 mr-2 sm:mr-4">
                     <div className="flex items-center gap-2 mb-1 flex-wrap sm:flex-nowrap">
                        <h3 className="text-[15px] sm:text-[17px] font-bold text-slate-900 tracking-tight group-hover:text-indigo-600 transition-colors truncate">
-                        {article.title}
+                        {lesson.title}
                       </h3>
                       {index === 0 && (
                         <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded shrink-0">Free Preview</span>
                       )}
                     </div>
                     <p className="text-[13px] sm:text-[14px] text-slate-500 leading-relaxed line-clamp-1 group-hover:text-slate-600 transition-colors">
-                      {article.description}
+                      {lesson.description}
                     </p>
                   </div>
 
@@ -172,11 +171,11 @@ export default async function CoursePage({ params }: Props) {
                     <div className="flex flex-col items-end">
                       <span className="flex items-center gap-1 sm:gap-1.5 text-slate-400 group-hover:text-indigo-500 transition-colors">
                         <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                        <span className="hidden sm:inline">{article.readTime}</span>
-                        <span className="sm:hidden">{article.readTime.replace(' min read', 'm')}</span>
+                        <span className="hidden sm:inline">{lesson.readTime}</span>
+                        <span className="sm:hidden">{lesson.readTime.replace(' min read', 'm')}</span>
                       </span>
                       <span className="hidden lg:flex items-center gap-1.5 text-slate-300 mt-1">
-                        {article.sections.length} TOPICS
+                        {lesson.sections.length} TOPICS
                       </span>
                     </div>
                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-slate-50 group-hover:bg-indigo-50 transition-colors shrink-0">
@@ -186,7 +185,7 @@ export default async function CoursePage({ params }: Props) {
                 </Link>
               ))}
 
-              {articles.length === 0 && (
+              {lessons.length === 0 && (
                 <EmptyState
                   icon={BookOpen}
                   title="Lessons coming soon"

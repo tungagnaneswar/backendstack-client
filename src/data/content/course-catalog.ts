@@ -14,7 +14,7 @@ export type Course = {
 
 export const courses: Course[] = [
     {
-        id: "java",
+        id: "java-programming",
         title: "Java Programming",
         description: "Master object-oriented programming with Java. Build scalable applications and prepare for enterprise development.",
         icon: "Coffee",
@@ -27,7 +27,7 @@ export const courses: Course[] = [
         slug: "java",
     },
     {
-        id: "python",
+        id: "python-programming",
         title: "Python Development",
         description: "Learn Python for web development, data science, and automation. From basics to building real-world applications.",
         icon: "Braces",
@@ -92,7 +92,7 @@ export const courses: Course[] = [
         slug: "devops",
     },
     {
-        id: "dsa",
+        id: "data-structures",
         title: "Data Structures & Algorithms",
         description: "Build problem-solving skills. Master DSA for technical interviews and efficient code.",
         icon: "Layers",

@@ -114,7 +114,7 @@ export default function StudentDashboard() {
             <div className="bg-white rounded-[2rem] border border-slate-200 overflow-hidden">
                <div className="p-6 border-b border-slate-100 flex items-center justify-between">
                   <h3 className="text-xl font-black text-slate-900 tracking-tight">Continue Learning</h3>
-                  <Link href="/courses" className="text-indigo-600 text-sm font-bold hover:underline">View All</Link>
+                  <Link href="/articles" className="text-indigo-600 text-sm font-bold hover:underline">View All</Link>
                </div>
                <div className="p-6">
                   <div className="flex flex-col gap-4">

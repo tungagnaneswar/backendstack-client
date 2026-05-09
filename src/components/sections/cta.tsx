@@ -36,7 +36,7 @@ export function CTASection() {
         </p>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-          <Link href="/courses">
+          <Link href="/articles">
             <Button
               size="lg"
               className="h-14 px-10 text-[16px] font-bold rounded-2xl bg-white text-indigo-900 hover:bg-indigo-50 shadow-2xl shadow-white/10 hover:shadow-white/20 transition-all duration-300 transform hover:-translate-y-1"
@@ -45,13 +45,13 @@ export function CTASection() {
               <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
           </Link>
-          <Link href="/courses">
+          <Link href="/articles">
             <Button
               size="lg"
               variant="outline"
               className="h-14 px-10 text-[16px] font-bold rounded-2xl bg-transparent border-white/20 text-white hover:bg-white/10 hover:border-white/40 transition-all duration-300"
             >
-              Browse Courses
+              Browse Articles
             </Button>
           </Link>
         </div>

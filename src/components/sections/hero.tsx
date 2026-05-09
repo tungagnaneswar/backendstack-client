@@ -7,7 +7,7 @@ import Link from "next/link";
 
 const stats = [
   { value: "10K+", label: "Active Learners", icon: Users },
-  { value: "50+", label: "Hands-on Courses", icon: BookOpen },
+  { value: "50+", label: "Hands-on Articles", icon: BookOpen },
   { value: "95%", label: "Completion Rate", icon: TrendingUp },
   { value: "4.8★", label: "Avg. Rating", icon: Award },
 ];
@@ -37,7 +37,7 @@ export function HeroSection() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-50 to-violet-50 border border-indigo-200/80 mb-8 shadow-sm shadow-indigo-100">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span className="text-[13px] font-medium bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-                Free Courses · Hands-on Learning · Career Ready
+                Free Articles · Hands-on Learning · Career Ready
               </span>
             </div>
           </motion.div>
@@ -72,7 +72,7 @@ export function HeroSection() {
             className="text-base sm:text-lg md:text-xl text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed"
           >
             Master Java, Python, React, DSA, and System Design with structured,
-            project-based courses — completely free. From zero to job-ready.
+            project-based articles — completely free. From zero to job-ready.
           </motion.p>
 
           {/* CTAs */}
@@ -82,7 +82,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Link href="/courses">
+            <Link href="/articles">
               <Button
                 size="lg"
                 className="h-12 px-7 text-[15px] font-medium rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-lg shadow-indigo-500/25 hover:shadow-xl hover:shadow-indigo-500/30 transition-all duration-300"
@@ -91,14 +91,14 @@ export function HeroSection() {
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
-            <Link href="/courses">
+            <Link href="/articles">
               <Button
                 size="lg"
                 variant="outline"
                 className="h-12 px-7 text-[15px] font-medium rounded-2xl border-indigo-200 text-indigo-700 hover:bg-indigo-50 hover:border-indigo-300 transition-all duration-300"
               >
                 <BookOpen className="w-4 h-4 mr-2" />
-                Explore Courses
+                Explore Articles
               </Button>
             </Link>
           </motion.div>

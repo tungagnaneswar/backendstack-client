@@ -25,16 +25,13 @@ interface NavLink {
 }
 
 const publicNavLinks: NavLink[] = [
-  { href: "/courses", label: "Courses" },
-  { href: "/hire-talent", label: "Hire Talent" },
-  { href: "/interview-prep", label: "Interview Prep" },
-  { href: "/blogs", label: "Blogs"},
+  { href: "/courses", label: "Courses", icon: GraduationCap },
+  { href: "/interview-prep", label: "Interview Prep", icon: GraduationCap },
+  { href: "/articles", label: "Articles", icon: GraduationCap },
 ];
 
 const authNavLinks: NavLink[] = [
-  { href: "/dashboard", label: "Dashboard", icon: Zap, badge: "New" },
-  { href: "/courses", label: "Courses", icon: BookOpen },
-  { href: "/my-courses", label: "My Courses", icon: GraduationCap },
+  { href: "/courses", label: "Courses", icon: GraduationCap },
   { href: "/ai-assistant", label: "AI Assistant", icon: Bot },
   { href: "/resume-builder", label: "Resume Builder", icon: FileText },
 ];

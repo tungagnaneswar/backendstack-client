@@ -1,9 +1,9 @@
-export const javaArticle = {
+export const javaOverviewLesson = {
   slug: "java",
   title: "Java Programming – Complete Beginner to Advanced Guide",
   description:
     "Learn Java from scratch. Understand what Java is, how it works internally, its syntax, real-world use cases, common mistakes, interview questions, and FAQs — all in simple English.",
-  category: "Programming",
+  category: "Java Programming",
   author: "Gnanadhan",
   date: "Apr 25, 2026",
   readTime: "25 min read",

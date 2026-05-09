@@ -1,6 +1,6 @@
-import type { Article } from "./index";
+import type { Course } from "./index";
 
-export const whatIsJava: Article = {
+export const whatIsJava: Course = {
   slug: "what-is-java",
   title: "What is Java?",
   description: "A complete beginner's introduction to Java. Understand what it is, why it's so popular, and how it powers the modern digital world.",
@@ -116,7 +116,7 @@ It has a stricter syntax than Python, meaning it requires you to write a bit mor
   ]
 };
 
-export const featuresOfJava: Article = {
+export const featuresOfJava: Course = {
   slug: "features-of-java",
   title: "Features of Java",
   description: "Explore the core features that make Java one of the most powerful and widely used programming languages in the world.",
@@ -204,7 +204,7 @@ Because it can adapt to an evolving environment. It allows you to dynamically lo
   ]
 };
 
-export const jvmJreJdk: Article = {
+export const jvmJreJdk: Course = {
   slug: "jvm-vs-jre-vs-jdk",
   title: "JVM vs JRE vs JDK",
   description: "Demystifying the core components of the Java architecture. Understand the exact differences between JVM, JRE, and JDK.",
@@ -296,7 +296,7 @@ No. The JVM is absolutely mandatory to translate Bytecode into machine code.`
   ]
 };
 
-export const howJavaWorks: Article = {
+export const howJavaWorks: Course = {
   slug: "how-java-works-internally",
   title: "How Java Works Internally",
   description: "Take a deep dive into the internal workflow of Java. See exactly what happens from the moment you hit 'run' to the execution on the CPU.",
@@ -389,7 +389,7 @@ Interpreters are slow because they translate code line by line every single time
   ]
 };
 
-export const oopConcepts: Article = {
+export const oopConcepts: Course = {
   slug: "oop-concepts-in-java",
   title: "OOP Concepts in Java",
   description: "A crystal clear explanation of Object-Oriented Programming (OOP) in Java. Master the 4 pillars of OOP with relatable examples.",
@@ -485,4 +485,4 @@ No. You use the pillars as tools when they are needed to solve specific design p
   ]
 };
 
-export const javaBasicsArticles = [whatIsJava, featuresOfJava, jvmJreJdk, howJavaWorks, oopConcepts];
+export const javaBasicsCourses = [whatIsJava, featuresOfJava, jvmJreJdk, howJavaWorks, oopConcepts];

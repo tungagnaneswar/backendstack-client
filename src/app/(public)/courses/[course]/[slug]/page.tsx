@@ -1,6 +1,10 @@
 import { notFound } from "next/navigation";
-import { getArticleByCourseAndSlug, getAllArticles, getCourseSlugForArticle } from "@/content/articles";
-import { ArticleRenderer } from "../../components/article-renderer";
+import {
+  getCourseByCourseAndSlug,
+  getAllCourses,
+  getCourseSlugForCourse,
+} from "@/data/content/courses";
+import { CourseRenderer } from "../../components/course-renderer";
 import type { Metadata } from "next";
 
 type Props = {
@@ -8,51 +12,49 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  return getAllArticles().map((article) => {
-    const courseSlug = getCourseSlugForArticle(article);
-    return { course: courseSlug, slug: article.slug };
+  return getAllCourses().map((lesson) => {
+    const courseSlug = getCourseSlugForCourse(lesson);
+    return { course: courseSlug, slug: lesson.slug };
   });
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { course, slug } = await params;
-  const article = getArticleByCourseAndSlug(course, slug);
+  const lesson = getCourseByCourseAndSlug(course, slug);
 
-  if (!article) {
-    return { title: "Article Not Found" };
+  if (!lesson) {
+    return { title: "Lesson Not Found" };
   }
 
   return {
-    title: `${article.title} | Gnanadhan Learn`,
-    description: article.description,
-    keywords: article.keywords,
-    authors: [{ name: article.author }],
+    title: `${lesson.title} | Gnanadhan Learn`,
+    description: lesson.description,
+    keywords: lesson.keywords,
+    authors: [{ name: lesson.author }],
     openGraph: {
-      title: article.title,
-      description: article.description,
-      type: "article",
-      publishedTime: article.date,
-      authors: [article.author],
+      title: lesson.title,
+      description: lesson.description,
+      type: "website",
       siteName: "Gnanadhan",
     },
     twitter: {
       card: "summary_large_image",
-      title: article.title,
-      description: article.description,
+      title: lesson.title,
+      description: lesson.description,
     },
   };
 }
 
-export default async function LearnArticlePage({ params }: Props) {
+export default async function CourseLessonPage({ params }: Props) {
   const { course, slug } = await params;
-  const article = getArticleByCourseAndSlug(course, slug);
+  const lesson = getCourseByCourseAndSlug(course, slug);
 
-  if (!article) {
+  if (!lesson) {
     notFound();
   }
 
-  const courseArticles = getAllArticles().filter(
-    (a) => getCourseSlugForArticle(a) === course
+  const courseLessons = getAllCourses().filter(
+    (c) => getCourseSlugForCourse(c) === course
   );
 
   return (
@@ -62,14 +64,14 @@ export default async function LearnArticlePage({ params }: Props) {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Article",
-            headline: article.title,
-            description: article.description,
+            "@type": "LearningResource",
+            name: lesson.title,
+            description: lesson.description,
             author: {
               "@type": "Person",
-              name: article.author,
+              name: lesson.author,
             },
-            datePublished: article.date,
+            datePublished: lesson.date,
             publisher: {
               "@type": "Organization",
               name: "Gnanadhan",
@@ -107,14 +109,18 @@ export default async function LearnArticlePage({ params }: Props) {
               {
                 "@type": "ListItem",
                 position: 3,
-                name: article.title,
+                name: lesson.title,
                 item: `https://gnanadhan.com/courses/${course}/${slug}`,
               },
             ],
           }),
         }}
       />
-      <ArticleRenderer article={article} courseArticles={courseArticles} courseSlug={course} />
+      <CourseRenderer
+        lesson={lesson}
+        courseLessons={courseLessons}
+        courseSlug={course}
+      />
     </>
   );
 }

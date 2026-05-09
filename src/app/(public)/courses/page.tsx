@@ -1,5 +1,5 @@
-import { getCourses } from "@/content/courses";
-import { getAllArticles, getCourseSlugForArticle } from "@/content/articles";
+import { getCourses } from "@/data/content/course-catalog";
+import { getAllLessons, getCourseSlugForLesson } from "@/data/content/lessons";
 import Link from "next/link";
 import * as Icons from "lucide-react";
 import { ArrowRight, GraduationCap, BookOpen } from "lucide-react";
@@ -10,32 +10,34 @@ import { EmptyState } from "@/components/ui/empty-state";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Learning Paths | Gnanadhan",
+  title: "Courses | Gnanadhan",
   description:
-    "Master new skills from absolute basics to advanced enterprise patterns. Crystal clear explanations, real-world analogies, and interview-focused insights.",
+    "Browse structured courses from fundamentals to advanced topics. Learn with clear explanations and hands-on paths.",
 };
 
-export default function LearnPage() {
+export default function CoursesIndexPage() {
   const courses = getCourses();
-  const allArticles = getAllArticles();
+  const allLessons = getAllLessons();
 
-  // Pre-compute lesson counts per course
   const lessonCounts: Record<string, number> = {};
   courses.forEach((course) => {
-    lessonCounts[course.slug] = allArticles.filter(
-      (a) => getCourseSlugForArticle(a) === course.slug
+    lessonCounts[course.slug] = allLessons.filter(
+      (l) => getCourseSlugForLesson(l) === course.slug
     ).length;
   });
 
   return (
     <main className="min-h-screen bg-white">
       <PageHeader
-        badge={{ icon: GraduationCap, text: `${courses.length} Professional Paths` }}
-        title={<>Learning <GradientText>Paths</GradientText></>}
-        subtitle="Master new skills from absolute basics to advanced enterprise patterns with crystal clear explanations."
+        badge={{ icon: GraduationCap, text: `${courses.length} courses` }}
+        title={
+          <>
+            Explore <GradientText>Courses</GradientText>
+          </>
+        }
+        subtitle="Pick a track and start with structured lessons from basics to advanced topics."
       />
 
-      {/* Courses Grid */}
       <section className="section-padding !pt-8 lg:!pt-12 bg-white relative z-10">
         <div className="container-page">
           {courses.length > 0 ? (
@@ -53,7 +55,6 @@ export default function LearnPage() {
                     className="group relative flex flex-col card-interactive overflow-hidden p-1"
                   >
                     <div className="bg-white rounded-[calc(var(--card-radius-lg)-4px)] flex flex-col h-full overflow-hidden">
-                      {/* Visual Accent */}
                       <div className={`h-2 w-full bg-gradient-to-r ${course.color.replace(/\/10/g, "/60")}`} />
 
                       <div className="p-8 flex-1 flex flex-col">
@@ -93,7 +94,7 @@ export default function LearnPage() {
                               {count > 0 && (
                                 <div className="flex items-center gap-1.5 text-[13px] text-slate-400 font-bold">
                                   <BookOpen className="w-4 h-4" />
-                                  {count} Lessons
+                                  {count} lessons
                                 </div>
                               )}
                             </div>
@@ -111,7 +112,7 @@ export default function LearnPage() {
           ) : (
             <EmptyState
               icon={BookOpen}
-              title="Courses coming soon"
+              title="Lessons coming soon"
               description="We're building an amazing curriculum. Check back soon!"
             />
           )}

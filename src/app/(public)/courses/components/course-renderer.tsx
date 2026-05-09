@@ -30,8 +30,8 @@ import {
   X,
   ArrowUp,
 } from "lucide-react";
-import { getCourseBySlug } from "@/content/courses";
-import type { Article } from "@/content/articles";
+import { getCourseBySlug } from "@/data/content/course-catalog";
+import type { Course } from "@/data/content/courses";
 import { useProgress } from "@/hooks/useProgress";
 
 // Map section titles to icons for visual identification
@@ -399,24 +399,24 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" }: { article: Article, courseArticles?: Article[], courseSlug?: string }) {
+export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: { lesson: Course; courseLessons?: Course[]; courseSlug?: string }) {
   // Resolve course title for breadcrumb
   const courseData = courseSlug ? getCourseBySlug(courseSlug) : null;
   const courseTitle = courseData?.title || courseSlug;
   const { completeLesson, isLessonCompleted } = useProgress();
-  const [activeSection, setActiveSection] = useState(article.sections[0]?.id || "");
+  const [activeSection, setActiveSection] = useState(lesson.sections[0]?.id || "");
   const [showTocMobile, setShowTocMobile] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
   const [visitedSections, setVisitedSections] = useState<Set<string>>(new Set());
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
   
-  const isCompleted = isLessonCompleted(courseSlug, article.slug);
+  const isCompleted = isLessonCompleted(courseSlug, lesson.slug);
 
   // Next/Previous lesson navigation
-  const currentIndex = useMemo(() => courseArticles.findIndex(a => a.slug === article.slug), [courseArticles, article.slug]);
-  const prevArticle = currentIndex > 0 ? courseArticles[currentIndex - 1] : null;
-  const nextArticle = currentIndex < courseArticles.length - 1 ? courseArticles[currentIndex + 1] : null;
+  const currentIndex = useMemo(() => courseLessons.findIndex(a => a.slug === lesson.slug), [courseLessons, lesson.slug]);
+  const prevLesson = currentIndex > 0 ? courseLessons[currentIndex - 1] : null;
+  const nextLesson = currentIndex < courseLessons.length - 1 ? courseLessons[currentIndex + 1] : null;
 
   const handleScroll = useCallback(() => {
     const scrollY = window.scrollY;
@@ -425,7 +425,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
     setShowScrollTop(scrollY > 500);
 
     // Determine active section
-    const offsets = article.sections
+    const offsets = lesson.sections
       .map((s) => ({
         id: s.id,
         top: sectionRefs.current[s.id]?.offsetTop || 0,
@@ -439,7 +439,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
         break;
       }
     }
-  }, [article.sections]);
+  }, [lesson.sections]);
 
   useEffect(() => {
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -450,18 +450,18 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      const currentIdx = article.sections.findIndex(s => s.id === activeSection);
-      if (e.key === "ArrowDown" && currentIdx < article.sections.length - 1) {
+      const currentIdx = lesson.sections.findIndex(s => s.id === activeSection);
+      if (e.key === "ArrowDown" && currentIdx < lesson.sections.length - 1) {
         e.preventDefault();
-        scrollToSection(article.sections[currentIdx + 1].id);
+        scrollToSection(lesson.sections[currentIdx + 1].id);
       } else if (e.key === "ArrowUp" && currentIdx > 0) {
         e.preventDefault();
-        scrollToSection(article.sections[currentIdx - 1].id);
+        scrollToSection(lesson.sections[currentIdx - 1].id);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeSection, article.sections]);
+  }, [activeSection, lesson.sections]);
 
   const scrollToSection = (id: string) => {
     const el = sectionRefs.current[id];
@@ -475,7 +475,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const completionPercent = Math.round((visitedSections.size / article.sections.length) * 100);
+  const completionPercent = Math.round((visitedSections.size / lesson.sections.length) * 100);
 
   return (
     <>
@@ -500,45 +500,45 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                 <ChevronRight className="w-3.5 h-3.5" />
                 <Link href={`/courses/${courseSlug}`} className="hover:text-neutral-600 transition-colors">{courseTitle}</Link>
                 <ChevronRight className="w-3.5 h-3.5" />
-                <span className="text-neutral-600 font-medium truncate max-w-[200px]">{article.title}</span>
+                <span className="text-neutral-600 font-medium truncate max-w-[200px]">{lesson.title}</span>
               </nav>
             )}
 
             <div className="flex items-center gap-3 mb-5">
               <Badge className="bg-violet-100 text-violet-700 border-0 text-[11px] font-semibold px-3 py-1 rounded-full">
-                {article.category}
+                {lesson.category}
               </Badge>
               {currentIndex >= 0 && (
                 <span className="text-[12px] text-neutral-400 font-medium">
-                  Lesson {currentIndex + 1} of {courseArticles.length}
+                  Lesson {currentIndex + 1} of {courseLessons.length}
                 </span>
               )}
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-neutral-900 tracking-tight leading-[1.15] mb-5">
-              {article.title}
+              {lesson.title}
             </h1>
 
             <p className="text-[17px] text-neutral-500 leading-relaxed max-w-3xl mb-8">
-              {article.description}
+              {lesson.description}
             </p>
 
             <div className="flex flex-wrap items-center gap-5 text-[13px] text-neutral-400">
               <span className="flex items-center gap-1.5">
                 <User className="w-3.5 h-3.5" />
-                {article.author}
+                {lesson.author}
               </span>
               <span className="flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5" />
-                {article.date}
+                {lesson.date}
               </span>
               <span className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
-                {article.readTime}
+                {lesson.readTime}
               </span>
               <span className="flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5" />
-                {article.sections.length} sections
+                {lesson.sections.length} sections
               </span>
             </div>
           </FadeIn>
@@ -556,8 +556,8 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                   Course Lessons
                 </p>
                 <nav className="space-y-1 max-h-[calc(100vh-10rem)] overflow-y-auto pr-1">
-                  {courseArticles.map((a, idx) => {
-                    const isActive = a.slug === article.slug;
+                  {courseLessons.map((a, idx) => {
+                    const isActive = a.slug === lesson.slug;
                     return (
                       <Link
                         key={a.slug}
@@ -611,7 +611,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                       </button>
                     </div>
                     <nav className="space-y-1">
-                      {article.sections.map((section) => {
+                      {lesson.sections.map((section) => {
                         const Icon = getSectionIcon(section.title);
                         const isVisited = visitedSections.has(section.id);
                         return (
@@ -636,7 +636,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                     </nav>
                     <div className="mt-4 pt-4 border-t border-neutral-100">
                       <div className="flex items-center justify-between text-[12px] text-neutral-400">
-                        <span>{visitedSections.size} of {article.sections.length} sections read</span>
+                        <span>{visitedSections.size} of {lesson.sections.length} sections read</span>
                         <span className="font-semibold text-neutral-600">{completionPercent}%</span>
                       </div>
                       <div className="mt-2 w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden">
@@ -648,9 +648,9 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
               )}
             </AnimatePresence>
 
-            {/* Main Article Content */}
-            <article className="flex-1 min-w-0 max-w-3xl">
-              {article.sections.map((section, idx) => {
+            {/* Main lesson body */}
+            <main className="flex-1 min-w-0 max-w-3xl">
+              {lesson.sections.map((section, idx) => {
                 const SectionIcon = getSectionIcon(section.title);
                 return (
                   <motion.div
@@ -679,7 +679,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                       </div>
                     </div>
 
-                    <div className="article-content">
+                    <div className="lesson-content">
                       {renderMarkdown(section.content)}
                     </div>
                   </motion.div>
@@ -708,18 +708,18 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                     {!isCompleted ? (
                       <Button 
-                        onClick={() => completeLesson(courseSlug, article.slug)}
+                        onClick={() => completeLesson(courseSlug, lesson.slug)}
                         className="w-full sm:w-auto px-8 py-6 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold text-[15px] shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-1"
                       >
                         <Zap className="w-4 h-4 mr-2 fill-current" />
                         Complete Lesson & Claim XP
                       </Button>
-                    ) : nextArticle ? (
+                    ) : nextLesson ? (
                       <Link
-                        href={`/courses/${courseSlug}/${nextArticle.slug}`}
+                        href={`/courses/${courseSlug}/${nextLesson.slug}`}
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-slate-900 text-white text-[15px] font-bold rounded-2xl hover:bg-slate-800 transition-all duration-300 shadow-md hover:-translate-y-1"
                       >
-                        Next Lesson: {nextArticle.title.split('–')[0]}
+                        Next Lesson: {nextLesson.title.split('–')[0]}
                         <ChevronRight className="w-4 h-4" />
                       </Link>
                     ) : (
@@ -727,7 +727,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                         href={`/courses/${courseSlug}`}
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-slate-900 text-white text-[15px] font-bold rounded-2xl hover:bg-slate-800 transition-all duration-300 shadow-md hover:-translate-y-1"
                       >
-                        Back to Course Overview
+                        Back to course overview
                         <ChevronRight className="w-4 h-4" />
                       </Link>
                     )}
@@ -736,35 +736,35 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
               </div>
 
               {/* Next / Previous Lesson Navigation */}
-              {(prevArticle || nextArticle) && (
+              {(prevLesson || nextLesson) && (
                 <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {prevArticle ? (
+                  {prevLesson ? (
                     <Link
-                      href={`/courses/${courseSlug}/${prevArticle.slug}`}
+                      href={`/courses/${courseSlug}/${prevLesson.slug}`}
                       className="group flex items-center gap-3 p-5 rounded-2xl border border-neutral-200/60 hover:border-violet-200 hover:bg-violet-50/30 transition-all duration-300"
                     >
                       <ChevronLeft className="w-5 h-5 text-neutral-400 group-hover:text-violet-500 transition-colors shrink-0" />
                       <div className="min-w-0">
                         <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">Previous</p>
-                        <p className="text-[14px] font-semibold text-neutral-700 group-hover:text-violet-700 transition-colors truncate">{prevArticle.title}</p>
+                        <p className="text-[14px] font-semibold text-neutral-700 group-hover:text-violet-700 transition-colors truncate">{prevLesson.title}</p>
                       </div>
                     </Link>
                   ) : <div />}
-                  {nextArticle && (
+                  {nextLesson && (
                     <Link
-                      href={`/courses/${courseSlug}/${nextArticle.slug}`}
+                      href={`/courses/${courseSlug}/${nextLesson.slug}`}
                       className="group flex items-center justify-end gap-3 p-5 rounded-2xl border border-neutral-200/60 hover:border-violet-200 hover:bg-violet-50/30 transition-all duration-300 text-right"
                     >
                       <div className="min-w-0">
                         <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">Next</p>
-                        <p className="text-[14px] font-semibold text-neutral-700 group-hover:text-violet-700 transition-colors truncate">{nextArticle.title}</p>
+                        <p className="text-[14px] font-semibold text-neutral-700 group-hover:text-violet-700 transition-colors truncate">{nextLesson.title}</p>
                       </div>
                       <ChevronRight className="w-5 h-5 text-neutral-400 group-hover:text-violet-500 transition-colors shrink-0" />
                     </Link>
                   )}
                 </div>
               )}
-            </article>
+            </main>
 
             {/* Right Sidebar (TOC & Progress Desktop) */}
             <aside className="hidden lg:block w-64 shrink-0">
@@ -774,7 +774,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                     On this page
                   </p>
                   <nav className="space-y-0.5">
-                    {article.sections.map((section) => {
+                    {lesson.sections.map((section) => {
                       const Icon = getSectionIcon(section.title);
                       const isVisited = visitedSections.has(section.id);
                       return (
@@ -815,7 +815,7 @@ export function ArticleRenderer({ article, courseArticles = [], courseSlug = "" 
                     />
                   </div>
                   <p className="mt-2 text-[11px] text-neutral-400">
-                    {visitedSections.size} / {article.sections.length} sections
+                    {visitedSections.size} / {lesson.sections.length} sections
                   </p>
                 </div>
 
