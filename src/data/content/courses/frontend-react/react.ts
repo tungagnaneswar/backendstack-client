@@ -1,4 +1,4 @@
-import type { Course } from "./index";
+import type { Course } from "../index";
 
 export const introToReact: Course = {
   slug: "getting-started-with-react",

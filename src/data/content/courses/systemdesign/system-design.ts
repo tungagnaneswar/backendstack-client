@@ -1,4 +1,4 @@
-import type { Course } from "./index";
+import type { Course } from "../index";
 
 export const introToSystemDesign: Course = {
   slug: "introduction-to-system-design",

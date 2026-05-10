@@ -1,5 +1,5 @@
-import { getCourses } from "@/data/content/course-catalog";
-import { getAllLessons, getCourseSlugForLesson } from "@/data/content/lessons";
+import { getCourses } from "@/data/content/courses/course-catalog";
+import { getAllLessons, getCourseSlugForLesson } from "@/data/content/courses/lessons";
 import Link from "next/link";
 import * as Icons from "lucide-react";
 import { ArrowRight, GraduationCap, BookOpen } from "lucide-react";

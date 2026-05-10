@@ -1,4 +1,4 @@
-import type { Course } from "./index";
+import type { Course } from "../index";
 
 export const pythonLesson1: Course = {
   "slug": "introduction-to-python",

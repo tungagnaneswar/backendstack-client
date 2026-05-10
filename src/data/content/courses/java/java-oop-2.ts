@@ -1,4 +1,4 @@
-import type { Course } from "./index";
+import type { Course } from "../index";
 
 export const polymorphism: Course = {
   slug: "polymorphism-in-java",

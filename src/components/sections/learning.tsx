@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BookOpen, ArrowRight, Clock, User, Tag } from "lucide-react";
 import Link from "next/link";
-import { getAllLessons, getLessonHref } from "@/data/content/lessons";
+import { getAllLessons, getLessonHref } from "@/data/content/courses/lessons";
 
 export function LearningSection() {
   const lessons = getAllLessons();

@@ -1,8 +1,8 @@
 "use client";
 
 import { useProgress } from "@/hooks/useProgress";
-import { getLessonByCourseAndSlug } from "@/data/content/lessons";
-import { getCourseBySlug } from "@/data/content/course-catalog";
+import { getLessonByCourseAndSlug } from "@/data/content/courses/lessons";
+import { getCourseBySlug } from "@/data/content/courses/course-catalog";
 import { motion } from "framer-motion";
 import { BookOpen, ArrowRight, Clock, Award } from "lucide-react";
 import Link from "next/link";
@@ -57,7 +57,7 @@ export default function MyArticlesPage() {
                   <h3 className="text-[18px] font-bold text-slate-900 tracking-tight mb-2 group-hover:text-indigo-600 transition-colors line-clamp-2">
                     {lesson!.title}
                   </h3>
-                  
+
                   <p className="text-[14px] text-slate-500 leading-relaxed line-clamp-2 flex-1 mb-6">
                     {lesson!.description}
                   </p>

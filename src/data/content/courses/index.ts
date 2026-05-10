@@ -1,11 +1,12 @@
-import { javaOverviewLesson } from "./java";
-import { javaBasicsCourses } from "./java-basics";
-import { javaOopCourses } from "./java-oop";
-import { javaOopCourses2 } from "./java-oop-2";
-import { systemDesignLessons } from "./system-design";
-import { pythonLessons } from "./python";
-import { databasesCourses } from "./databases";
-import { reactLessons } from "./react";
+import { javaOverviewLesson } from "./java/java";
+import { javaBasicsCourses } from "./java/java-basics";
+import { javaOopCourses } from "./java/java-oop";
+import { javaOopCourses2 } from "./java/java-oop-2";
+import { javaAdvancedCourses } from "./java/java-advanced";
+import { systemDesignLessons } from "./systemdesign/system-design";
+import { pythonLessons } from "./python/python";
+import { databasesCourses } from "./database/databases";
+import { reactLessons } from "./frontend-react/react";
 
 export type CourseSection = {
   id: string;
@@ -31,6 +32,7 @@ const lessons: Course[] = [
   ...javaBasicsCourses,
   ...javaOopCourses,
   ...javaOopCourses2,
+  ...javaAdvancedCourses,
   ...systemDesignLessons,
   ...pythonLessons,
   ...databasesCourses,

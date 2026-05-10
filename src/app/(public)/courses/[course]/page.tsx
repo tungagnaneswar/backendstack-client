@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getCourseBySlug } from "@/data/content/course-catalog";
+import { getCourseBySlug } from "@/data/content/courses/course-catalog";
 import { getAllCourses, getCourseSlugForCourse } from "@/data/content/courses";
 import Link from "next/link";
 import {
@@ -107,7 +107,7 @@ export default async function CoursePage({ params }: Props) {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             )}
-            
+
             {totalMinutes > 0 && (
               <div className="w-full sm:w-auto flex items-center justify-center sm:justify-start gap-2 text-slate-500 text-[13px] sm:text-[14px] font-medium bg-slate-50 px-4 py-2 sm:py-2.5 rounded-xl border border-slate-100">
                 <Clock className="w-4 h-4 text-indigo-500" />
@@ -155,7 +155,7 @@ export default async function CoursePage({ params }: Props) {
 
                   <div className="flex-1 min-w-0 mr-2 sm:mr-4">
                     <div className="flex items-center gap-2 mb-1 flex-wrap sm:flex-nowrap">
-                       <h3 className="text-[15px] sm:text-[17px] font-bold text-slate-900 tracking-tight group-hover:text-indigo-600 transition-colors truncate">
+                      <h3 className="text-[15px] sm:text-[17px] font-bold text-slate-900 tracking-tight group-hover:text-indigo-600 transition-colors truncate">
                         {lesson.title}
                       </h3>
                       {index === 0 && (

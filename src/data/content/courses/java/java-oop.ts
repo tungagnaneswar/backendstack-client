@@ -1,4 +1,4 @@
-import type { Course } from "./index";
+import type { Course } from "../index";
 
 export const classVsObject: Course = {
   slug: "class-vs-object",

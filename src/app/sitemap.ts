@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
-import { courses } from "@/data/content/course-catalog";
-import { getAllLessons, getCourseSlugForLesson } from "@/data/content/lessons";
+import { courses } from "@/data/content/courses/course-catalog";
+import { getAllLessons, getCourseSlugForLesson } from "@/data/content/courses/lessons";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://gnanadhan.com";
