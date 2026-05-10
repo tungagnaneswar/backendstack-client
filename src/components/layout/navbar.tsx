@@ -6,8 +6,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, ChevronRight, BookOpen, GraduationCap, Bot, FileText, Brain, LogOut, User, ChevronDown, Zap, X } from "lucide-react";
+import { Menu, ChevronRight, GraduationCap, Bot, FileText, LogOut, User, ChevronDown, X, Search, Wrench, Briefcase, Newspaper } from "lucide-react";
 import { logoutAction } from "@/apiService/authApi";
+import { Input } from "@/components/ui/input";
 
 import type { LucideIcon } from "lucide-react";
 
@@ -18,23 +19,39 @@ interface NavUser {
 }
 
 interface NavLink {
-  href: string;
+  href?: string;
   label: string;
   icon?: LucideIcon;
   badge?: string;
+  subLinks?: {
+    href: string;
+    label: string;
+    icon?: LucideIcon;
+    description?: string;
+  }[];
 }
+
+const toolsSubLinks = [
+  { href: "/resume-builder", label: "AI Resume Builder", icon: Bot, description: "Create ATS-friendly resumes" },
+  { href: "/cover-letter", label: "Cover Letter Generator", icon: FileText, description: "AI-powered cover letters" },
+  { href: "/mock-interview", label: "AI Mock Interview", icon: Briefcase, description: "Practice with AI" }
+];
 
 const publicNavLinks: NavLink[] = [
   { href: "/courses", label: "Courses", icon: GraduationCap },
-  { href: "/interview-prep", label: "Interview Prep", icon: GraduationCap },
-  { href: "/articles", label: "Articles", icon: GraduationCap },
+  { href: "/interview-prep", label: "Interview Prep", icon: FileText },
+  { href: "/articles", label: "Articles", icon: Newspaper },
+  { label: "Tools", icon: Wrench, subLinks: toolsSubLinks },
 ];
 
 const authNavLinks: NavLink[] = [
   { href: "/courses", label: "Courses", icon: GraduationCap },
-  { href: "/ai-assistant", label: "AI Assistant", icon: Bot },
-  { href: "/resume-builder", label: "Resume Builder", icon: FileText },
+  { href: "/interview-prep", label: "Interview Prep", icon: FileText },
+  { href: "/articles", label: "Articles", icon: Newspaper },
+  { label: "Tools", icon: Wrench, subLinks: toolsSubLinks },
 ];
+
+const SEARCH_PLACEHOLDERS = ["courses...", "articles...", "Java...", "Python...", "DSA...", "System Design..."];
 
 export function Navbar({ user }: { user?: NavUser | null }) {
   const pathname = usePathname();
@@ -42,9 +59,52 @@ export function Navbar({ user }: { user?: NavUser | null }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  const [placeholderText, setPlaceholderText] = useState("Search ");
+  const [placeholderIndex, setPlaceholderIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
   const isLoggedIn = !!user;
+
+  useEffect(() => {
+    const currentWord = SEARCH_PLACEHOLDERS[placeholderIndex];
+    const baseText = "Search ";
+    let timer: NodeJS.Timeout;
+
+    if (isDeleting) {
+      if (charIndex > 0) {
+        timer = setTimeout(() => {
+          setPlaceholderText(baseText + currentWord.substring(0, charIndex - 1));
+          setCharIndex(charIndex - 1);
+        }, 50);
+      } else {
+        setIsDeleting(false);
+        setPlaceholderIndex((prev) => (prev + 1) % SEARCH_PLACEHOLDERS.length);
+      }
+    } else {
+      if (charIndex < currentWord.length) {
+        timer = setTimeout(() => {
+          setPlaceholderText(baseText + currentWord.substring(0, charIndex + 1));
+          setCharIndex(charIndex + 1);
+        }, 100);
+      } else {
+        timer = setTimeout(() => setIsDeleting(true), 2000);
+      }
+    }
+
+    return () => clearTimeout(timer);
+  }, [charIndex, isDeleting, placeholderIndex]);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchQuery)}`);
+      setMobileOpen(false);
+    }
+  };
   const navLinks = isLoggedIn ? authNavLinks : publicNavLinks;
 
   useEffect(() => {
@@ -105,14 +165,56 @@ export function Navbar({ user }: { user?: NavUser | null }) {
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = link.href ? pathname === link.href : false;
               const Icon = link.icon;
               const badge = link.badge;
+
+              if (link.subLinks) {
+                return (
+                  <div key={link.label} className="relative group">
+                    <button
+                      className={`px-3.5 py-2 text-[15px] font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70`}
+                    >
+                      {Icon && <Icon className="w-4 h-4" />}
+                      {link.label}
+                      <ChevronDown className="w-3.5 h-3.5 ml-0.5 group-hover:rotate-180 transition-transform duration-200" />
+                    </button>
+                    
+                    <div className="absolute top-full left-0 mt-1 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0">
+                      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-2 overflow-hidden">
+                        {link.subLinks.map((sub) => {
+                          const SubIcon = sub.icon;
+                          return (
+                            <Link
+                              key={sub.href}
+                              href={sub.href}
+                              className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-indigo-50/60 transition-colors"
+                            >
+                              {SubIcon && (
+                                <div className="mt-0.5 p-1.5 bg-indigo-100 text-indigo-600 rounded-lg">
+                                  <SubIcon className="w-4 h-4" />
+                                </div>
+                              )}
+                              <div>
+                                <div className="text-[14px] font-medium text-slate-700">{sub.label}</div>
+                                {sub.description && (
+                                  <div className="text-[12px] text-slate-500 mt-0.5 leading-tight">{sub.description}</div>
+                                )}
+                              </div>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
               return (
                 <Link
                   key={link.href}
-                  href={link.href}
-                  className={`px-3.5 py-2 text-[18px] font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 ${isActive
+                  href={link.href!}
+                  className={`px-3.5 py-2 text-[15px] font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 ${isActive
                     ? "text-indigo-700 bg-indigo-50"
                     : "text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70"
                     }`}
@@ -131,6 +233,17 @@ export function Navbar({ user }: { user?: NavUser | null }) {
 
           {/* Desktop CTA / User Menu */}
           <div className="hidden lg:flex items-center gap-3">
+            <form onSubmit={handleSearch} className="relative group hidden xl:block mr-2">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors" />
+              <Input
+                type="search"
+                placeholder={placeholderText}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-9 h-9 w-[220px] rounded-xl bg-slate-50 border-slate-200/80 focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-indigo-500/20 focus-visible:border-indigo-400 transition-all text-[14px]"
+              />
+            </form>
+
             {isLoggedIn ? (
               /* Logged-in: User avatar dropdown */
               <div className="relative" ref={dropdownRef}>
@@ -211,13 +324,13 @@ export function Navbar({ user }: { user?: NavUser | null }) {
                 <Link href="/register">
                   <Button
                     variant="ghost"
-                    className="text-[16px] font-medium text-slate-600 hover:text-indigo-700 h-9 px-4 bg-transparent"
+                    className="text-[14px] font-medium text-slate-600 hover:text-indigo-700 h-9 px-4 bg-transparent"
                   >
                     Sign up
                   </Button>
                 </Link>
                 <Link href="/login">
-                  <Button className="h-9 px-5 text-[16px] font-medium rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-500/20">
+                  <Button className="h-9 px-5 text-[14px] font-medium rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-500/20">
                     Login
                     <ChevronRight className="w-3.5 h-3.5 ml-1" />
                   </Button>
@@ -273,15 +386,60 @@ export function Navbar({ user }: { user?: NavUser | null }) {
                   </div>
                 )}
 
-                <div className="flex-1 p-4 space-y-1">
+                <div className="p-4 border-b border-indigo-100">
+                  <form onSubmit={handleSearch} className="relative group">
+                    <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors" />
+                    <Input
+                      type="search"
+                      placeholder={placeholderText}
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="pl-9 h-11 w-full rounded-xl bg-slate-50 border-slate-200 focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-indigo-500/20 focus-visible:border-indigo-400 transition-all text-[15px]"
+                    />
+                  </form>
+                </div>
+
+                <div className="flex-1 p-4 space-y-1 pt-2">
                   {navLinks.map((link) => {
-                    const isActive = pathname === link.href;
+                    const isActive = link.href ? pathname === link.href : false;
                     const Icon = link.icon;
                     const badge = link.badge;
+
+                    if (link.subLinks) {
+                      return (
+                        <div key={link.label} className="space-y-1">
+                          <div className="flex items-center px-4 py-3 text-[15px] font-medium text-slate-500">
+                            {Icon && <Icon className="w-4.5 h-4.5 mr-2.5" />}
+                            {link.label}
+                          </div>
+                          <div className="pl-6 space-y-1">
+                            {link.subLinks.map((sub) => {
+                              const SubIcon = sub.icon;
+                              const isSubActive = pathname === sub.href;
+                              return (
+                                <Link
+                                  key={sub.href}
+                                  href={sub.href}
+                                  onClick={() => setMobileOpen(false)}
+                                  className={`flex items-center px-4 py-2.5 text-[14px] font-medium rounded-xl transition-colors ${isSubActive
+                                    ? "text-indigo-700 bg-indigo-50"
+                                    : "text-slate-600 hover:text-indigo-700 hover:bg-indigo-50"
+                                    }`}
+                                >
+                                  {SubIcon && <SubIcon className="w-4 h-4 mr-2" />}
+                                  {sub.label}
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    }
+
                     return (
                       <Link
                         key={link.href}
-                        href={link.href}
+                        href={link.href!}
                         onClick={() => setMobileOpen(false)}
                         className={`flex items-center justify-between px-4 py-3 text-[15px] font-medium rounded-xl transition-colors ${isActive
                           ? "text-indigo-700 bg-indigo-50"

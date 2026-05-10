@@ -2,12 +2,12 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BookOpen, Sparkles, Users, GraduationCap, Award, TrendingUp } from "lucide-react";
+import { ArrowRight, BookOpen, Sparkles, Users, Award, TrendingUp } from "lucide-react";
 import Link from "next/link";
 
 const stats = [
   { value: "10K+", label: "Active Learners", icon: Users },
-  { value: "50+", label: "Hands-on Articles", icon: BookOpen },
+  { value: "50+", label: "Hands-on Courses", icon: BookOpen },
   { value: "95%", label: "Completion Rate", icon: TrendingUp },
   { value: "4.8★", label: "Avg. Rating", icon: Award },
 ];
@@ -37,7 +37,7 @@ export function HeroSection() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-50 to-violet-50 border border-indigo-200/80 mb-8 shadow-sm shadow-indigo-100">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span className="text-[13px] font-medium bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-                Free Articles · Hands-on Learning · Career Ready
+                Free Courses · Hands-on Learning · Career Ready
               </span>
             </div>
           </motion.div>
@@ -82,7 +82,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Link href="/articles">
+            <Link href="/courses">
               <Button
                 size="lg"
                 className="h-12 px-7 text-[15px] font-medium rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-lg shadow-indigo-500/25 hover:shadow-xl hover:shadow-indigo-500/30 transition-all duration-300"

@@ -8,12 +8,12 @@ const CTASection = dynamic(() => import("@/components/sections/cta").then(mod =>
 
 export default function Home() {
   return (
-    <main>
+    <>
       <HeroSection />
       <SkillsCoursesSection />
       <WhySection />
       <TestimonialsSection />
       <CTASection />
-    </main>
+    </>
   );
 }
