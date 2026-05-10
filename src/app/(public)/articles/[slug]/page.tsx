@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Clock, Calendar, Share2, Twitter, Linkedin } from "lucide-react";
+import { ArrowLeft, Clock, Calendar, Share2 } from "lucide-react";
+import { FaTwitter, FaLinkedin } from "react-icons/fa";
 // import { MDXRemote } from "next-mdx-remote/rsc"; // Uncomment when using next-mdx-remote
 // import { getArticleBySlug } from "@/data/articles"; // Example data fetcher
 
@@ -141,10 +142,10 @@ export default async function ArticlePage({
               <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4">Share this article</h3>
               <div className="flex gap-4">
                 <button aria-label="Share on Twitter" className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-indigo-100 hover:text-indigo-600 dark:hover:bg-indigo-900/50 dark:hover:text-indigo-400 transition-colors">
-                  <Twitter className="w-4 h-4" />
+                  <FaTwitter className="w-4 h-4" />
                 </button>
                 <button aria-label="Share on LinkedIn" className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-indigo-100 hover:text-indigo-600 dark:hover:bg-indigo-900/50 dark:hover:text-indigo-400 transition-colors">
-                  <Linkedin className="w-4 h-4" />
+                  <FaLinkedin className="w-4 h-4" />
                 </button>
                 <button aria-label="Copy link" className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-indigo-100 hover:text-indigo-600 dark:hover:bg-indigo-900/50 dark:hover:text-indigo-400 transition-colors">
                   <Share2 className="w-4 h-4" />
