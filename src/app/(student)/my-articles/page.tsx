@@ -1,14 +1,14 @@
 "use client";
 
-import { useProgress } from "@/hooks/useProgress";
+import { useProgress } from "@/shared/hooks/useProgress";
 import { getLessonByCourseAndSlug } from "@/data/content/courses/lessons";
 import { getCourseBySlug } from "@/data/content/courses/course-catalog";
 import { motion } from "framer-motion";
 import { BookOpen, ArrowRight, Clock, Award } from "lucide-react";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
-import { PageHeader } from "@/components/ui/page-header";
-import { EmptyState } from "@/components/ui/empty-state";
+import { Badge } from "@/shared/ui/badge";
+import { PageHeader } from "@/shared/ui/page-header";
+import { EmptyState } from "@/shared/ui/empty-state";
 
 export default function MyArticlesPage() {
   const { progress, isLoaded } = useProgress();
@@ -93,3 +93,4 @@ export default function MyArticlesPage() {
     </main>
   );
 }
+

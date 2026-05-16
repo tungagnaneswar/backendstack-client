@@ -3,10 +3,10 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { Avatar, AvatarFallback, AvatarImage } from "@/shared/ui/avatar";
+import { Button } from "@/shared/ui/button";
+import { Input } from "@/shared/ui/input";
+import { Textarea } from "@/shared/ui/textarea";
 import {
   User, Mail, Phone, MapPin, BookOpen, Settings, Bell, Shield,
   Camera, Award, Calendar, GraduationCap, MessageSquare,
@@ -20,14 +20,12 @@ function Toggle({ enabled, onChange }: { enabled: boolean; onChange: (v: boolean
     <button
       type="button"
       onClick={() => onChange(!enabled)}
-      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-200 ${
-        enabled ? "bg-gradient-to-r from-indigo-600 to-violet-600" : "bg-slate-200"
-      }`}
+      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-200 ${enabled ? "bg-gradient-to-r from-indigo-600 to-violet-600" : "bg-slate-200"
+        }`}
     >
       <span
-        className={`pointer-events-none block h-5 w-5 rounded-full bg-white shadow-lg ring-0 transition-transform duration-200 ${
-          enabled ? "translate-x-5" : "translate-x-0"
-        }`}
+        className={`pointer-events-none block h-5 w-5 rounded-full bg-white shadow-lg ring-0 transition-transform duration-200 ${enabled ? "translate-x-5" : "translate-x-0"
+          }`}
       />
     </button>
   );
@@ -53,11 +51,10 @@ function TabBtn({ active, onClick, icon: Icon, label }: { active: boolean; onCli
   return (
     <button
       onClick={onClick}
-      className={`flex items-center gap-2 px-4 py-2.5 text-[14px] font-medium rounded-xl transition-all duration-200 whitespace-nowrap ${
-        active
+      className={`flex items-center gap-2 px-4 py-2.5 text-[14px] font-medium rounded-xl transition-all duration-200 whitespace-nowrap ${active
           ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25"
           : "text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70"
-      }`}
+        }`}
     >
       <Icon className="w-4 h-4" />
       {label}
@@ -137,12 +134,11 @@ export default function ProfilePage() {
   ];
 
   const inputClass = (editing: boolean) =>
-    `h-11 rounded-xl border-indigo-100/80 bg-slate-50/50 text-[14px] focus:border-indigo-400 focus:ring-indigo-400/20 transition-all ${
-      editing ? "bg-white border-indigo-200" : "cursor-default"
+    `h-11 rounded-xl border-indigo-100/80 bg-slate-50/50 text-[14px] focus:border-indigo-400 focus:ring-indigo-400/20 transition-all ${editing ? "bg-white border-indigo-200" : "cursor-default"
     }`;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 relative">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 relative pt-24">
       {/* Background decorations (matching hero) */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#e0e7ff_1px,transparent_1px),linear-gradient(to_bottom,#e0e7ff_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)] pointer-events-none" />
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-gradient-to-br from-violet-300/30 via-indigo-300/20 to-transparent rounded-full blur-3xl pointer-events-none" />
@@ -457,3 +453,4 @@ export default function ProfilePage() {
     </div>
   );
 }
+

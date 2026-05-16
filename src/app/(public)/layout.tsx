@@ -1,6 +1,6 @@
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
-import { getSession } from "@/apiService/authApi";
+import { Navbar } from "@/shared/components/layout/navbar";
+import { Footer } from "@/shared/components/layout/footer";
+import { getSession } from "@/features/auth/services/authService";
 
 export default async function PublicLayout({
   children,
@@ -19,3 +19,4 @@ export default async function PublicLayout({
     </div>
   );
 }
+

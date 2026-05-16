@@ -1,12 +1,12 @@
 "use client";
 
-import { CTASection } from "@/components/sections/cta";
+import { CTASection } from "@/features/home/components/cta";
 import {
   SectionWrapper,
   FadeIn,
   StaggerContainer,
   StaggerItem,
-} from "@/components/ui/motion-wrapper";
+} from "@/shared/ui/motion-wrapper";
 import {
   GraduationCap,
   Building2,
@@ -20,7 +20,7 @@ import {
   Award,
   ArrowRight,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/ui/button";
 import Link from "next/link";
 
 const productDetails = [
@@ -105,85 +105,85 @@ const productDetails = [
 export default function ProductsPage() {
   return (
     <>
-        {/* Hero */}
-        <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/50 via-white to-violet-50/30 -z-10" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <FadeIn>
-              <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
-                Products
-              </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight mb-6 leading-tight">
-                Tools for every{" "}
-                <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">stakeholder</span>
-              </h1>
-              <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed font-medium">
-                Modular, powerful products that work independently or together as a
-                complete education operating system.
-              </p>
-            </FadeIn>
-          </div>
-        </section>
+      {/* Hero */}
+      <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/50 via-white to-violet-50/30 -z-10" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <FadeIn>
+            <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
+              Products
+            </p>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight mb-6 leading-tight">
+              Tools for every{" "}
+              <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">stakeholder</span>
+            </h1>
+            <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed font-medium">
+              Modular, powerful products that work independently or together as a
+              complete education operating system.
+            </p>
+          </FadeIn>
+        </div>
+      </section>
 
-        {/* Product Sections */}
-        {productDetails.map((product, idx) => (
-          <SectionWrapper
-            key={product.id}
-            className={`py-24 lg:py-32 ${
-              idx % 2 === 0 ? "bg-white" : "bg-slate-50/50"
+      {/* Product Sections */}
+      {productDetails.map((product, idx) => (
+        <SectionWrapper
+          key={product.id}
+          className={`py-24 lg:py-32 ${idx % 2 === 0 ? "bg-white" : "bg-slate-50/50"
             }`}
-          >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-                <div className={idx % 2 !== 0 ? "lg:order-2" : ""}>
-                  <div
-                    className={`inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-br ${product.gradient} mb-8 shadow-lg ${product.shadow}`}
-                  >
-                    <product.icon className="w-8 h-8 text-white" />
-                  </div>
-                  <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-2">
-                    {product.subtitle}
-                  </p>
-                  <h2 className="text-3xl lg:text-4xl font-black text-slate-900 tracking-tight mb-6">
-                    {product.title}
-                  </h2>
-                  <p className="text-[17px] text-slate-500 leading-relaxed mb-10 font-medium">
-                    {product.description}
-                  </p>
-                  <Link href="/contact">
-                    <Button className={`h-12 px-8 rounded-2xl bg-gradient-to-r ${product.gradient} text-white text-[15px] font-bold shadow-lg ${product.shadow} hover:scale-105 transition-transform`}>
-                      Get Started
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
-                  </Link>
-                </div>
-
-                <StaggerContainer
-                  className="grid grid-cols-1 sm:grid-cols-2 gap-6"
-                  staggerDelay={0.1}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+              <div className={idx % 2 !== 0 ? "lg:order-2" : ""}>
+                <div
+                  className={`inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-br ${product.gradient} mb-8 shadow-lg ${product.shadow}`}
                 >
-                  {product.features.map((feature) => (
-                    <StaggerItem key={feature.title}>
-                      <div className="group p-6 rounded-3xl bg-white border border-slate-200/60 hover:shadow-2xl hover:shadow-indigo-500/5 hover:border-indigo-100 transition-all duration-400">
-                        <div className={`w-10 h-10 rounded-xl ${product.iconBg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                          <feature.icon className={`w-5 h-5 ${product.iconColor}`} />
-                        </div>
-                        <h3 className="text-[16px] font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">
-                          {feature.title}
-                        </h3>
-                        <p className="text-[14px] text-slate-500 leading-relaxed font-medium">
-                          {feature.description}
-                        </p>
-                      </div>
-                    </StaggerItem>
-                  ))}
-                </StaggerContainer>
+                  <product.icon className="w-8 h-8 text-white" />
+                </div>
+                <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-2">
+                  {product.subtitle}
+                </p>
+                <h2 className="text-3xl lg:text-4xl font-black text-slate-900 tracking-tight mb-6">
+                  {product.title}
+                </h2>
+                <p className="text-[17px] text-slate-500 leading-relaxed mb-10 font-medium">
+                  {product.description}
+                </p>
+                <Link href="/contact">
+                  <Button className={`h-12 px-8 rounded-2xl bg-gradient-to-r ${product.gradient} text-white text-[15px] font-bold shadow-lg ${product.shadow} hover:scale-105 transition-transform`}>
+                    Get Started
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
               </div>
-            </div>
-          </SectionWrapper>
-        ))}
 
-        <CTASection />
+              <StaggerContainer
+                className="grid grid-cols-1 sm:grid-cols-2 gap-6"
+                staggerDelay={0.1}
+              >
+                {product.features.map((feature) => (
+                  <StaggerItem key={feature.title}>
+                    <div className="group p-6 rounded-3xl bg-white border border-slate-200/60 hover:shadow-2xl hover:shadow-indigo-500/5 hover:border-indigo-100 transition-all duration-400">
+                      <div className={`w-10 h-10 rounded-xl ${product.iconBg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                        <feature.icon className={`w-5 h-5 ${product.iconColor}`} />
+                      </div>
+                      <h3 className="text-[16px] font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">
+                        {feature.title}
+                      </h3>
+                      <p className="text-[14px] text-slate-500 leading-relaxed font-medium">
+                        {feature.description}
+                      </p>
+                    </div>
+                  </StaggerItem>
+                ))}
+              </StaggerContainer>
+            </div>
+          </div>
+        </SectionWrapper>
+      ))}
+
+      <CTASection />
     </>
   );
 }
+

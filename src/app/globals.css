@@ -129,8 +129,8 @@
 /* ─── Design Tokens ─── */
 :root {
   /* Layout */
-  --section-py: 6rem;
-  --section-py-lg: 8rem;
+  --section-py: 4rem;
+  --section-py-lg: 5rem;
   --container-max: 90rem;
 
   /* Card system */

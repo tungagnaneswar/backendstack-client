@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
+import { Button } from "@/shared/ui/button";
+import { Input } from "@/shared/ui/input";
+import { Separator } from "@/shared/ui/separator";
 import { ArrowRight, Eye, EyeOff, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState, useActionState } from "react";
-import { registerAction } from "@/apiService/authApi";
+import { registerAction } from "@/features/auth/services/authService";
 
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -230,3 +230,4 @@ export default function RegisterPage() {
     </div>
   );
 }
+

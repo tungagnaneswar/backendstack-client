@@ -1,6 +1,6 @@
 "use client";
 
-import { useProgress } from "@/hooks/useProgress";
+import { useProgress } from "@/shared/hooks/useProgress";
 import { motion } from "framer-motion";
 import { 
   Zap, 
@@ -14,9 +14,9 @@ import {
   Layers,
   GraduationCap
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/ui/button";
 import Link from "next/link";
-import { Progress } from "@/components/ui/progress";
+import { Progress } from "@/shared/ui/progress";
 
 export default function StudentDashboard() {
   const { progress, isLoaded } = useProgress();
@@ -189,3 +189,4 @@ export default function StudentDashboard() {
     </div>
   );
 }
+

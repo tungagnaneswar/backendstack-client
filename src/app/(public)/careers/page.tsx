@@ -5,9 +5,9 @@ import {
   SectionWrapper,
   StaggerContainer,
   StaggerItem,
-} from "@/components/ui/motion-wrapper";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+} from "@/shared/ui/motion-wrapper";
+import { Badge } from "@/shared/ui/badge";
+import { Button } from "@/shared/ui/button";
 import {
   ArrowRight,
   MapPin,
@@ -211,3 +211,4 @@ export default function CareersPage() {
     </>
   );
 }
+

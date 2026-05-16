@@ -1,7 +1,7 @@
 "use client";
 
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion-wrapper";
-import { Badge } from "@/components/ui/badge";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/shared/ui/motion-wrapper";
+import { Badge } from "@/shared/ui/badge";
 import { ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
 
@@ -198,3 +198,4 @@ export default function BlogPage() {
     </>
   );
 }
+

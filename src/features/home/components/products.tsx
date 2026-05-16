@@ -1,0 +1,131 @@
+"use client";
+
+import {
+  SectionWrapper,
+  StaggerContainer,
+  StaggerItem,
+} from "@/shared/ui/motion-wrapper";
+import { SectionHeader } from "@/shared/ui/section-header";
+import {
+  GraduationCap,
+  Building2,
+  FileText,
+  Target,
+  Code2,
+  Bot,
+  BarChart3,
+  TrendingUp,
+  UserCheck,
+  Award,
+  ArrowRight,
+} from "lucide-react";
+import Link from "next/link";
+
+const products = [
+  {
+    title: "For Students",
+    description:
+      "Everything you need to build skills, prepare for careers, and launch your journey.",
+    icon: GraduationCap,
+    color: "from-blue-500/10 to-indigo-500/10",
+    iconColor: "text-blue-600",
+    iconBg: "bg-blue-100",
+    borderColor: "border-blue-100",
+    featureBg: "bg-blue-50/50",
+    featureHoverBorder: "group-hover:border-blue-100",
+    features: [
+      { icon: FileText, label: "AI Resume Builder" },
+      { icon: Target, label: "Career Prep" },
+      { icon: Code2, label: "Coding Assessments" },
+      { icon: Bot, label: "AI Tutor" },
+    ],
+  },
+  {
+    title: "For Colleges",
+    description:
+      "Transform your career cell into a data-driven powerhouse.",
+    icon: Building2,
+    color: "from-violet-500/10 to-purple-500/10",
+    iconColor: "text-violet-600",
+    iconBg: "bg-violet-100",
+    borderColor: "border-violet-100",
+    featureBg: "bg-violet-50/50",
+    featureHoverBorder: "group-hover:border-violet-100",
+    features: [
+      { icon: BarChart3, label: "Career Dashboard" },
+      { icon: TrendingUp, label: "Analytics & Reports" },
+      { icon: UserCheck, label: "Partner Tools" },
+      { icon: Award, label: "Student Rankings" },
+    ],
+  }
+];
+
+export function ProductsSection() {
+  return (
+    <SectionWrapper className="section-padding bg-white relative overflow-hidden">
+      {/* Decorative background element */}
+      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[500px] h-[500px] bg-indigo-50/50 rounded-full blur-3xl opacity-50" />
+      
+      <div className="container-page relative">
+        <SectionHeader
+          badge="Products"
+          title="One platform,"
+          gradientText="built for everyone"
+          subtitle="Purpose-built tools for every part of the education ecosystem. Modular, powerful, and designed to work together."
+        />
+
+        {/* Product Cards */}
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8" staggerDelay={0.12}>
+          {products.map((product) => (
+            <StaggerItem key={product.title}>
+              <div className={`group relative rounded-[var(--card-radius-lg)] border ${product.borderColor} bg-white p-8 lg:p-10 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-500 overflow-hidden`}>
+                {/* Subtle gradient background on hover */}
+                <div
+                  className={`absolute inset-0 rounded-[var(--card-radius-lg)] bg-gradient-to-br ${product.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                />
+
+                <div className="relative">
+                  <div className="flex items-start justify-between mb-6">
+                    <div
+                      className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl ${product.iconBg} shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:shadow-md`}
+                    >
+                      <product.icon className={`w-6 h-6 ${product.iconColor}`} />
+                    </div>
+                    <Link
+                      href="/products"
+                      className="p-2 rounded-full bg-slate-50 group-hover:bg-white group-hover:shadow-sm opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-1 group-hover:translate-x-0"
+                    >
+                      <ArrowRight className={`w-5 h-5 ${product.iconColor}`} />
+                    </Link>
+                  </div>
+
+                  <h3 className="text-2xl font-bold text-slate-900 mb-3">
+                    {product.title}
+                  </h3>
+                  <p className="text-[15px] text-slate-500 leading-relaxed mb-8">
+                    {product.description}
+                  </p>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    {product.features.map((feature) => (
+                      <div
+                        key={feature.label}
+                        className={`flex items-center gap-2.5 px-4 py-3.5 rounded-2xl ${product.featureBg} group-hover:bg-white border border-transparent ${product.featureHoverBorder} transition-all duration-300 shadow-sm shadow-transparent group-hover:shadow-indigo-500/5`}
+                      >
+                        <feature.icon className={`w-4 h-4 ${product.iconColor} flex-shrink-0 opacity-80`} />
+                        <span className="text-[13px] font-semibold text-slate-700">
+                          {feature.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
+      </div>
+    </SectionWrapper>
+  );
+}
+

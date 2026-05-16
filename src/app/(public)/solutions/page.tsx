@@ -1,12 +1,12 @@
 "use client";
 
-import { CTASection } from "@/components/sections/cta";
+import { CTASection } from "@/features/home/components/cta";
 import {
   SectionWrapper,
   FadeIn,
   StaggerContainer,
   StaggerItem,
-} from "@/components/ui/motion-wrapper";
+} from "@/shared/ui/motion-wrapper";
 import {
   GraduationCap,
   School,
@@ -17,7 +17,7 @@ import {
   ArrowRight,
   Check,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/ui/button";
 import Link from "next/link";
 
 const solutions = [
@@ -113,76 +113,77 @@ const colorClasses = {
 export default function SolutionsPage() {
   return (
     <>
-        <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/50 via-white to-violet-50/50 -z-10" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <FadeIn>
-              <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
-                Solutions
-              </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight mb-6 leading-tight">
-                Solve real problems,{" "}
-                <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">at scale</span>
-              </h1>
-              <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed font-medium">
-                Whether you&apos;re a school managing 500 students or a
-                university network with 50,000 — we have a solution built for
-                you.
-              </p>
-            </FadeIn>
-          </div>
-        </section>
+      <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/50 via-white to-violet-50/50 -z-10" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <FadeIn>
+            <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
+              Solutions
+            </p>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight mb-6 leading-tight">
+              Solve real problems,{" "}
+              <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">at scale</span>
+            </h1>
+            <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed font-medium">
+              Whether you&apos;re a school managing 500 students or a
+              university network with 50,000 — we have a solution built for
+              you.
+            </p>
+          </FadeIn>
+        </div>
+      </section>
 
-        <SectionWrapper className="pb-24 lg:pb-32">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <StaggerContainer
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-              staggerDelay={0.1}
-            >
-              {solutions.map((solution) => (
-                <StaggerItem key={solution.title}>
-                  <div className="group h-full rounded-3xl border border-slate-200/60 bg-white p-8 hover:shadow-2xl hover:shadow-indigo-500/10 hover:border-indigo-100/60 transition-all duration-400">
-                    <div className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl ${colorClasses[solution.color as keyof typeof colorClasses]} transition-all duration-300 mb-6 shadow-sm border`}>
-                      <solution.icon className="w-6 h-6 group-hover:text-white transition-colors duration-300" />
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
-                      {solution.title}
-                    </h3>
-                    <p className="text-[15px] text-slate-500 leading-relaxed mb-8">
-                      {solution.description}
-                    </p>
-                    <div className="space-y-3 mb-8">
-                      {solution.benefits.map((benefit) => (
-                        <div
-                          key={benefit}
-                          className="flex items-start gap-3"
-                        >
-                          <div className="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-emerald-50 flex items-center justify-center">
-                            <Check className="w-3 h-3 text-emerald-600" />
-                          </div>
-                          <span className="text-[14px] font-medium text-slate-600">
-                            {benefit}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                    <Link href="/contact" className="block mt-auto">
-                      <Button
-                        variant="ghost"
-                        className="text-[14px] text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 px-4 -ml-4 h-10 font-bold group/btn"
-                      >
-                        Learn more
-                        <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
-                      </Button>
-                    </Link>
+      <SectionWrapper className="pb-24 lg:pb-32">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <StaggerContainer
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            staggerDelay={0.1}
+          >
+            {solutions.map((solution) => (
+              <StaggerItem key={solution.title}>
+                <div className="group h-full rounded-3xl border border-slate-200/60 bg-white p-8 hover:shadow-2xl hover:shadow-indigo-500/10 hover:border-indigo-100/60 transition-all duration-400">
+                  <div className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl ${colorClasses[solution.color as keyof typeof colorClasses]} transition-all duration-300 mb-6 shadow-sm border`}>
+                    <solution.icon className="w-6 h-6 group-hover:text-white transition-colors duration-300" />
                   </div>
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
-          </div>
-        </SectionWrapper>
+                  <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
+                    {solution.title}
+                  </h3>
+                  <p className="text-[15px] text-slate-500 leading-relaxed mb-8">
+                    {solution.description}
+                  </p>
+                  <div className="space-y-3 mb-8">
+                    {solution.benefits.map((benefit) => (
+                      <div
+                        key={benefit}
+                        className="flex items-start gap-3"
+                      >
+                        <div className="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-emerald-50 flex items-center justify-center">
+                          <Check className="w-3 h-3 text-emerald-600" />
+                        </div>
+                        <span className="text-[14px] font-medium text-slate-600">
+                          {benefit}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <Link href="/contact" className="block mt-auto">
+                    <Button
+                      variant="ghost"
+                      className="text-[14px] text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 px-4 -ml-4 h-10 font-bold group/btn"
+                    >
+                      Learn more
+                      <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
+                    </Button>
+                  </Link>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
+      </SectionWrapper>
 
-        <CTASection />
+      <CTASection />
     </>
   );
 }
+

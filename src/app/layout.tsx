@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { ScrollManager } from "@/components/layout/ScrollManager";
+import { ScrollManager } from "@/shared/components/layout/ScrollManager";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -87,5 +87,6 @@ export default function RootLayout({
     </html>
   );
 }
+
 
 
