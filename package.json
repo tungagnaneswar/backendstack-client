@@ -4,8 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run build:content && next build",
-    "build:content": "npx tsx scripts/build-content.ts",
+    "build": "npm run build && next build",
     "start": "next start",
     "lint": "eslint"
   },
