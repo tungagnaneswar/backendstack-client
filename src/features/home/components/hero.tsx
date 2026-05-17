@@ -71,8 +71,8 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.35 }}
             className="text-base sm:text-lg md:text-xl text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed"
           >
-            Master Java, Python, React, DSA, and System Design with structured,
-            project-based articles — completely free. From zero to job-ready.
+            Master Java, Python, React, DSA, and System Design with Structured,
+            Project-based Articles Completely Free. from Zero to Job-Ready.
           </motion.p>
 
           {/* CTAs */}

@@ -23,7 +23,7 @@ export const javaBasicsModules: CourseModule[] = [
   {
     id: "module-1",
     title: "Getting Started with Java",
-    description: "Learn the fundamentals and set up your Java environment",
+    description: "Learn the Fundamentals and Set Up Your Java Environment",
     duration: "2 hours",
     difficulty: "Beginner",
     sections: [
