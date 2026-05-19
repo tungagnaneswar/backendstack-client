@@ -26,6 +26,8 @@ interface PageHeaderProps {
   className?: string
   /** Maximum width constraint for the text content */
   maxWidth?: string
+  /** Content to display on the right side of the header */
+  rightContent?: React.ReactNode
 }
 
 /**
@@ -42,6 +44,7 @@ export function PageHeader({
   actions,
   className,
   maxWidth = "max-w-3xl",
+  rightContent,
 }: PageHeaderProps) {
   return (
     <section
@@ -56,8 +59,9 @@ export function PageHeader({
       <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-violet-100/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4" />
 
       <div className="container-page relative">
-        <div className={maxWidth}>
-          {/* Back link */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 lg:gap-12">
+          <div className={maxWidth}>
+            {/* Back link */}
           {backLink && (
             <Link
               href={backLink.href}
@@ -96,6 +100,14 @@ export function PageHeader({
 
           {/* Actions */}
           {actions && <div className="mt-1">{actions}</div>}
+        </div>
+        
+        {/* Right Content */}
+        {rightContent && (
+          <div className="w-full md:w-1/2 lg:w-[500px] xl:w-[600px] shrink-0">
+            {rightContent}
+          </div>
+        )}
         </div>
       </div>
     </section>

@@ -41,6 +41,12 @@ export type ArticleSection =
         tone: "tip" | "note" | "warning";
         title: string;
         body: string;
+    }
+    | {
+        type: "image";
+        url: string;
+        alt: string;
+        caption?: string;
     };
 
 export type Article = {
@@ -55,6 +61,7 @@ export type Article = {
     publishedAt: string;
     readTime: string;
     tags: string[];
+    coverImage?: string;
     coverTheme: string;
     highlights: ArticleHighlight[];
     summary: string;

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -247,8 +248,27 @@
   color: oklch(0.15 0.02 270);
 }
 
-/* Focus ring for accessibility */
-:focus-visible {
-  outline: 2px solid oklch(0.55 0.20 270);
-  outline-offset: 2px;
+
+/* ─── Article reading utilities ─── */
+
+/* Constrains the article body prose to a comfortable ~72ch reading width */
+.article-body {
+  max-width: 72ch;
+  margin-left: auto;
+  margin-right: auto;
 }
+
+/* Smooth section transitions for article sections */
+.article-section-enter {
+  animation: fadeSlideUp 0.4s var(--ease-out-expo) both;
+}
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
