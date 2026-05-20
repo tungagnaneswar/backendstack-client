@@ -5,7 +5,8 @@ import { courseService } from '../services/courseService';
 import { getCourses, Course as StaticCourse } from '@/data/content/courses/course-catalog';
 import { SectionHeader } from '@/shared/ui/section-header';
 import { StaggerContainer, StaggerItem, SectionWrapper } from '@/shared/ui/motion-wrapper';
-import { Code2, Zap, Sparkles, Database, Cloud, GitBranch, Network, ArrowRight, Coffee, Braces, Atom, Server, Layers } from "lucide-react";
+import { Code2, Zap, Sparkles, Database, Cloud, GitBranch, Network, ArrowRight, Coffee, Braces, Atom, Server, Layers, Search } from "lucide-react";
+import { Input } from "@/shared/ui/input";
 import type { LucideIcon } from "lucide-react";
 import Link from 'next/link';
 
@@ -15,6 +16,7 @@ const iconMap: Record<string, LucideIcon> = { Code2, Zap, Sparkles, Database, Cl
 export function CoursesPage() {
     const [dynamicCourses, setDynamicCourses] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
+    const [searchTerm, setSearchTerm] = useState("");
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
@@ -39,6 +41,12 @@ export function CoursesPage() {
     // For now, just show both
     const allCourses = [...staticCourses, ...dynamicCourses];
 
+    const filteredCourses = allCourses.filter(course => 
+        course.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
+        course.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (course.topics && course.topics.some((t: string) => t.toLowerCase().includes(searchTerm.toLowerCase())))
+    );
+
     if (loading && allCourses.length === 0) {
         return (
             <div className="flex items-center justify-center min-h-[400px]">
@@ -48,20 +56,69 @@ export function CoursesPage() {
     }
 
     return (
-        <SectionWrapper className="py-16 bg-slate-50/30">
+        <SectionWrapper className="pt-32 pb-16 md:pt-40 md:pb-20 bg-slate-50/30">
             <div className="container-page">
-                <SectionHeader
-                    badge="Explore Courses"
-                    title="Unlock Your"
-                    gradientText="Potential"
-                    subtitle="Discover our wide range of courses designed to take you from beginner to expert in the most in-demand technologies."
-                />
+                {/* Hero Section */}
+                <div className="relative pt-4 pb-12 md:pt-8 md:pb-16 text-center">
+                    {/* Background glowing orb */}
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] bg-indigo-500/20 rounded-full blur-[80px] -z-10" />
+                    
+                    {/* Badges/Tags floating */}
+                    <div className="absolute top-0 left-10 hidden md:flex w-12 h-12 bg-white rounded-2xl shadow-xl items-center justify-center -rotate-12 border border-slate-100 hover:rotate-0 hover:scale-110 transition-transform duration-300">
+                        <Code2 className="w-6 h-6 text-indigo-500" />
+                    </div>
+                    <div className="absolute bottom-10 right-10 hidden md:flex w-14 h-14 bg-white rounded-2xl shadow-xl items-center justify-center rotate-12 border border-slate-100 hover:rotate-0 hover:scale-110 transition-transform duration-300">
+                        <Database className="w-7 h-7 text-emerald-500" />
+                    </div>
+
+                    <h1 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tight mb-6 leading-tight">
+                        Unlock Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-500">Potential</span>
+                    </h1>
+                    <p className="text-lg text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
+                        Discover our wide range of courses designed to take you from beginner to expert in the most in-demand technologies.
+                    </p>
+
+                    <div className="max-w-xl mx-auto relative group">
+                        <div className="absolute inset-0 bg-indigo-500/10 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                        <div className="relative flex items-center bg-white border border-slate-200 rounded-full shadow-sm hover:shadow-md hover:border-indigo-300 transition-all focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/20 p-2">
+                            <div className="pl-4 pr-2 text-slate-400">
+                                <Search className="w-5 h-5" />
+                            </div>
+                            <Input 
+                                type="text"
+                                placeholder="Search courses (e.g. React, Python)..." 
+                                className="border-0 shadow-none focus-visible:ring-0 focus-visible:border-0 text-[15px] py-3 px-2 h-auto"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                {/* Category Filters */}
+                <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+                    <button 
+                        onClick={() => setSearchTerm("")}
+                        className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${searchTerm === "" ? "bg-indigo-600 text-white shadow-md shadow-indigo-200" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:border-slate-300"}`}
+                    >
+                        All Courses
+                    </button>
+                    {['React', 'Python', 'System Design'].map(topic => (
+                        <button 
+                            key={topic}
+                            onClick={() => setSearchTerm(topic)}
+                            className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${searchTerm.toLowerCase() === topic.toLowerCase() ? "bg-indigo-600 text-white shadow-md shadow-indigo-200" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:border-slate-300"}`}
+                        >
+                            {topic}
+                        </button>
+                    ))}
+                </div>
 
                 <StaggerContainer
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12"
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
                     staggerDelay={0.05}
                 >
-                    {allCourses.map((course: any, index: number) => {
+                    {filteredCourses.length > 0 ? filteredCourses.map((course: any, index: number) => {
                         // Check if it's a static course or dynamic course
                         const staticCourse = staticCourses.find(c => c.id === course.id);
                         const isStatic = !!staticCourse;
@@ -127,7 +184,15 @@ export function CoursesPage() {
                                 </Link>
                             </StaggerItem>
                         );
-                    })}
+                    }) : (
+                        <div className="col-span-full py-20 text-center">
+                            <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <Search className="w-8 h-8 text-slate-400" />
+                            </div>
+                            <h3 className="text-xl font-bold text-slate-900 mb-2">No courses found</h3>
+                            <p className="text-slate-500">We couldn't find any courses matching "{searchTerm}"</p>
+                        </div>
+                    )}
                 </StaggerContainer>
             </div>
         </SectionWrapper>

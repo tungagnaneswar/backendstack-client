@@ -41,7 +41,7 @@ export function ArticlePage({ slug }: { slug: string }) {
                 }
                 rightContent={
                     article.coverImage && (
-                        <div className="relative w-full aspect-[4/3] sm:aspect-video md:aspect-[4/3] lg:aspect-video rounded-2xl overflow-hidden shadow-xl border border-slate-200">
+                        <div className="relative w-full aspect-[4/3] sm:aspect-video md:aspect-[4/3] lg:aspect-video rounded-2xl overflow-hidden">
                             <Image
                                 src={article.coverImage}
                                 alt={`${article.title} cover`}

@@ -15,12 +15,12 @@ export function ArticleCard({ article }: { article: Article }) {
 
             {/* Optional Cover Image */}
             {article.coverImage && (
-                <div className="relative w-full h-48 overflow-hidden bg-slate-100">
+                <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-50 border-b border-slate-100">
                     <Image
                         src={article.coverImage}
                         alt={`${article.title} cover`}
                         fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                 </div>
             )}
@@ -31,7 +31,7 @@ export function ArticleCard({ article }: { article: Article }) {
                     {article.tags.map((tag) => (
                         <Badge
                             key={tag}
-                            className="bg-slate-50 text-slate-500 border border-slate-100 text-[10px] font-bold uppercase tracking-widest"
+                            className="bg-slate-100/70 text-slate-600 border-0 text-[10px] font-bold uppercase tracking-widest hover:bg-slate-200/70 transition-colors"
                         >
                             {tag}
                         </Badge>
@@ -40,31 +40,23 @@ export function ArticleCard({ article }: { article: Article }) {
 
                 {/* Title + excerpt */}
                 <div className="flex-1">
-                    <h3 className="text-[16px] font-bold text-slate-900 tracking-tight mb-2 leading-snug group-hover:text-indigo-600 transition-colors">
+                    <h3 className="text-[17px] font-extrabold text-slate-900 tracking-tight mb-2.5 leading-snug group-hover:text-indigo-600 transition-colors">
                         {article.title}
                     </h3>
-                    <p className="text-[13.5px] text-slate-500 leading-[1.7] line-clamp-3">
+                    <p className="text-[14px] text-slate-500 leading-relaxed line-clamp-3">
                         {article.excerpt}
                     </p>
                 </div>
 
-                {/* Highlights */}
-                <div className="space-y-1.5 border-t border-slate-100 pt-4">
-                    {article.highlights.map((highlight) => (
-                        <div key={highlight.label} className="flex items-center justify-between">
-                            <span className="text-[12px] font-semibold text-slate-500">{highlight.label}</span>
-                            <span className="text-[12px] text-slate-700 font-medium">{highlight.value}</span>
-                        </div>
-                    ))}
-                </div>
+
 
                 {/* Footer */}
-                <div className="flex items-center justify-between text-[12px] font-semibold text-slate-400 border-t border-slate-100 pt-3">
+                <div className="flex items-center justify-between text-[12px] font-bold text-slate-400 border-t border-slate-100 pt-4 mt-2">
                     <div className="flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5" />
                         {article.readTime}
                     </div>
-                    <span className="inline-flex items-center gap-1 text-indigo-600 group-hover:gap-1.5 transition-all">
+                    <span className="inline-flex items-center gap-1 text-indigo-600 group-hover:gap-1.5 transition-all font-bold">
                         Read guide
                         <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </span>
