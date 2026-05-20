@@ -52,8 +52,8 @@ function TabBtn({ active, onClick, icon: Icon, label }: { active: boolean; onCli
     <button
       onClick={onClick}
       className={`flex items-center gap-2 px-4 py-2.5 text-[14px] font-medium rounded-xl transition-all duration-200 whitespace-nowrap ${active
-          ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25"
-          : "text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70"
+        ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25"
+        : "text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70"
         }`}
     >
       <Icon className="w-4 h-4" />
@@ -175,48 +175,26 @@ export default function ProfilePage() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Profile Header Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="relative w-full h-52 rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 overflow-hidden shadow-xl shadow-indigo-500/20 mb-0"
-        >
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:2rem_2rem]" />
-          <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white/10 blur-3xl" />
-          <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-80 h-80 rounded-full bg-white/10 blur-3xl" />
-          <div className="absolute bottom-0 right-0 -mr-10 -mb-10 w-48 h-48 rounded-full bg-amber-400/10 blur-2xl" />
-
-          <div className="absolute bottom-6 left-8">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-300" />
-              <span className="text-white/80 text-[13px] font-medium">Pro Member since August 2023</span>
-            </div>
-          </div>
-
-          <Button
-            variant="secondary"
-            size="sm"
-            className="absolute top-4 right-4 bg-white/15 hover:bg-white/25 text-white border-0 backdrop-blur-md rounded-xl text-[13px]"
-          >
-            <Camera className="w-4 h-4 mr-2" />
-            Edit Cover
-          </Button>
-        </motion.div>
 
         {/* Main Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 relative">
           {/* Left Sidebar */}
-          <div className="lg:col-span-4 -mt-16 z-10 space-y-6">
+          <div className="lg:col-span-4 z-10 space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="rounded-3xl border border-indigo-100/60 bg-white/90 backdrop-blur-sm shadow-xl shadow-indigo-900/[0.06] overflow-hidden"
             >
-              <div className="pt-6 pb-5 flex flex-col items-center text-center px-6">
-                <div className="relative group mb-4">
-                  <Avatar className="w-28 h-28 ring-4 ring-white shadow-xl">
+              {/* Mini Card Banner */}
+              <div className="h-32 w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-600 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -mr-10 -mt-10" />
+                <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full blur-xl -ml-10 -mb-10" />
+              </div>
+
+              <div className="pb-6 flex flex-col items-center text-center px-6 relative">
+                <div className="relative group -mt-16 mb-4">
+                  <Avatar className="w-28 h-28 ring-4 ring-white shadow-xl bg-white">
                     <AvatarImage src="https://i.pravatar.cc/150?u=gnanadhan" alt="Gnaneswar" />
                     <AvatarFallback className="text-3xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-bold">GN</AvatarFallback>
                   </Avatar>

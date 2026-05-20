@@ -41,14 +41,14 @@ const publicNavLinks: NavLink[] = [
   { href: "/courses", label: "Courses", icon: GraduationCap },
   { href: "/interview-prep", label: "Interview Prep", icon: FileText },
   { href: "/articles", label: "Articles", icon: Newspaper },
-  { label: "Tools", icon: Wrench, subLinks: toolsSubLinks },
+  { label: "AI Tools", icon: Wrench, subLinks: toolsSubLinks },
 ];
 
 const authNavLinks: NavLink[] = [
   { href: "/courses", label: "Courses", icon: GraduationCap },
   { href: "/interview-prep", label: "Interview Prep", icon: FileText },
   { href: "/articles", label: "Articles", icon: Newspaper },
-  { label: "Tools", icon: Wrench, subLinks: toolsSubLinks },
+  { label: "AI Tools", icon: Wrench, subLinks: toolsSubLinks },
 ];
 
 const SEARCH_PLACEHOLDERS = ["courses...", "articles...", "Java...", "Python...", "DSA...", "System Design..."];
