@@ -16,11 +16,14 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion", "shadcn-ui"],
   },
   async rewrites() {
+    // Determine the base backend URL
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+    
     return [
       {
         source: '/api/:path*',
-        // Use environment variable or fallback to localhost for development
-        destination: `${process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000'}/api/:path*`,
+        // Proxy requests to the backend URL
+        destination: `${apiUrl}/:path*`,
       },
     ];
   },
