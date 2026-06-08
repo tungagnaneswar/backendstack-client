@@ -1,63 +1,75 @@
 import Link from "next/link";
 import { Separator } from "@/shared/ui/separator";
 
+// Architecture ready for future additions:
+// - Donations: { href: "/donate", label: "Donate" }
+// - Premium Features: { href: "/premium", label: "Premium Features" }
+// - Gnanadhan Pro: { href: "/pro", label: "Gnanadhan Pro" }
+// - Memberships: { href: "/memberships", label: "Memberships" }
+
 const footerLinks = {
-  Product: [
-    { href: "/products", label: "For Students" },
-    { href: "/products", label: "For Colleges" },
-    { href: "/pricing", label: "Pricing" },
+  Learn: [
+    { href: "/courses", label: "Courses" },
+    { href: "/interview-prep", label: "Interview Prep" },
+    { href: "/articles", label: "Articles" },
+    { href: "/ai-tools", label: "AI Tools" },
+  ],
+  Community: [
+    { href: "/support", label: "Support Gnanadhan ❤️" },
+    { href: "/feedback", label: "Feedback" },
   ],
   Company: [
     { href: "/about", label: "About" },
-    { href: "/careers", label: "Careers" },
-    { href: "/blog", label: "Blog" },
     { href: "/contact", label: "Contact" },
+    { href: "/security", label: "Security" },
   ],
   Legal: [
-    { href: "#", label: "Privacy" },
-    { href: "#", label: "Terms" },
-    { href: "#", label: "Security" },
-    { href: "#", label: "Cookies" },
+    { href: "/privacy", label: "Privacy Policy" },
+    { href: "/terms", label: "Terms of Service" },
   ],
 };
 
 export function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="bg-slate-900 text-white relative overflow-hidden">
+    <footer className="bg-slate-50 text-slate-900 relative overflow-hidden transition-colors duration-300">
+      {/* Subtle top divider */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
+      
       {/* Subtle background decoration */}
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-indigo-500/5 rounded-full blur-[100px]" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none" aria-hidden="true" />
 
       <div className="container-page relative">
         {/* Main Footer */}
-        <div className="py-20 lg:py-24">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-12 lg:gap-16">
+        <div className="py-24 lg:py-32">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-y-16 gap-x-8 lg:gap-x-12 xl:gap-x-16">
             {/* Brand Column */}
-            <div className="col-span-2 md:col-span-1">
-              <Link href="/" className="flex items-center gap-3 mb-6 group">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-110 transition-transform">
-                  <span className="text-white font-black text-lg">G</span>
+            <div className="col-span-2 md:col-span-3 lg:col-span-2 pr-0 lg:pr-12">
+              <Link href="/" className="flex items-center gap-4 mb-8 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg w-fit">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-xl shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 ease-out">
+                  <span className="text-white font-black text-2xl tracking-tighter">G</span>
                 </div>
-                <span className="font-bold text-[20px] tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+                <span className="font-extrabold text-[26px] tracking-tight text-slate-900">
                   Gnanadhan
                 </span>
               </Link>
-              <p className="text-sm text-slate-400 leading-relaxed max-w-xs mb-8">
-                Platform for students, colleges, and career
-                growth.
+              <p className="text-[16px] text-slate-600 leading-relaxed max-w-[320px] mb-10 font-medium">
+                The modern learning platform for developers, students, and future engineers.
               </p>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-5">
                 {[
-                  { label: "Twitter", path: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z", color: "hover:text-sky-400" },
-                  { label: "LinkedIn", path: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z", color: "hover:text-blue-500" },
-                  { label: "GitHub", path: "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12", color: "hover:text-indigo-400" }
+                  { label: "Twitter", path: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z", hoverColor: "hover:text-sky-500" },
+                  { label: "LinkedIn", path: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z", hoverColor: "hover:text-blue-600" },
+                  { label: "GitHub", path: "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12", hoverColor: "hover:text-indigo-600" }
                 ].map((social) => (
                   <a
                     key={social.label}
                     href="#"
-                    className={`text-slate-500 ${social.color} transition-all duration-300 transform hover:-translate-y-1`}
+                    className={`text-slate-400 ${social.hoverColor} transition-all duration-300 ease-out transform hover:-translate-y-1.5 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-full p-1 -m-1`}
                     aria-label={social.label}
                   >
-                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-[22px] h-[22px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d={social.path} />
                     </svg>
                   </a>
@@ -67,16 +79,16 @@ export function Footer() {
 
             {/* Link Columns */}
             {Object.entries(footerLinks).map(([category, links]) => (
-              <div key={category}>
-                <h4 className="text-[14px] font-black text-indigo-400 uppercase tracking-widest mb-6">
+              <div key={category} className="col-span-1">
+                <h2 className="text-[14px] font-extrabold text-slate-900 uppercase tracking-[0.15em] mb-7">
                   {category}
-                </h4>
+                </h2>
                 <ul className="space-y-4">
                   {links.map((link) => (
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-[15px] text-slate-400 hover:text-white hover:translate-x-1 inline-block transition-all duration-200"
+                        className="text-[15px] font-medium text-slate-600 hover:text-indigo-600 hover:translate-x-1.5 inline-block transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded px-1 -mx-1"
                       >
                         {link.label}
                       </Link>
@@ -88,17 +100,13 @@ export function Footer() {
           </div>
         </div>
 
-        <Separator className="bg-slate-800" />
+        <Separator className="bg-slate-200" />
 
         {/* Bottom Bar */}
-        <div className="py-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <p className="text-sm text-slate-500 font-medium">
-            © 2026 Gnanadhan. All rights reserved.
+        <div className="py-8 flex flex-col items-center justify-center">
+          <p className="text-[14px] text-slate-500 font-medium text-center">
+            © {currentYear} Gnanadhan. All rights reserved.
           </p>
-          <div className="flex items-center gap-6 text-sm text-slate-500">
-            <a href="#" className="hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms</a>
-          </div>
         </div>
       </div>
     </footer>

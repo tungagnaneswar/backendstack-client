@@ -4,10 +4,10 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/shared/ui/button";
+import { Button, buttonVariants } from "@/shared/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/shared/ui/sheet";
 import { Menu, ChevronRight, GraduationCap, Bot, FileText, LogOut, User, ChevronDown, X, Search, Wrench, Briefcase, Newspaper } from "lucide-react";
-import { logoutAction } from "@/features/auth/services/authService";
+import { useAuth } from "@/shared/context/AuthContext";
 import { Input } from "@/shared/ui/input";
 
 import type { LucideIcon } from "lucide-react";
@@ -53,7 +53,7 @@ const authNavLinks: NavLink[] = [
 
 const SEARCH_PLACEHOLDERS = ["courses...", "articles...", "Java...", "Python...", "DSA...", "System Design..."];
 
-export function Navbar({ user }: { user?: NavUser | null }) {
+export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
@@ -67,7 +67,7 @@ export function Navbar({ user }: { user?: NavUser | null }) {
   const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const isLoggedIn = !!user;
+  const { user, isAuthenticated: isLoggedIn, logout } = useAuth();
 
   useEffect(() => {
     const currentWord = SEARCH_PLACEHOLDERS[placeholderIndex];
@@ -126,7 +126,7 @@ export function Navbar({ user }: { user?: NavUser | null }) {
 
   const handleLogout = async () => {
     setDropdownOpen(false);
-    await logoutAction();
+    logout();
   };
 
   // Get initials for avatar
@@ -250,12 +250,12 @@ export function Navbar({ user }: { user?: NavUser | null }) {
                 >
                   <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
                     <span className="text-white font-bold text-[13px]">
-                      {getInitials(user.name)}
+                      {user && getInitials(user.name)}
                     </span>
                   </div>
                   <div className="text-left hidden xl:block">
                     <p className="text-[13px] font-bold text-slate-800 leading-tight">
-                      {user.name}
+                      {user?.name}
                     </p>
                     <p className="text-[11px] text-slate-400 font-medium leading-tight">
                       Student
@@ -279,15 +279,15 @@ export function Navbar({ user }: { user?: NavUser | null }) {
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
                             <span className="text-white font-bold text-sm">
-                              {getInitials(user.name)}
+                              {user && getInitials(user.name)}
                             </span>
                           </div>
                           <div className="min-w-0">
                             <p className="text-[14px] font-bold text-slate-800 truncate">
-                              {user.name}
+                              {user?.name}
                             </p>
                             <p className="text-[12px] text-slate-400 truncate">
-                              {user.email}
+                              {user?.email}
                             </p>
                           </div>
                         </div>
@@ -317,22 +317,15 @@ export function Navbar({ user }: { user?: NavUser | null }) {
               </div>
             ) : (
               /* Not logged in: Sign up + Login */
-              <>
-                <Link href="/register">
-                  <Button
-                    variant="ghost"
-                    className="text-[14px] font-medium text-slate-600 hover:text-indigo-700 h-9 px-4 bg-transparent"
-                  >
-                    Sign up
-                  </Button>
+              <div className="flex items-center gap-2">
+                <Link href="/register" className={buttonVariants({ variant: "ghost", className: "text-[14px] font-medium text-slate-600 hover:text-indigo-700 h-9 px-4 bg-transparent" })}>
+                  Sign up
                 </Link>
-                <Link href="/login">
-                  <Button className="h-9 px-5 text-[14px] font-medium rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-500/20">
-                    Login
-                    <ChevronRight className="w-3.5 h-3.5 ml-1" />
-                  </Button>
+                <Link href="/login" className={buttonVariants({ className: "h-9 px-5 text-[14px] font-medium rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-500/20" })}>
+                  Login
+                  <ChevronRight className="w-3.5 h-3.5 ml-1" />
                 </Link>
-              </>
+              </div>
             )}
           </div>
 
@@ -368,15 +361,15 @@ export function Navbar({ user }: { user?: NavUser | null }) {
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
                         <span className="text-white font-bold text-sm">
-                          {getInitials(user!.name)}
+                          {user && getInitials(user.name)}
                         </span>
                       </div>
                       <div className="min-w-0">
                         <p className="text-[14px] font-bold text-slate-800 truncate">
-                          {user!.name}
+                          {user?.name}
                         </p>
                         <p className="text-[12px] text-slate-400 truncate">
-                          {user!.email}
+                          {user?.email}
                         </p>
                       </div>
                     </div>
@@ -484,18 +477,11 @@ export function Navbar({ user }: { user?: NavUser | null }) {
                     </>
                   ) : (
                     <>
-                      <Link href="/register" onClick={() => setMobileOpen(false)}>
-                        <Button
-                          variant="ghost"
-                          className="w-full h-11 rounded-xl text-[14px] font-medium text-slate-600 bg-transparent hover:bg-slate-50 border border-transparent"
-                        >
-                          Sign up
-                        </Button>
+                      <Link href="/register" onClick={() => setMobileOpen(false)} className={buttonVariants({ variant: "ghost", className: "w-full h-11 rounded-xl text-[14px] font-medium text-slate-600 bg-transparent hover:bg-slate-50 border border-transparent" })}>
+                        Sign up
                       </Link>
-                      <Link href="/login" onClick={() => setMobileOpen(false)}>
-                        <Button className="w-full h-11 rounded-xl text-[14px] font-medium bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-500/20">
-                          Login
-                        </Button>
+                      <Link href="/login" onClick={() => setMobileOpen(false)} className={buttonVariants({ className: "w-full h-11 rounded-xl text-[14px] font-medium bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-500/20" })}>
+                        Login
                       </Link>
                     </>
                   )}

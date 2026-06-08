@@ -6,12 +6,42 @@ import { Input } from "@/shared/ui/input";
 import { Separator } from "@/shared/ui/separator";
 import { ArrowRight, Eye, EyeOff, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useState, useActionState } from "react";
-import { loginAction } from "@/features/auth/services/authService";
+import { useState, useEffect } from "react";
+import { useAuth } from "@/shared/context/AuthContext";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
-  const [state, formAction, isPending] = useActionState(loginAction, undefined);
+  const { login, isAuthenticated } = useAuth();
+  const router = useRouter();
+  const [isPending, setIsPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.replace("/dashboard");
+    }
+  }, [isAuthenticated, router]);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsPending(true);
+    setError(null);
+    
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get("email");
+    const password = formData.get("password");
+
+    try {
+        await login({ email, password });
+    } catch (err: any) {
+        // Use error message from backend if available
+        const errorMessage = err.response?.data?.error || "Failed to login";
+        setError(errorMessage);
+    } finally {
+        setIsPending(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex bg-white">
@@ -144,11 +174,11 @@ export default function LoginPage() {
           </div>
 
           {/* Email/Password Form */}
-          <form className="space-y-5" action={formAction}>
-            {state?.error && (
+          <form className="space-y-5" onSubmit={handleSubmit}>
+            {error && (
               <div className="p-4 bg-rose-50 border border-rose-100 text-rose-600 rounded-2xl text-[14px] font-bold flex items-center gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-pulse" />
-                {state.error}
+                {error}
               </div>
             )}
             <div className="space-y-2">

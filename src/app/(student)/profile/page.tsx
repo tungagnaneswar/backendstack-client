@@ -13,6 +13,8 @@ import {
   ArrowLeft, Check, X, Eye, EyeOff, Sparkles, ChevronRight,
   TrendingUp, Clock, Zap
 } from "lucide-react";
+import * as Icons from "lucide-react";
+import { mockDashboardData } from "@/data/mock/dashboard";
 
 /* ───── Toggle Switch ───── */
 function Toggle({ enabled, onChange }: { enabled: boolean; onChange: (v: boolean) => void }) {
@@ -128,6 +130,7 @@ export default function ProfilePage() {
 
   const tabs = [
     { id: "personal", label: "Personal Info", icon: User },
+    { id: "achievements", label: "Achievements", icon: Award },
     { id: "preferences", label: "Preferences", icon: Settings },
     { id: "security", label: "Security", icon: Shield },
     { id: "notifications", label: "Notifications", icon: Bell },
@@ -329,6 +332,60 @@ export default function ProfilePage() {
                           className={`min-h-[110px] resize-y rounded-xl border-indigo-100/80 text-[14px] ${isEditing ? "bg-white border-indigo-200" : "bg-slate-50/50"}`} />
                         <p className="text-[12px] text-slate-400 mt-1">Brief description for your profile. URLs are hyperlinked.</p>
                       </Field>
+                    </div>
+                  </div>
+                )}
+
+                {/* ── Achievements & Certificates ── */}
+                {activeTab === "achievements" && (
+                  <div className="space-y-6">
+                    {/* Certificates */}
+                    <div className="rounded-3xl border border-indigo-100/60 bg-white/90 backdrop-blur-sm shadow-lg shadow-indigo-900/[0.04] overflow-hidden">
+                      <div className="p-6 pb-4 border-b border-indigo-50 flex items-center justify-between">
+                        <div>
+                          <h2 className="text-[18px] font-bold text-slate-900 flex items-center gap-2">
+                            <Award className="w-5 h-5 text-emerald-500" /> Certificates
+                          </h2>
+                          <p className="text-[13px] text-slate-500 mt-0.5">Your official course and path completion credentials.</p>
+                        </div>
+                      </div>
+                      <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {mockDashboardData.certificates.map(cert => (
+                          <div key={cert.id} className="border border-slate-200/60 rounded-2xl p-4 flex gap-4 hover:border-emerald-200 hover:shadow-md hover:shadow-emerald-500/5 transition-all group cursor-pointer">
+                            <div className="w-20 h-16 bg-slate-100 rounded-lg border border-slate-200 flex flex-col items-center justify-center shrink-0 group-hover:bg-emerald-50 transition-colors">
+                              <Award className="w-6 h-6 text-slate-400 group-hover:text-emerald-500" />
+                            </div>
+                            <div>
+                              <h4 className="font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">{cert.title}</h4>
+                              <p className="text-[12px] font-semibold text-slate-500 mt-1">Issued {cert.issueDate}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Badges */}
+                    <div className="rounded-3xl border border-indigo-100/60 bg-white/90 backdrop-blur-sm shadow-lg shadow-indigo-900/[0.04] overflow-hidden">
+                      <div className="p-6 pb-4 border-b border-indigo-50">
+                        <h2 className="text-[18px] font-bold text-slate-900 flex items-center gap-2">
+                          <Sparkles className="w-5 h-5 text-amber-500" /> Badges & Milestones
+                        </h2>
+                        <p className="text-[13px] text-slate-500 mt-0.5">Showcase your dedication and progress.</p>
+                      </div>
+                      <div className="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        {mockDashboardData.achievements.map(badge => {
+                          const BadgeIcon = (Icons[badge.icon as keyof typeof Icons] as React.ElementType) || Award;
+                          return (
+                            <div key={badge.id} className="bg-slate-50 border border-slate-100 rounded-2xl p-4 flex flex-col items-center text-center hover:bg-white hover:border-amber-200 hover:shadow-md transition-all group">
+                              <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                <BadgeIcon className="w-6 h-6" />
+                              </div>
+                              <h4 className="font-bold text-slate-900 text-[13px]">{badge.title}</h4>
+                              <p className="text-[11px] font-semibold text-slate-400 mt-1">{badge.earnedAt}</p>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
                 )}

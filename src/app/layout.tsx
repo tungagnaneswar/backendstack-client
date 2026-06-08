@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ScrollManager } from "@/shared/components/layout/ScrollManager";
+import { JnaniFAB } from "@/shared/ui/ai/JnaniFAB";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -67,6 +68,8 @@ const globalDisabledPaths: (string | RegExp)[] = [
   // Example: "/search-results", /^\/articles\/.*\/comments/
 ];
 
+import { AppProviders } from "@/shared/components/providers/AppProviders";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -76,13 +79,16 @@ export default function RootLayout({
     // <html lang="en" className="h-full antialiased">
     <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
       <body className="min-h-full flex flex-col font-sans">
-        {/* Global Scroll Control */}
-        <ScrollManager 
-          scrollToTopOnMount={false} 
-          scrollToTopOnRouteChange={true} 
-          disabledPaths={globalDisabledPaths} 
-        />
-        {children}
+        <AppProviders>
+          {/* Global Scroll Control */}
+          <ScrollManager 
+            scrollToTopOnMount={false} 
+            scrollToTopOnRouteChange={true} 
+            disabledPaths={globalDisabledPaths} 
+          />
+          {children}
+          <JnaniFAB />
+        </AppProviders>
       </body>
     </html>
   );

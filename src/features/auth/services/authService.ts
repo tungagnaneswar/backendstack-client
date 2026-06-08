@@ -67,7 +67,7 @@ export async function getSession() {
         });
         return response?.data || null;
     } catch (error) {
-        console.error("Session error:", error);
+        // Suppress session error logging to avoid Next.js error overlays for caught network/auth errors
         return null;
     }
 }

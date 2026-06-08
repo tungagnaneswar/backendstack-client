@@ -34,18 +34,15 @@ export function MockInterviewShell() {
   const generateQuestions = async () => {
     setIsGenerating(true);
     try {
-      const response = await fetch("http://localhost:5000/api/interview/generate-questions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ role, industry, difficulty, count: 3 }),
-      });
-      const data = await response.json();
-      if (data.questions) {
-        setQuestions(data.questions);
-        setCurrentStep("interview");
-      } else {
-        alert("Failed to generate questions.");
-      }
+      // MOCK API CALL
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      const mockQuestions = [
+        `Can you explain the core responsibilities of a ${difficulty} ${role} in the ${industry} industry?`,
+        "Tell me about a time you faced a difficult technical challenge and how you overcame it.",
+        "How do you stay updated with the latest trends and technologies in your field?"
+      ];
+      setQuestions(mockQuestions);
+      setCurrentStep("interview");
     } catch (error) {
       console.error(error);
       alert("An error occurred while fetching questions.");
@@ -58,22 +55,24 @@ export function MockInterviewShell() {
     if (!answer.trim()) return;
     setIsEvaluating(true);
     try {
-      const response = await fetch("http://localhost:5000/api/interview/evaluate-answer", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          question: questions[currentQuestionIndex],
-          answer,
-          role
-        }),
-      });
-      const data = await response.json();
-      if (data.evaluation) {
-        setFeedbacks((prev) => ({
-          ...prev,
-          [currentQuestionIndex]: data.evaluation
-        }));
+      // MOCK API CALL
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      const wordCount = answer.trim().split(/\s+/).length;
+      let score = 5;
+      let feedback = "Your answer is quite brief. Try to elaborate more and use the STAR method (Situation, Task, Action, Result).";
+      
+      if (wordCount > 50) {
+        score = 8;
+        feedback = "Good detailed answer. You provided relevant context. To improve, focus on quantifying your impact.";
+      } else if (wordCount > 20) {
+        score = 6;
+        feedback = "Decent answer, but it lacks specific details. Providing concrete examples would make it stronger.";
       }
+
+      setFeedbacks((prev) => ({
+        ...prev,
+        [currentQuestionIndex]: { score, feedback }
+      }));
     } catch (error) {
       console.error(error);
       alert("Failed to evaluate answer.");

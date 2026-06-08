@@ -6,12 +6,42 @@ import { Input } from "@/shared/ui/input";
 import { Separator } from "@/shared/ui/separator";
 import { ArrowRight, Eye, EyeOff, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useState, useActionState } from "react";
-import { registerAction } from "@/features/auth/services/authService";
+import { useState, useEffect } from "react";
+import { useAuth } from "@/shared/context/AuthContext";
+import { useRouter } from "next/navigation";
 
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
-  const [state, formAction, isPending] = useActionState(registerAction, undefined);
+  const { registerUser, isAuthenticated } = useAuth();
+  const router = useRouter();
+  const [isPending, setIsPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.replace("/dashboard");
+    }
+  }, [isAuthenticated, router]);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsPending(true);
+    setError(null);
+    
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get("name");
+    const email = formData.get("email");
+    const password = formData.get("password");
+
+    try {
+        await registerUser({ name, email, password });
+    } catch (err: any) {
+        const errorMessage = err.response?.data?.error || "Failed to register";
+        setError(errorMessage);
+    } finally {
+        setIsPending(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex bg-white">
@@ -143,11 +173,11 @@ export default function RegisterPage() {
           </div>
 
           {/* Email/Password Form */}
-          <form className="space-y-5" action={formAction}>
-            {state?.error && (
+          <form className="space-y-5" onSubmit={handleSubmit}>
+            {error && (
               <div className="p-4 bg-rose-50 border border-rose-100 text-rose-600 rounded-2xl text-[14px] font-bold flex items-center gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-pulse" />
-                {state.error}
+                {error}
               </div>
             )}
 

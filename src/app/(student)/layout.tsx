@@ -1,19 +1,19 @@
 import { Navbar } from "@/shared/components/layout/navbar";
-import { getSession } from "@/features/auth/services/authService";
+import { ProtectedRoute } from "@/shared/components/auth/ProtectedRoute";
 
-export default async function StudentLayout({
+export default function StudentLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
-    const user = await getSession();
-
     return (
-        <div className="min-h-screen flex flex-col">
-            <Navbar user={user} />
-            <main className="flex-1">
-                {children}
-            </main>
-        </div>
+        <ProtectedRoute>
+            <div className="min-h-screen flex flex-col">
+                <Navbar />
+                <main className="flex-1">
+                    {children}
+                </main>
+            </div>
+        </ProtectedRoute>
     );
 }
