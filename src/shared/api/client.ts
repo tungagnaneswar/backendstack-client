@@ -1,6 +1,8 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 
-const baseURL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+// We use a relative path here so that the browser sends requests to the Next.js frontend (Vercel).
+// Next.js will then proxy the request to the Render backend via the rewrites in next.config.ts.
+const baseURL = '/api';
 
 export const apiClient = axios.create({
     baseURL,

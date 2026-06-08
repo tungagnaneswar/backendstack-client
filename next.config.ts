@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion", "shadcn-ui"],
   },
+  async rewrites() {
+    return [
+      {
+        source: '/api/:path*',
+        // Use environment variable or fallback to localhost for development
+        destination: `${process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000'}/api/:path*`,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
