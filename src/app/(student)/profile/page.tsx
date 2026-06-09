@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import * as Icons from "lucide-react";
 import { mockDashboardData } from "@/data/mock/dashboard";
+import { profileService, ProfileData } from "@/shared/services/profileService";
 
 /* ───── Toggle Switch ───── */
 function Toggle({ enabled, onChange }: { enabled: boolean; onChange: (v: boolean) => void }) {
@@ -104,9 +105,9 @@ export default function ProfilePage() {
 
   // Form state
   const [form, setForm] = useState({
-    firstName: "Gnaneswar", lastName: "T",
-    email: "gnaneswar@example.com", phone: "+91 98765 43210",
-    bio: "Passionate computer science student focused on full-stack web development and artificial intelligence. Always eager to learn new technologies and build meaningful projects.",
+    firstName: "", lastName: "",
+    email: "", phone: "",
+    bio: "",
   });
 
   // Preference toggles
@@ -122,10 +123,45 @@ export default function ProfilePage() {
   // Password state
   const [passwords, setPasswords] = useState({ current: "", new_: "", confirm: "" });
 
-  const handleSave = () => {
+  const [isLoading, setIsLoading] = useState(true);
+
+  React.useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const data = await profileService.getProfile();
+        if (data) {
+          setForm({
+            firstName: data.firstName || "",
+            lastName: data.lastName || "",
+            email: data.email || "",
+            phone: data.phone || "",
+            bio: data.bio || "",
+          });
+          if (data.preferences) setPrefs(data.preferences);
+          if (data.notifications) setNotifs(data.notifications);
+        }
+      } catch (error) {
+        console.error("Failed to fetch profile", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchProfile();
+  }, []);
+
+  const handleSave = async () => {
     setIsEditing(false);
-    setSaveSuccess(true);
-    setTimeout(() => setSaveSuccess(false), 2500);
+    try {
+      await profileService.updateProfile({
+        ...form,
+        preferences: prefs,
+        notifications: notifs
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 2500);
+    } catch (error) {
+      console.error("Failed to update profile", error);
+    }
   };
 
   const tabs = [
@@ -206,7 +242,7 @@ export default function ProfilePage() {
                   </button>
                 </div>
 
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900">Gnaneswar</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-slate-900">{form.firstName} {form.lastName}</h1>
                 <p className="text-[13px] text-slate-500 flex items-center gap-1.5 mt-1 font-medium">
                   <GraduationCap className="w-4 h-4 text-indigo-500" />
                   Computer Science Student
@@ -223,8 +259,8 @@ export default function ProfilePage() {
 
                 <div className="w-full mt-6 space-y-3 text-[13px] text-left">
                   {[
-                    { icon: Mail, text: "gnaneswar@example.com" },
-                    { icon: Phone, text: "+91 98765 43210" },
+                    { icon: Mail, text: form.email || "No email provided" },
+                    { icon: Phone, text: form.phone || "No phone provided" },
                     { icon: MapPin, text: "Campus Library" },
                     { icon: Calendar, text: "Joined August 2023" },
                   ].map(({ icon: Icon, text }) => (
