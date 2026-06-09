@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import api from "@/shared/services/api";
 import { cookies } from "next/headers";
@@ -10,7 +10,7 @@ import { redirect } from "next/navigation";
 async function handleAuthResponse(response: any) {
   if (response.success && response.data.token) {
     const cookieStore = await cookies();
-    cookieStore.set("token", response.data.token, {
+    cookieStore.set("accessToken", response.data.token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       maxAge: 7 * 24 * 60 * 60, // 7 days
@@ -49,7 +49,8 @@ export async function logoutAction() {
   try {
     await api.post("/auth/logout");
     const cookieStore = await cookies();
-    cookieStore.delete("token");
+    cookieStore.delete("accessToken");
+    cookieStore.delete("refreshToken");
   } catch (error) {
     console.error("Logout error:", error);
   }
@@ -58,7 +59,7 @@ export async function logoutAction() {
 
 export async function getSession() {
   const cookieStore = await cookies();
-  const token = cookieStore.get("token")?.value;
+  const token = cookieStore.get("accessToken")?.value;
 
   if (!token) return null;
 

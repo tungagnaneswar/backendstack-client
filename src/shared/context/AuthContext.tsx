@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { apiClient, setAccessToken } from '../api/client';
+import { apiClient } from '../api/client';
 
 export interface User {
     id: string;
@@ -56,10 +56,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setIsLoading(true);
         try {
             const response = await apiClient.post('/auth/login', credentials);
-            const { user: userData, accessToken } = response.data.data;
+            const { user: userData } = response.data.data;
             
             setUser(userData);
-            setAccessToken(accessToken);
 
             // Handle redirect rules
             if (pathname === '/login') {
@@ -77,10 +76,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setIsLoading(true);
         try {
             const response = await apiClient.post('/auth/register', userDataPayload);
-            const { user: userData, accessToken } = response.data.data;
+            const { user: userData } = response.data.data;
             
             setUser(userData);
-            setAccessToken(accessToken);
 
             if (pathname === '/register') {
                 router.push('/dashboard');
@@ -100,7 +98,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             console.error("Logout failed on server", error);
         } finally {
             setUser(null);
-            setAccessToken(null);
             router.push('/login');
         }
     };
@@ -112,7 +109,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setUser(response.data.data);
         } catch (err) {
             setUser(null);
-            setAccessToken(null);
         }
     };
 

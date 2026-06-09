@@ -12,25 +12,8 @@ export const apiClient = axios.create({
     },
 });
 
-// In-memory access token storage
-let accessToken: string | null = null;
-
-export const setAccessToken = (token: string | null) => {
-    accessToken = token;
-};
-
-export const getAccessToken = () => accessToken;
-
-// Request interceptor to attach access token
-apiClient.interceptors.request.use(
-    (config: InternalAxiosRequestConfig) => {
-        if (accessToken && config.headers) {
-            config.headers.Authorization = `Bearer ${accessToken}`;
-        }
-        return config;
-    },
-    (error) => Promise.reject(error)
-);
+// The request interceptor was removed as it is no longer needed to attach access token headers.
+// The browser will automatically send the HttpOnly 'accessToken' cookie.
 
 // Variables for handling multiple concurrent requests during refresh
 let isRefreshing = false;
@@ -62,8 +45,7 @@ apiClient.interceptors.response.use(
                 return new Promise((resolve, reject) => {
                     failedQueue.push({ resolve, reject });
                 })
-                    .then(token => {
-                        originalRequest.headers.Authorization = `Bearer ${token}`;
+                    .then(() => {
                         return apiClient(originalRequest);
                     })
                     .catch(err => Promise.reject(err));
@@ -76,25 +58,19 @@ apiClient.interceptors.response.use(
                 // Call refresh endpoint
                 // Since apiClient has a response interceptor, we use a separate axios instance or directly use axios
                 // to avoid infinite loops if refresh also returns 401.
-                const refreshResponse = await axios.post<{ data: { accessToken: string } }>(
+                await axios.post(
                     `${baseURL}/auth/refresh`,
                     {},
                     { withCredentials: true }
                 );
 
-                const newAccessToken = refreshResponse.data.data.accessToken;
-                setAccessToken(newAccessToken);
+                // Both accessToken and refreshToken are set automatically by the backend via HttpOnly cookies.
+                processQueue(null, "cookie_handled");
 
-                processQueue(null, newAccessToken);
-
-                // Retry original request
-                originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+                // Retry original request (cookies are sent automatically)
                 return apiClient(originalRequest);
             } catch (refreshError) {
                 processQueue(refreshError, null);
-                
-                // Clear state on failed refresh
-                setAccessToken(null);
                 
                 // Only redirect if we're running in the browser and not already on auth pages
                 if (typeof window !== 'undefined') {
