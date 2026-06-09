@@ -39,6 +39,11 @@ apiClient.interceptors.response.use(
     async (error: AxiosError) => {
         const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean };
 
+        // Do not intercept 401s for login or register endpoints
+        if (originalRequest?.url?.includes('/auth/login') || originalRequest?.url?.includes('/auth/register')) {
+            return Promise.reject(error);
+        }
+
         if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
             if (isRefreshing) {
                 // If currently refreshing, queue the request
