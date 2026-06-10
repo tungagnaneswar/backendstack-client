@@ -184,8 +184,7 @@ export function CoursesPage() {
                             </h1>
 
                             <p className="text-base md:text-[17px] text-slate-500 mb-8 leading-relaxed">
-                                Structured learning paths, real projects, and AI-powered mock interviews—
-                                everything you need to get your first dev job. Free, always.
+                                Structured learning paths, real projects, and AI-powered mock interviews, everything you need to get your first dev job. Free, always.
                             </p>
 
                             {/* CTAs */}
