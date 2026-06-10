@@ -489,7 +489,7 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
 
 
       {/* Hero Section */}
-      <section className="pt-28 pb-12 lg:pt-36 lg:pb-16 border-b border-neutral-100 bg-gradient-to-b from-neutral-50/80 to-white">
+      <section className="pt-28 pb-12 lg:pt-36 lg:pb-16 bg-white">
         <div className="container-page max-w-4xl">
           <FadeIn>
             {/* Breadcrumb */}
