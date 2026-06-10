@@ -36,17 +36,17 @@ export function Footer() {
     <footer className="bg-slate-50 text-slate-900 relative overflow-hidden transition-colors duration-300">
       {/* Subtle top divider */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
-      
+
       {/* Subtle background decoration */}
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none" aria-hidden="true" />
 
       <div className="container-page relative">
         {/* Main Footer */}
-        <div className="py-24 lg:py-32">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-y-16 gap-x-8 lg:gap-x-12 xl:gap-x-16">
+        <div className="py-12 lg:py-16">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-y-12 gap-x-8 lg:gap-x-12 xl:gap-x-16">
             {/* Brand Column */}
             <div className="col-span-2 md:col-span-3 lg:col-span-2 pr-0 lg:pr-12">
-              <Link href="/" className="flex items-center gap-4 mb-8 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg w-fit">
+              <Link href="/" className="flex items-center gap-4 mb-6 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg w-fit">
                 <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-xl shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 ease-out">
                   <span className="text-white font-black text-2xl tracking-tighter">G</span>
                 </div>
@@ -54,7 +54,7 @@ export function Footer() {
                   Gnanadhan
                 </span>
               </Link>
-              <p className="text-[16px] text-slate-600 leading-relaxed max-w-[320px] mb-10 font-medium">
+              <p className="text-[16px] text-slate-600 leading-relaxed max-w-[320px] mb-8 font-medium">
                 The modern learning platform for developers, students, and future engineers.
               </p>
               <div className="flex items-center gap-5">
@@ -80,10 +80,10 @@ export function Footer() {
             {/* Link Columns */}
             {Object.entries(footerLinks).map(([category, links]) => (
               <div key={category} className="col-span-1">
-                <h2 className="text-[14px] font-extrabold text-slate-900 uppercase tracking-[0.15em] mb-7">
+                <h2 className="text-[14px] font-extrabold text-slate-900 uppercase tracking-[0.15em] mb-5">
                   {category}
                 </h2>
-                <ul className="space-y-4">
+                <ul className="space-y-3">
                   {links.map((link) => (
                     <li key={link.label}>
                       <Link
@@ -103,7 +103,7 @@ export function Footer() {
         <Separator className="bg-slate-200" />
 
         {/* Bottom Bar */}
-        <div className="py-8 flex flex-col items-center justify-center">
+        <div className="py-6 flex flex-col items-center justify-center">
           <p className="text-[14px] text-slate-500 font-medium text-center">
             © {currentYear} Gnanadhan. All rights reserved.
           </p>

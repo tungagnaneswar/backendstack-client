@@ -6,9 +6,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/shared/ui/sheet";
-import { Menu, ChevronRight, GraduationCap, Bot, FileText, LogOut, User, ChevronDown, X, Search, Wrench, Briefcase, Newspaper } from "lucide-react";
+import { Menu, ChevronRight, GraduationCap, Bot, FileText, LogOut, User, ChevronDown, X, Wrench, Briefcase, Newspaper, LayoutDashboard } from "lucide-react";
 import { useAuth } from "@/shared/context/AuthContext";
-import { Input } from "@/shared/ui/input";
 
 import type { LucideIcon } from "lucide-react";
 
@@ -45,13 +44,12 @@ const publicNavLinks: NavLink[] = [
 ];
 
 const authNavLinks: NavLink[] = [
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/courses", label: "Courses", icon: GraduationCap },
   { href: "/interview-prep", label: "Interview Prep", icon: FileText },
   { href: "/articles", label: "Articles", icon: Newspaper },
   { label: "AI Tools", icon: Wrench, subLinks: toolsSubLinks },
 ];
-
-const SEARCH_PLACEHOLDERS = ["courses...", "articles...", "Java...", "Python...", "DSA...", "System Design..."];
 
 export function Navbar() {
   const pathname = usePathname();
@@ -59,52 +57,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const [placeholderText, setPlaceholderText] = useState("Search ");
-  const [placeholderIndex, setPlaceholderIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
   const { user, isAuthenticated: isLoggedIn, logout } = useAuth();
-
-  useEffect(() => {
-    const currentWord = SEARCH_PLACEHOLDERS[placeholderIndex];
-    const baseText = "Search ";
-    let timer: NodeJS.Timeout;
-
-    if (isDeleting) {
-      if (charIndex > 0) {
-        timer = setTimeout(() => {
-          setPlaceholderText(baseText + currentWord.substring(0, charIndex - 1));
-          setCharIndex(charIndex - 1);
-        }, 50);
-      } else {
-        setIsDeleting(false);
-        setPlaceholderIndex((prev) => (prev + 1) % SEARCH_PLACEHOLDERS.length);
-      }
-    } else {
-      if (charIndex < currentWord.length) {
-        timer = setTimeout(() => {
-          setPlaceholderText(baseText + currentWord.substring(0, charIndex + 1));
-          setCharIndex(charIndex + 1);
-        }, 100);
-      } else {
-        timer = setTimeout(() => setIsDeleting(true), 2000);
-      }
-    }
-
-    return () => clearTimeout(timer);
-  }, [charIndex, isDeleting, placeholderIndex]);
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      router.push(`/search?q=${encodeURIComponent(searchQuery)}`);
-      setMobileOpen(false);
-    }
-  };
   const navLinks = isLoggedIn ? authNavLinks : publicNavLinks;
 
   useEffect(() => {
@@ -230,16 +185,6 @@ export function Navbar() {
 
           {/* Desktop CTA / User Menu */}
           <div className="hidden lg:flex items-center gap-3">
-            <form onSubmit={handleSearch} className="relative group hidden xl:block mr-2">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors" />
-              <Input
-                type="search"
-                placeholder={placeholderText}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 h-9 w-[220px] rounded-xl bg-slate-50 border-slate-200/80 focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-indigo-500/20 focus-visible:border-indigo-400 transition-all text-[14px]"
-              />
-            </form>
 
             {isLoggedIn ? (
               /* Logged-in: User avatar dropdown */
@@ -375,19 +320,6 @@ export function Navbar() {
                     </div>
                   </div>
                 )}
-
-                <div className="p-4 border-b border-indigo-100">
-                  <form onSubmit={handleSearch} className="relative group">
-                    <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors" />
-                    <Input
-                      type="search"
-                      placeholder={placeholderText}
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="pl-9 h-11 w-full rounded-xl bg-slate-50 border-slate-200 focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-indigo-500/20 focus-visible:border-indigo-400 transition-all text-[15px]"
-                    />
-                  </form>
-                </div>
 
                 <div className="flex-1 p-4 space-y-1 pt-2">
                   {navLinks.map((link) => {
