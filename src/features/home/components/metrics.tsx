@@ -56,7 +56,7 @@ function AnimatedMetric({ value, index, color }: { value: string; index: number;
 
 export function MetricsSection() {
   return (
-    <SectionWrapper className="section-padding bg-white relative overflow-hidden">
+    <SectionWrapper className="section-padding bg-background relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(79,70,229,0.03),transparent_70%)]" />
       
@@ -74,10 +74,10 @@ export function MetricsSection() {
                 <div className="mb-4 transition-transform duration-500 group-hover:scale-110">
                   <AnimatedMetric value={metric.value} index={i} color={metric.color} />
                 </div>
-                <p className="text-[17px] font-bold text-slate-800 mt-4 mb-2">
+                <p className="text-[17px] font-bold text-foreground mt-4 mb-2">
                   {metric.label}
                 </p>
-                <p className="text-[14px] text-slate-500 leading-relaxed max-w-[200px] mx-auto">
+                <p className="text-[14px] text-muted-foreground leading-relaxed max-w-[200px] mx-auto">
                   {metric.description}
                 </p>
                 {/* Subtle colorful line */}

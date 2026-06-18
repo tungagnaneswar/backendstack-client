@@ -42,11 +42,11 @@ export function SectionHeader({
       )}
     >
       {badge && (
-        <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
+        <p className="text-[13px] font-bold text-primary uppercase tracking-widest mb-3">
           {badge}
         </p>
       )}
-      <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-slate-900 tracking-tight mb-4 leading-tight">
+      <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-foreground tracking-tight mb-4 leading-tight">
         {title}
         {gradientText && (
           <>
@@ -56,7 +56,7 @@ export function SectionHeader({
         )}
       </h2>
       {subtitle && (
-        <p className="text-base sm:text-[16px] text-slate-500 leading-relaxed">
+        <p className="text-base sm:text-[16px] text-muted-foreground leading-relaxed">
           {subtitle}
         </p>
       )}

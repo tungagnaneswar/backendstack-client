@@ -6,8 +6,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/shared/ui/sheet";
-import { Menu, ChevronRight, GraduationCap, Bot, FileText, LogOut, User, ChevronDown, X, Wrench, Briefcase, Newspaper, LayoutDashboard } from "lucide-react";
+import { Menu, ChevronRight, GraduationCap, Bot, FileText, LogOut, User, ChevronDown, X, Wrench, Briefcase, Newspaper, LayoutDashboard, Sun, Moon } from "lucide-react";
 import { useAuth } from "@/shared/context/AuthContext";
+import { useTheme } from "@/shared/context/ThemeContext";
 
 import type { LucideIcon } from "lucide-react";
 
@@ -50,6 +51,20 @@ const authNavLinks: NavLink[] = [
   { href: "/articles", label: "Articles", icon: Newspaper },
   { label: "AI Tools", icon: Wrench, subLinks: toolsSubLinks },
 ];
+
+/** Theme toggle button — used in both desktop and mobile nav */
+function ThemeToggleButton({ className = "" }: { className?: string }) {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <button
+      onClick={toggleTheme}
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      className={`inline-flex items-center justify-center h-9 w-9 rounded-lg hover:bg-primary/10 transition-colors text-muted-foreground hover:text-primary ${className}`}
+    >
+      {theme === "dark" ? <Sun className="w-4.5 h-4.5" /> : <Moon className="w-4.5 h-4.5" />}
+    </button>
+  );
+}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -98,7 +113,7 @@ export function Navbar() {
     <header
       data-slot="navbar-header"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-        ? "bg-white/80 backdrop-blur-xl border-b border-indigo-100/60 shadow-[0_1px_3px_rgba(79,70,229,0.06)]"
+        ? "bg-background/85 backdrop-blur-xl border-b border-border shadow-[0_1px_3px_rgba(0,0,0,0.12)]"
         : "bg-transparent"
         }`}
     >
@@ -109,7 +124,7 @@ export function Navbar() {
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center group-hover:scale-105 transition-transform duration-200 shadow-md shadow-indigo-500/20">
               <span className="text-white font-bold text-sm">G</span>
             </div>
-            <span className="font-semibold text-[20px] tracking-tight bg-gradient-to-r from-indigo-700 to-violet-700 bg-clip-text text-transparent">
+            <span className="font-semibold text-[20px] tracking-tight bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent">
               Gnanadhan
             </span>
           </Link>
@@ -125,7 +140,7 @@ export function Navbar() {
                 return (
                   <div key={link.label} className="relative group">
                     <button
-                      className={`px-3.5 py-2 text-[15px] font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70`}
+                      className={`px-3.5 py-2 text-[15px] font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 text-foreground/70 hover:text-primary hover:bg-primary/10`}
                     >
                       {Icon && <Icon className="w-4 h-4" />}
                       {link.label}
@@ -133,24 +148,24 @@ export function Navbar() {
                     </button>
 
                     <div className="absolute top-full left-0 mt-1 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0">
-                      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-2 overflow-hidden">
+                      <div className="bg-popover rounded-2xl border border-border shadow-xl shadow-black/20 p-2 overflow-hidden">
                         {link.subLinks.map((sub) => {
                           const SubIcon = sub.icon;
                           return (
                             <Link
                               key={sub.href}
                               href={sub.href}
-                              className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-indigo-50/60 transition-colors"
+                              className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-primary/10 transition-colors"
                             >
                               {SubIcon && (
-                                <div className="mt-0.5 p-1.5 bg-indigo-100 text-indigo-600 rounded-lg">
+                                <div className="mt-0.5 p-1.5 bg-primary/15 text-primary rounded-lg">
                                   <SubIcon className="w-4 h-4" />
                                 </div>
                               )}
                               <div>
-                                <div className="text-[14px] font-medium text-slate-700">{sub.label}</div>
+                                <div className="text-[14px] font-medium text-foreground">{sub.label}</div>
                                 {sub.description && (
-                                  <div className="text-[12px] text-slate-500 mt-0.5 leading-tight">{sub.description}</div>
+                                  <div className="text-[12px] text-muted-foreground mt-0.5 leading-tight">{sub.description}</div>
                                 )}
                               </div>
                             </Link>
@@ -167,8 +182,8 @@ export function Navbar() {
                   key={link.href}
                   href={link.href!}
                   className={`px-3.5 py-2 text-[15px] font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 ${isActive
-                    ? "text-indigo-700 bg-indigo-50"
-                    : "text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70"
+                    ? "text-primary bg-primary/10"
+                    : "text-foreground/70 hover:text-primary hover:bg-primary/10"
                     }`}
                 >
                   {Icon && <Icon className="w-4 h-4" />}
@@ -184,14 +199,17 @@ export function Navbar() {
           </div>
 
           {/* Desktop CTA / User Menu */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2">
+
+            {/* Theme Toggle */}
+            <ThemeToggleButton />
 
             {isLoggedIn ? (
               /* Logged-in: User avatar dropdown */
               <div className="relative" ref={dropdownRef}>
                 <button
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl hover:bg-indigo-50/70 transition-all group"
+                  className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl hover:bg-primary/10 transition-all group"
                 >
                   <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
                     <span className="text-white font-bold text-[13px]">
@@ -199,14 +217,14 @@ export function Navbar() {
                     </span>
                   </div>
                   <div className="text-left hidden xl:block">
-                    <p className="text-[13px] font-bold text-slate-800 leading-tight">
+                    <p className="text-[13px] font-bold text-foreground leading-tight">
                       {user?.name}
                     </p>
-                    <p className="text-[11px] text-slate-400 font-medium leading-tight">
+                    <p className="text-[11px] text-muted-foreground font-medium leading-tight">
                       Student
                     </p>
                   </div>
-                  <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 text-muted-foreground transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`} />
                 </button>
 
                 {/* Dropdown */}
@@ -217,10 +235,10 @@ export function Navbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.96 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl border border-slate-200/80 shadow-2xl shadow-slate-200/40 overflow-hidden"
+                      className="absolute right-0 top-full mt-2 w-64 bg-popover rounded-2xl border border-border shadow-2xl shadow-black/20 overflow-hidden"
                     >
                       {/* User info header */}
-                      <div className="p-4 border-b border-slate-100 bg-gradient-to-br from-indigo-50/50 to-violet-50/30">
+                      <div className="p-4 border-b border-border bg-primary/5">
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
                             <span className="text-white font-bold text-sm">
@@ -228,10 +246,10 @@ export function Navbar() {
                             </span>
                           </div>
                           <div className="min-w-0">
-                            <p className="text-[14px] font-bold text-slate-800 truncate">
+                            <p className="text-[14px] font-bold text-foreground truncate">
                               {user?.name}
                             </p>
-                            <p className="text-[12px] text-slate-400 truncate">
+                            <p className="text-[12px] text-muted-foreground truncate">
                               {user?.email}
                             </p>
                           </div>
@@ -243,14 +261,14 @@ export function Navbar() {
                         <Link
                           href="/profile"
                           onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14px] font-medium text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition-colors"
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14px] font-medium text-foreground/70 hover:text-primary hover:bg-primary/10 transition-colors"
                         >
                           <User className="w-4 h-4" />
                           My Profile
                         </Link>
                         <button
                           onClick={handleLogout}
-                          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14px] font-medium text-rose-600 hover:bg-rose-50 transition-colors"
+                          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14px] font-medium text-rose-500 hover:bg-rose-500/10 transition-colors"
                         >
                           <LogOut className="w-4 h-4" />
                           Sign Out
@@ -263,7 +281,7 @@ export function Navbar() {
             ) : (
               /* Not logged in: Sign up + Login */
               <div className="flex items-center gap-2">
-                <Link href="/register" className={buttonVariants({ variant: "ghost", className: "text-[14px] font-medium text-slate-600 hover:text-indigo-700 h-9 px-4 bg-transparent" })}>
+                <Link href="/register" className={buttonVariants({ variant: "ghost", className: "text-[14px] font-medium text-foreground/70 hover:text-primary h-9 px-4 bg-transparent" })}>
                   Sign up
                 </Link>
                 <Link href="/login" className={buttonVariants({ className: "h-9 px-5 text-[14px] font-medium rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-500/20" })}>
@@ -276,12 +294,12 @@ export function Navbar() {
 
           {/* Mobile Menu */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger className="lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg hover:bg-indigo-50/70 transition-colors">
-              <Menu className="w-5 h-5 text-slate-700" />
+            <SheetTrigger className="lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg hover:bg-primary/10 transition-colors">
+              <Menu className="w-5 h-5 text-foreground/70" />
             </SheetTrigger>
-            <SheetContent side="right" className="w-full max-w-sm p-0">
+            <SheetContent side="right" className="w-full max-w-sm p-0 bg-background border-border">
               <div className="flex flex-col h-full">
-                <div className="flex items-center justify-between p-4 border-b border-indigo-100">
+                <div className="flex items-center justify-between p-4 border-b border-border">
                   <Link
                     href="/"
                     className="flex items-center gap-2.5"
@@ -290,11 +308,11 @@ export function Navbar() {
                     <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
                       <span className="text-white font-bold text-sm">G</span>
                     </div>
-                    <span className="font-semibold text-[17px] tracking-tight bg-gradient-to-r from-indigo-700 to-violet-700 bg-clip-text text-transparent">
+                    <span className="font-semibold text-[17px] tracking-tight bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent">
                       Gnanadhan
                     </span>
                   </Link>
-                  <Button variant="ghost" size="icon" onClick={() => setMobileOpen(false)} className="h-8 w-8 text-slate-500 hover:bg-slate-100 rounded-lg">
+                  <Button variant="ghost" size="icon" onClick={() => setMobileOpen(false)} className="h-8 w-8 text-muted-foreground hover:bg-primary/10 rounded-lg">
                     <X className="h-5 w-5" />
                     <span className="sr-only">Close menu</span>
                   </Button>
@@ -302,7 +320,7 @@ export function Navbar() {
 
                 {/* Logged-in user info in mobile */}
                 {isLoggedIn && (
-                  <div className="p-4 border-b border-indigo-100 bg-gradient-to-br from-indigo-50/50 to-violet-50/30">
+                  <div className="p-4 border-b border-border bg-primary/5">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
                         <span className="text-white font-bold text-sm">
@@ -310,10 +328,10 @@ export function Navbar() {
                         </span>
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[14px] font-bold text-slate-800 truncate">
+                        <p className="text-[14px] font-bold text-foreground truncate">
                           {user?.name}
                         </p>
-                        <p className="text-[12px] text-slate-400 truncate">
+                        <p className="text-[12px] text-muted-foreground truncate">
                           {user?.email}
                         </p>
                       </div>
@@ -330,7 +348,7 @@ export function Navbar() {
                     if (link.subLinks) {
                       return (
                         <div key={link.label} className="space-y-1">
-                          <div className="flex items-center px-4 py-3 text-[15px] font-medium text-slate-500">
+                          <div className="flex items-center px-4 py-3 text-[15px] font-medium text-muted-foreground">
                             {Icon && <Icon className="w-4.5 h-4.5 mr-2.5" />}
                             {link.label}
                           </div>
@@ -344,8 +362,8 @@ export function Navbar() {
                                   href={sub.href}
                                   onClick={() => setMobileOpen(false)}
                                   className={`flex items-center px-4 py-2.5 text-[14px] font-medium rounded-xl transition-colors ${isSubActive
-                                    ? "text-indigo-700 bg-indigo-50"
-                                    : "text-slate-600 hover:text-indigo-700 hover:bg-indigo-50"
+                                    ? "text-primary bg-primary/10"
+                                    : "text-foreground/70 hover:text-primary hover:bg-primary/10"
                                     }`}
                                 >
                                   {SubIcon && <SubIcon className="w-4 h-4 mr-2" />}
@@ -364,8 +382,8 @@ export function Navbar() {
                         href={link.href!}
                         onClick={() => setMobileOpen(false)}
                         className={`flex items-center justify-between px-4 py-3 text-[15px] font-medium rounded-xl transition-colors ${isActive
-                          ? "text-indigo-700 bg-indigo-50"
-                          : "text-slate-700 hover:text-indigo-700 hover:bg-indigo-50"
+                          ? "text-primary bg-primary/10"
+                          : "text-foreground/80 hover:text-primary hover:bg-primary/10"
                           }`}
                       >
                         <span className="flex items-center gap-2.5">
@@ -377,19 +395,24 @@ export function Navbar() {
                             </span>
                           )}
                         </span>
-                        <ChevronRight className={`w-4 h-4 ${isActive ? "text-indigo-600" : "text-indigo-300"}`} />
+                        <ChevronRight className={`w-4 h-4 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
                       </Link>
                     );
                   })}
                 </div>
 
-                <div className="p-4 space-y-3 border-t border-indigo-100">
+                <div className="p-4 space-y-3 border-t border-border">
+                  {/* Theme toggle in mobile */}
+                  <div className="flex items-center justify-between px-1">
+                    <span className="text-[14px] font-medium text-muted-foreground">Theme</span>
+                    <ThemeToggleButton />
+                  </div>
                   {isLoggedIn ? (
                     <>
                       <Link href="/profile" onClick={() => setMobileOpen(false)}>
                         <Button
                           variant="outline"
-                          className="w-full h-11 rounded-xl text-[14px] font-medium border-indigo-200 text-indigo-700"
+                          className="w-full h-11 rounded-xl text-[14px] font-medium border-primary/30 text-primary hover:bg-primary/10"
                         >
                           <User className="w-4 h-4 mr-2" />
                           My Profile
@@ -401,7 +424,7 @@ export function Navbar() {
                           handleLogout();
                         }}
                         variant="outline"
-                        className="w-full h-11 rounded-xl text-[14px] font-medium border-rose-200 text-rose-600 hover:bg-rose-50"
+                        className="w-full h-11 rounded-xl text-[14px] font-medium border-rose-500/30 text-rose-500 hover:bg-rose-500/10"
                       >
                         <LogOut className="w-4 h-4 mr-2" />
                         Sign Out
@@ -409,7 +432,7 @@ export function Navbar() {
                     </>
                   ) : (
                     <>
-                      <Link href="/register" onClick={() => setMobileOpen(false)} className={buttonVariants({ variant: "ghost", className: "w-full h-11 rounded-xl text-[14px] font-medium text-slate-600 bg-transparent hover:bg-slate-50 border border-transparent" })}>
+                      <Link href="/register" onClick={() => setMobileOpen(false)} className={buttonVariants({ variant: "ghost", className: "w-full h-11 rounded-xl text-[14px] font-medium text-foreground/70 bg-transparent hover:bg-primary/10 border border-transparent" })}>
                         Sign up
                       </Link>
                       <Link href="/login" onClick={() => setMobileOpen(false)} className={buttonVariants({ className: "w-full h-11 rounded-xl text-[14px] font-medium bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-500/20" })}>
@@ -426,4 +449,3 @@ export function Navbar() {
     </header>
   );
 }
-

@@ -28,11 +28,10 @@ const products = [
       "Everything you need to build skills, prepare for careers, and launch your journey.",
     icon: GraduationCap,
     color: "from-blue-500/10 to-indigo-500/10",
-    iconColor: "text-blue-600",
-    iconBg: "bg-blue-100",
-    borderColor: "border-blue-100",
-    featureBg: "bg-blue-50/50",
-    featureHoverBorder: "group-hover:border-blue-100",
+    iconColor: "text-blue-400",
+    iconBg: "bg-blue-500/15",
+    borderColor: "border-blue-500/20",
+    featureBg: "bg-blue-500/8",
     features: [
       { icon: FileText, label: "AI Resume Builder" },
       { icon: Target, label: "Career Prep" },
@@ -46,11 +45,10 @@ const products = [
       "Transform your career cell into a data-driven powerhouse.",
     icon: Building2,
     color: "from-violet-500/10 to-purple-500/10",
-    iconColor: "text-violet-600",
-    iconBg: "bg-violet-100",
-    borderColor: "border-violet-100",
-    featureBg: "bg-violet-50/50",
-    featureHoverBorder: "group-hover:border-violet-100",
+    iconColor: "text-violet-400",
+    iconBg: "bg-violet-500/15",
+    borderColor: "border-violet-500/20",
+    featureBg: "bg-violet-500/8",
     features: [
       { icon: BarChart3, label: "Career Dashboard" },
       { icon: TrendingUp, label: "Analytics & Reports" },
@@ -62,9 +60,9 @@ const products = [
 
 export function ProductsSection() {
   return (
-    <SectionWrapper className="section-padding bg-white relative overflow-hidden">
+    <SectionWrapper className="section-padding bg-background relative overflow-hidden">
       {/* Decorative background element */}
-      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[500px] h-[500px] bg-indigo-50/50 rounded-full blur-3xl opacity-50" />
+      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl opacity-50" />
       
       <div className="container-page relative">
         <SectionHeader
@@ -78,7 +76,7 @@ export function ProductsSection() {
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8" staggerDelay={0.12}>
           {products.map((product) => (
             <StaggerItem key={product.title}>
-              <div className={`group relative rounded-[var(--card-radius-lg)] border ${product.borderColor} bg-white p-8 lg:p-10 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-500 overflow-hidden`}>
+              <div className={`group relative rounded-[var(--card-radius-lg)] border ${product.borderColor} bg-card p-8 lg:p-10 shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-black/40 hover:-translate-y-1 transition-all duration-500 overflow-hidden`}>
                 {/* Subtle gradient background on hover */}
                 <div
                   className={`absolute inset-0 rounded-[var(--card-radius-lg)] bg-gradient-to-br ${product.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
@@ -93,16 +91,16 @@ export function ProductsSection() {
                     </div>
                     <Link
                       href="/products"
-                      className="p-2 rounded-full bg-slate-50 group-hover:bg-white group-hover:shadow-sm opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-1 group-hover:translate-x-0"
+                      className="p-2 rounded-full bg-secondary/60 group-hover:bg-card group-hover:shadow-sm opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-1 group-hover:translate-x-0"
                     >
                       <ArrowRight className={`w-5 h-5 ${product.iconColor}`} />
                     </Link>
                   </div>
 
-                  <h3 className="text-2xl font-bold text-slate-900 mb-3">
+                  <h3 className="text-2xl font-bold text-foreground mb-3">
                     {product.title}
                   </h3>
-                  <p className="text-[15px] text-slate-500 leading-relaxed mb-8">
+                  <p className="text-[15px] text-muted-foreground leading-relaxed mb-8">
                     {product.description}
                   </p>
 
@@ -110,10 +108,10 @@ export function ProductsSection() {
                     {product.features.map((feature) => (
                       <div
                         key={feature.label}
-                        className={`flex items-center gap-2.5 px-4 py-3.5 rounded-2xl ${product.featureBg} group-hover:bg-white border border-transparent ${product.featureHoverBorder} transition-all duration-300 shadow-sm shadow-transparent group-hover:shadow-indigo-500/5`}
+                        className={`flex items-center gap-2.5 px-4 py-3.5 rounded-2xl ${product.featureBg} group-hover:bg-card border border-transparent group-hover:${product.borderColor} transition-all duration-300 shadow-sm shadow-transparent group-hover:shadow-primary/5`}
                       >
                         <feature.icon className={`w-4 h-4 ${product.iconColor} flex-shrink-0 opacity-80`} />
-                        <span className="text-[13px] font-semibold text-slate-700">
+                        <span className="text-[13px] font-semibold text-foreground/80">
                           {feature.label}
                         </span>
                       </div>
@@ -128,4 +126,3 @@ export function ProductsSection() {
     </SectionWrapper>
   );
 }
-

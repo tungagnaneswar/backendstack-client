@@ -42,7 +42,7 @@ export function JnaniFAB() {
                 >
                     <BrainCircuit className="w-6 h-6 group-hover:rotate-12 transition-transform" />
                     {/* Notification Dot */}
-                    <span className="absolute top-0 right-0 w-3 h-3 bg-pink-500 border-2 border-white rounded-full animate-pulse" />
+                    <span className="absolute top-0 right-0 w-3 h-3 bg-pink-500 border-2 border-background rounded-full animate-pulse" />
                 </button>
             </div>
 
@@ -54,7 +54,7 @@ export function JnaniFAB() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 20, scale: 0.95 }}
                         transition={{ duration: 0.2 }}
-                        className="fixed bottom-24 right-6 w-full max-w-[380px] h-[550px] bg-white rounded-3xl shadow-2xl border border-slate-200 z-50 flex flex-col overflow-hidden"
+                        className="fixed bottom-24 right-6 w-full max-w-[380px] h-[550px] bg-popover rounded-3xl shadow-2xl border border-border z-50 flex flex-col overflow-hidden"
                     >
                         {/* Header */}
                         <div className="bg-gradient-to-r from-violet-600 to-indigo-600 p-5 flex items-center justify-between shrink-0">
@@ -81,13 +81,13 @@ export function JnaniFAB() {
                         {isAuthenticated ? (
                             <>
                                 {/* Chat Area */}
-                                <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-slate-50/50">
+                                <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-background/40">
                                     {messages.map((msg, i) => (
                                         <div key={i} className={`flex items-end gap-2 ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                                            <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${msg.role === 'user' ? 'bg-slate-200 text-slate-500' : 'bg-indigo-100 text-indigo-600'}`}>
+                                            <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${msg.role === 'user' ? 'bg-secondary text-muted-foreground' : 'bg-primary/15 text-primary'}`}>
                                                 {msg.role === 'user' ? <User className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
                                             </div>
-                                            <div className={`max-w-[75%] p-3 text-sm rounded-2xl ${msg.role === 'user' ? 'bg-indigo-600 text-white rounded-br-sm' : 'bg-white border border-slate-200 text-slate-700 rounded-bl-sm shadow-sm'}`}>
+                                            <div className={`max-w-[75%] p-3 text-sm rounded-2xl ${msg.role === 'user' ? 'bg-indigo-600 text-white rounded-br-sm' : 'bg-card border border-border text-foreground rounded-bl-sm shadow-sm'}`}>
                                                 {msg.content}
                                             </div>
                                         </div>
@@ -95,7 +95,7 @@ export function JnaniFAB() {
                                 </div>
 
                                 {/* Input Area */}
-                                <div className="p-4 bg-white border-t border-slate-100 shrink-0">
+                                <div className="p-4 bg-popover border-t border-border shrink-0">
                                     <div className="relative flex items-center">
                                         <input 
                                             type="text" 
@@ -103,7 +103,7 @@ export function JnaniFAB() {
                                             onChange={(e) => setInputValue(e.target.value)}
                                             onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                                             placeholder="Ask Jnani anything..."
-                                            className="w-full bg-slate-100 border-none rounded-full py-3 pl-4 pr-12 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+                                            className="w-full bg-secondary border-none rounded-full py-3 pl-4 pr-12 text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30 focus:outline-none"
                                         />
                                         <button 
                                             onClick={handleSend}
@@ -115,19 +115,19 @@ export function JnaniFAB() {
                                 </div>
                             </>
                         ) : (
-                            <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-slate-50/50">
-                                <div className="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mb-6 shadow-sm">
+                            <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-background/40">
+                                <div className="w-16 h-16 bg-primary/15 text-primary rounded-full flex items-center justify-center mb-6 shadow-sm">
                                     <BrainCircuit className="w-8 h-8" />
                                 </div>
-                                <h3 className="text-xl font-black text-slate-900 tracking-tight mb-2">Sign in to Ask Jnani</h3>
-                                <p className="text-slate-500 text-[15px] leading-relaxed mb-8">
+                                <h3 className="text-xl font-black text-foreground tracking-tight mb-2">Sign in to Ask Jnani</h3>
+                                <p className="text-muted-foreground text-[15px] leading-relaxed mb-8">
                                     Jnani is your personalized AI learning assistant. Sign in to get tutoring, code explanations, and career advice.
                                 </p>
                                 <div className="w-full space-y-3">
                                     <Link href="/login" onClick={() => setIsOpen(false)} className="w-full flex items-center justify-center h-12 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-md shadow-indigo-500/20 transition-all">
                                         Login to Gnanadhan
                                     </Link>
-                                    <Link href="/register" onClick={() => setIsOpen(false)} className="w-full flex items-center justify-center h-12 bg-white hover:bg-slate-50 text-indigo-700 border border-indigo-200 rounded-xl font-bold transition-all">
+                                    <Link href="/register" onClick={() => setIsOpen(false)} className="w-full flex items-center justify-center h-12 bg-secondary hover:bg-secondary/80 text-foreground border border-border rounded-xl font-bold transition-all">
                                         Create Free Account
                                     </Link>
                                 </div>

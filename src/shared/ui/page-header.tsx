@@ -54,9 +54,9 @@ export function PageHeader({
       )}
     >
       {/* Background elements */}
-      <div className="absolute inset-0 bg-gradient-to-b from-indigo-50/50 via-white to-white" />
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-100/25 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
-      <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-violet-100/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4" />
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/8 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
+      <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-primary/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4" />
 
       <div className="container-page relative">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 lg:gap-12">
@@ -76,24 +76,24 @@ export function PageHeader({
           {badge && (
             <div className="flex items-center gap-3 mb-4">
               {badge.icon && (
-                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white shadow-lg shadow-indigo-500/10 border border-indigo-50 text-indigo-600">
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-card shadow-lg shadow-primary/10 border border-border text-primary">
                   <badge.icon className="w-5 h-5" />
                 </div>
               )}
-              <Badge className="bg-indigo-50 text-indigo-700 border-indigo-100 text-[12px] font-bold uppercase tracking-wider px-3 py-1 rounded-lg">
+              <Badge className="bg-primary/10 text-primary border-primary/20 text-[12px] font-bold uppercase tracking-wider px-3 py-1 rounded-lg">
                 {badge.text}
               </Badge>
             </div>
           )}
 
           {/* Title */}
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.1] mb-3 sm:mb-4">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-foreground tracking-tight leading-[1.1] mb-3 sm:mb-4">
             {title}
           </h1>
 
           {/* Subtitle */}
           {subtitle && (
-            <p className="text-[15px] sm:text-base lg:text-lg text-slate-500 leading-relaxed font-medium mb-3">
+            <p className="text-[15px] sm:text-base lg:text-lg text-muted-foreground leading-relaxed font-medium mb-3">
               {subtitle}
             </p>
           )}

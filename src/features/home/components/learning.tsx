@@ -12,7 +12,7 @@ export function LearningSection() {
   const lessons = getAllLessons();
 
   return (
-    <SectionWrapper id="learn" className="section-padding bg-slate-50/50">
+    <SectionWrapper id="learn" className="section-padding bg-card/30">
       <div className="container-page">
         <SectionHeader
           badge="Start Learning"
@@ -25,23 +25,23 @@ export function LearningSection() {
           {lessons.map((lesson) => (
             <div
               key={lesson.slug}
-              className="group relative bg-white rounded-[var(--card-radius-lg)] p-8 border border-slate-200/80 hover:shadow-2xl hover:shadow-indigo-500/10 hover:border-indigo-100 transition-all duration-500 flex flex-col h-full"
+              className="group relative bg-card rounded-[var(--card-radius-lg)] p-8 border border-border shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-black/40 hover:-translate-y-1 hover:border-primary/40 transition-all duration-500 flex flex-col h-full"
             >
               <div className="mb-6">
-                <Badge className="bg-indigo-50 text-indigo-600 hover:bg-indigo-100 border-0 mb-4 px-3 py-1 text-[12px] font-semibold">
+                <Badge className="bg-primary/10 text-primary hover:bg-primary/20 border-0 mb-4 px-3 py-1 text-[12px] font-semibold">
                   <Tag className="w-3 h-3 mr-1.5" />
                   {lesson.category}
                 </Badge>
-                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
+                <h3 className="text-xl font-bold text-card-foreground mb-3 group-hover:text-primary transition-colors">
                   {lesson.title}
                 </h3>
-                <p className="text-[14px] text-slate-500 leading-relaxed line-clamp-3">
+                <p className="text-[14px] text-muted-foreground leading-relaxed line-clamp-3">
                   {lesson.description}
                 </p>
               </div>
 
               <div className="mt-auto space-y-6">
-                <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-[13px] text-slate-400 font-medium">
+                <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-[13px] text-muted-foreground font-medium">
                   <div className="flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5" />
                     {lesson.readTime}
@@ -54,7 +54,7 @@ export function LearningSection() {
 
                 <Link href={getLessonHref(lesson)}>
                   <Button
-                    className="w-full h-12 rounded-2xl text-[15px] font-bold bg-slate-900 hover:bg-indigo-600 text-white transition-all duration-300"
+                    className="w-full h-12 rounded-2xl text-[15px] font-bold bg-primary/10 hover:bg-primary text-primary hover:text-white border border-primary/30 hover:border-primary transition-all duration-300"
                   >
                     Start Learning
                     <ArrowRight className="w-4 h-4 ml-2" />
@@ -87,4 +87,3 @@ export function LearningSection() {
     </SectionWrapper>
   );
 }
-

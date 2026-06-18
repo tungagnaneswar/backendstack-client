@@ -14,7 +14,7 @@ export function SkillsCoursesSection() {
     const courses = getCourses();
 
     return (
-        <SectionWrapper className="section-padding bg-gradient-to-b from-white via-slate-50/30 to-white relative overflow-hidden">
+        <SectionWrapper className="section-padding bg-gradient-to-b from-background via-card/20 to-background relative overflow-hidden">
             {/* Decorative background elements */}
             <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[500px] h-[500px] bg-indigo-50/50 rounded-full blur-3xl opacity-50" />
             <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-[500px] h-[500px] bg-violet-50/50 rounded-full blur-3xl opacity-50" />
@@ -58,37 +58,37 @@ export function SkillsCoursesSection() {
                                                         />
                                                     )}
                                                 </div>
-                                                <div className="px-2.5 py-1 rounded-lg bg-slate-100 group-hover:bg-indigo-100 transition-colors text-[11px] font-semibold text-slate-600 group-hover:text-indigo-600">
+                                                <div className="px-2.5 py-1 rounded-lg bg-secondary group-hover:bg-primary/20 transition-colors text-[11px] font-semibold text-secondary-foreground group-hover:text-primary">
                                                     {course.level.split(" ")[0]}
                                                 </div>
                                             </div>
 
                                             {/* Title and Description */}
                                             <div className="mb-6">
-                                                <h3 className="text-base font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">
+                                                <h3 className="text-base font-bold text-card-foreground mb-2 group-hover:text-primary transition-colors">
                                                     {course.title}
                                                 </h3>
-                                                <p className="text-[13px] text-slate-500 leading-relaxed line-clamp-2 group-hover:text-slate-600 transition-colors">
+                                                <p className="text-[13px] text-muted-foreground leading-relaxed line-clamp-2 group-hover:text-foreground/80 transition-colors">
                                                     {course.description}
                                                 </p>
                                             </div>
 
                                             {/* Topics */}
                                             <div className="mb-6">
-                                                <p className="text-[11px] font-semibold text-slate-400 mb-2 uppercase tracking-wider">
+                                                <p className="text-[11px] font-semibold text-muted-foreground mb-2 uppercase tracking-wider">
                                                     Topics
                                                 </p>
                                                 <div className="flex flex-wrap gap-2">
                                                     {course.topics.slice(0, 2).map((topic) => (
                                                         <span
                                                             key={topic}
-                                                            className="inline-block px-2 py-1 rounded-md bg-slate-100/50 group-hover:bg-indigo-100/50 text-[11px] font-medium text-slate-600 group-hover:text-indigo-600 transition-colors"
+                                                            className="inline-block px-2 py-1 rounded-md bg-secondary/60 group-hover:bg-primary/15 text-[11px] font-medium text-secondary-foreground group-hover:text-primary transition-colors"
                                                         >
                                                             {topic}
                                                         </span>
                                                     ))}
                                                     {course.topics.length > 2 && (
-                                                        <span className="inline-block px-2 py-1 text-[11px] font-medium text-slate-400">
+                                                        <span className="inline-block px-2 py-1 text-[11px] font-medium text-muted-foreground">
                                                             +{course.topics.length - 2} more
                                                         </span>
                                                     )}

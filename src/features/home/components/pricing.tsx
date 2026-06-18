@@ -64,7 +64,7 @@ const plans = [
 
 export function PricingSection() {
   return (
-    <SectionWrapper className="section-padding bg-slate-50/50">
+    <SectionWrapper className="section-padding bg-card/30">
       <div className="container-page">
         <SectionHeader
           badge="Pricing"
@@ -80,7 +80,7 @@ export function PricingSection() {
               className={`relative rounded-[var(--card-radius-lg)] p-8 transition-all duration-500 ${
                 plan.popular
                   ? "bg-gradient-to-b from-indigo-600 to-violet-700 text-white shadow-2xl shadow-indigo-500/30 scale-[1.05] z-10 border-0"
-                  : "bg-white border border-slate-200/80 hover:shadow-xl hover:shadow-indigo-500/5 hover:border-indigo-100"
+                  : "bg-card border border-border shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-black/40 hover:-translate-y-1 hover:border-primary/40"
               }`}
             >
               {plan.popular && (
@@ -95,14 +95,14 @@ export function PricingSection() {
               <div className="mb-8">
                 <h3
                   className={`text-xl font-bold mb-2 ${
-                    plan.popular ? "text-white" : "text-slate-900"
+                    plan.popular ? "text-white" : "text-foreground"
                   }`}
                 >
                   {plan.name}
                 </h3>
                 <p
                   className={`text-[14px] mb-6 ${
-                    plan.popular ? "text-indigo-100/80" : "text-slate-500"
+                    plan.popular ? "text-indigo-100/80" : "text-muted-foreground"
                   }`}
                 >
                   {plan.description}
@@ -110,7 +110,7 @@ export function PricingSection() {
                 <div className="flex items-baseline gap-1">
                   <span
                     className={`text-4xl lg:text-5xl font-black tracking-tight ${
-                      plan.popular ? "text-white" : "text-slate-900"
+                      plan.popular ? "text-white" : "text-foreground"
                     }`}
                   >
                     {plan.price}
@@ -118,7 +118,7 @@ export function PricingSection() {
                   {plan.period && (
                     <span
                       className={`text-[15px] font-medium ${
-                        plan.popular ? "text-indigo-100/60" : "text-slate-400"
+                        plan.popular ? "text-indigo-100/60" : "text-muted-foreground"
                       }`}
                     >
                       {plan.period}
@@ -131,17 +131,17 @@ export function PricingSection() {
                 {plan.features.map((feature) => (
                   <div key={feature} className="flex items-start gap-3">
                     <div className={`mt-1 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center ${
-                      plan.popular ? "bg-white/20" : "bg-emerald-50"
+                      plan.popular ? "bg-white/20" : "bg-emerald-500/15"
                     }`}>
                       <Check
                         className={`w-3.5 h-3.5 ${
-                          plan.popular ? "text-white" : "text-emerald-600"
+                          plan.popular ? "text-white" : "text-emerald-400"
                         }`}
                       />
                     </div>
                     <span
                       className={`text-[14px] font-medium ${
-                        plan.popular ? "text-indigo-50" : "text-slate-600"
+                        plan.popular ? "text-indigo-50" : "text-muted-foreground"
                       }`}
                     >
                       {feature}
@@ -169,4 +169,3 @@ export function PricingSection() {
     </SectionWrapper>
   );
 }
-
