@@ -13,9 +13,9 @@ export function CircularProgress({
     progress,
     size = 120,
     strokeWidth = 10,
-    colorClass = "text-indigo-600",
-    bgClass = "text-slate-100",
-    textClass = "text-slate-900 font-bold"
+    colorClass = "text-indigo-600 dark:text-indigo-400",
+    bgClass = "text-slate-100 dark:text-muted",
+    textClass = "text-foreground font-bold"
 }: CircularProgressProps) {
     const clampedProgress = Math.min(100, Math.max(0, progress));
     const radius = (size - strokeWidth) / 2;

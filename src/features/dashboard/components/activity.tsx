@@ -53,7 +53,7 @@ export function RecentActivity() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.5 }}
-      className="rounded-[2.5rem] border border-border bg-card p-8 shadow-2xl shadow-black/10"
+      className="rounded-[2.5rem] border border-border bg-card p-8 shadow-2xl shadow-primary/10"
     >
       <div className="flex items-center justify-between mb-8">
         <div>
@@ -108,7 +108,7 @@ export function TopStudents() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.6 }}
-      className="rounded-[2.5rem] border border-border bg-card p-8 shadow-2xl shadow-black/10"
+      className="rounded-[2.5rem] border border-border bg-card p-8 shadow-2xl shadow-primary/10"
     >
       <div className="flex items-center justify-between mb-8">
         <div>

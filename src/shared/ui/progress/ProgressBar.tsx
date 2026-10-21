@@ -12,7 +12,7 @@ type ProgressBarProps = {
 export function ProgressBar({
     progress,
     colorClass = "bg-indigo-600",
-    bgClass = "bg-slate-100",
+    bgClass = "bg-slate-100 dark:bg-muted",
     heightClass = "h-2",
     showLabel = false,
     labelPosition = 'top'
@@ -23,8 +23,8 @@ export function ProgressBar({
         <div className="w-full flex flex-col gap-1.5">
             {showLabel && labelPosition === 'top' && (
                 <div className="flex justify-between items-center text-xs font-bold">
-                    <span className="text-slate-500">Progress</span>
-                    <span className="text-slate-700">{clampedProgress}%</span>
+                    <span className="text-muted-foreground">Progress</span>
+                    <span className="text-foreground">{clampedProgress}%</span>
                 </div>
             )}
             
@@ -36,7 +36,7 @@ export function ProgressBar({
                     />
                 </div>
                 {showLabel && labelPosition === 'right' && (
-                    <span className="text-xs font-bold text-slate-700 shrink-0 w-8 text-right">
+                    <span className="text-xs font-bold text-foreground shrink-0 w-8 text-right">
                         {clampedProgress}%
                     </span>
                 )}
@@ -44,8 +44,8 @@ export function ProgressBar({
 
             {showLabel && labelPosition === 'bottom' && (
                 <div className="flex justify-between items-center text-xs font-bold mt-1">
-                    <span className="text-slate-500">Completed</span>
-                    <span className="text-slate-700">{clampedProgress}%</span>
+                    <span className="text-muted-foreground">Completed</span>
+                    <span className="text-foreground">{clampedProgress}%</span>
                 </div>
             )}
         </div>

@@ -6,7 +6,7 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Protected feature routes — require authentication
-  const protectedPaths = ['/my-courses', '/resume-builder', '/quizzes', '/ai-assistant', '/profile'];
+  const protectedPaths = ['/my-courses', '/quizzes', '/profile'];
   const isProtectedRoute = protectedPaths.some(path => pathname.startsWith(path));
 
   // 1. If trying to access protected route without token, redirect to login
@@ -14,13 +14,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL('/login', request.url));
   }
 
-  // 2. Admin routes
-  if (pathname.startsWith('/admin') && !token) {
-    return NextResponse.redirect(new URL('/login', request.url));
-  }
-
-  // 3. Redirect authenticated users away from login/register pages
+  // 2. Redirect authenticated users away from login/register pages (respecting redirect query)
   if ((pathname.startsWith('/login') || pathname.startsWith('/register')) && token) {
+    const redirectParam = request.nextUrl.searchParams.get('redirect');
+    if (redirectParam && redirectParam.startsWith('/')) {
+      return NextResponse.redirect(new URL(redirectParam, request.url));
+    }
     return NextResponse.redirect(new URL('/', request.url));
   }
 

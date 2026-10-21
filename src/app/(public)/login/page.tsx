@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { Separator } from "@/shared/ui/separator";
-import { ArrowRight, Eye, EyeOff, Sparkles } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Sparkles, AlertCircle } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/shared/context/AuthContext";
@@ -12,16 +12,22 @@ import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
-  const { login, isAuthenticated } = useAuth();
+  const { login, isAuthenticated, user } = useAuth();
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (isAuthenticated) {
-      router.replace("/dashboard");
+      const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+      const redirectUrl = params?.get('redirect');
+      if (redirectUrl && redirectUrl.startsWith('/')) {
+        router.replace(redirectUrl);
+      } else {
+        router.replace(user?.role === 'admin' ? '/admin' : '/dashboard');
+      }
     }
-  }, [isAuthenticated, router]);
+  }, [isAuthenticated, user, router]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -35,7 +41,11 @@ export default function LoginPage() {
     try {
         await login({ email, password });
     } catch (err: any) {
-        const errorMessage = err.response?.data?.error || "Failed to login";
+        const errorMessage =
+            err.response?.data?.error ||
+            (err.message === "Network Error" || !err.response
+                ? "Unable to connect to server. Please verify your network connection."
+                : "Failed to sign in. Please verify your credentials.");
         setError(errorMessage);
     } finally {
         setIsPending(false);
@@ -45,54 +55,52 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex bg-background">
       {/* Left: Branding Panel */}
-      <div className="hidden lg:flex lg:w-1/2 bg-indigo-950 relative overflow-hidden items-center justify-center p-16">
+      <div className="hidden lg:flex lg:w-1/2 bg-teal-950 dark:bg-card/95 border-r border-border relative overflow-hidden items-center justify-center p-16">
         {/* Background decoration */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-gradient-to-br from-indigo-500/30 to-transparent rounded-full blur-[100px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-gradient-to-tl from-violet-500/20 to-transparent rounded-full blur-[80px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] pointer-events-none" />
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
           className="relative text-center max-w-md"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/10 mb-8 backdrop-blur-md">
-            <Sparkles className="w-4 h-4 text-amber-400" />
-            <span className="text-[12px] font-bold text-indigo-100 tracking-wider uppercase">
-              The Ultimate Education OS
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 mb-8 backdrop-blur-xs">
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            <span className="text-[12px] font-bold text-white tracking-wider uppercase">
+              Student Learning Platform
             </span>
           </div>
 
-          <Link href="/" className="flex items-center justify-center gap-3 mb-10 group">
-            <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow-2xl shadow-white/20 group-hover:scale-110 transition-transform">
-              <span className="text-indigo-900 font-black text-xl">G</span>
+          <Link href="/" className="flex items-center justify-center gap-3 mb-8 group">
+            <div className="w-11 h-11 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+              <span>G</span>
             </div>
-            <span className="text-2xl font-black text-white tracking-tight">
-              Gnanadhan
+            <span className="text-2xl font-bold text-white tracking-tight">
+              Gnana<span className="text-teal-300">dhan</span>
             </span>
           </Link>
 
-          <h2 className="text-3xl lg:text-4xl font-black text-white tracking-tight mb-6 leading-tight">
-            Powering the next generation of{" "}
-            <span className="bg-gradient-to-r from-indigo-300 via-violet-200 to-white bg-clip-text text-transparent">
-              dedicated learners.
+          <h2 className="text-3xl lg:text-4xl font-black text-white tracking-tight mb-5 leading-tight">
+            Built for dedicated{" "}
+            <span className="text-teal-300">
+              future engineers.
             </span>
           </h2>
-          <p className="text-lg text-indigo-100/70 leading-relaxed mb-12 font-medium">
-            AI-powered tools for students, colleges, and career success. Join thousands of institutions already on Gnanadhan.
+          <p className="text-base text-white/75 leading-relaxed mb-10 font-normal">
+            Structured courses, interview preparation, and real progress tracking. Everything you need from fundamentals to production code.
           </p>
 
           {/* Stats */}
-          <div className="grid grid-cols-3 gap-8 pt-12 border-t border-white/10">
+          <div className="grid grid-cols-3 gap-6 pt-10 border-t border-white/10">
             {[
-              { value: "100+", label: "Institutions", color: "text-blue-400" },
-              { value: "50K+", label: "Students", color: "text-violet-400" },
-              { value: "99.9%", label: "Uptime", color: "text-emerald-400" },
+              { value: "50+", label: "Courses", color: "text-teal-300" },
+              { value: "10K+", label: "Learners", color: "text-emerald-300" },
+              { value: "100%", label: "Free", color: "text-amber-300" },
             ].map((stat) => (
               <div key={stat.label}>
                 <p className={`text-2xl font-black ${stat.color}`}>{stat.value}</p>
-                <p className="text-[11px] font-bold text-indigo-200/50 uppercase tracking-widest mt-1">{stat.label}</p>
+                <p className="text-[11px] font-semibold text-white/60 uppercase tracking-widest mt-1">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -102,25 +110,25 @@ export default function LoginPage() {
       {/* Right: Login Form */}
       <div className="flex-1 flex items-center justify-center p-6 sm:p-8 lg:p-16 bg-background">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="w-full max-w-[420px]"
+          transition={{ duration: 0.4 }}
+          className="w-full max-w-[400px]"
         >
           {/* Mobile logo */}
           <Link
             href="/"
-            className="lg:hidden flex items-center gap-3 mb-10 group"
+            className="lg:hidden flex items-center gap-2.5 mb-8 group"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-              <span className="text-white font-black text-lg">G</span>
+            <div className="w-9 h-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm shadow-sm">
+              <span>G</span>
             </div>
-            <span className="font-black text-xl tracking-tight text-foreground">
-              Gnanadhan
+            <span className="font-bold text-xl tracking-tight text-foreground">
+              Gnana<span className="text-primary">dhan</span>
             </span>
           </Link>
 
-          <h1 className="text-3xl font-black text-foreground tracking-tight mb-3">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight mb-2">
             Welcome back
           </h1>
           <p className="text-[15px] text-muted-foreground mb-10 font-medium">
@@ -163,9 +171,9 @@ export default function LoginPage() {
           {/* Email/Password Form */}
           <form className="space-y-5" onSubmit={handleSubmit}>
             {error && (
-              <div className="p-4 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-2xl text-[14px] font-bold flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse" />
-                {error}
+              <div className="p-4 bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 rounded-2xl text-[14px] font-semibold flex items-center gap-2.5">
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-500" />
+                <span>{error}</span>
               </div>
             )}
             <div className="space-y-2">
@@ -217,10 +225,10 @@ export default function LoginPage() {
             <Button
               type="submit"
               disabled={isPending}
-              className="w-full h-14 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-[16px] font-black shadow-xl shadow-indigo-500/20 transform hover:-translate-y-1 transition-all mt-4"
+              className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-[15px] font-semibold shadow-xs transition-all mt-4"
             >
               {isPending ? "Signing In..." : "Sign In"}
-              <ArrowRight className="w-5 h-5 ml-2" />
+              <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </form>
 

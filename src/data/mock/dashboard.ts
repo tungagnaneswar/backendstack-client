@@ -16,14 +16,6 @@ export const mockDashboardData = {
         completedHours: 3.5,
         progress: 70
     },
-    activePath: {
-        id: "java-gnanapath",
-        title: "Java GnanaPath",
-        progress: 45,
-        completedCourses: 3,
-        totalCourses: 8,
-        nextCourseTitle: "Exception Handling"
-    },
     enrolledCourses: [
         {
             id: "java-collections",
@@ -52,20 +44,6 @@ export const mockDashboardData = {
             isNew: false
         }
     ],
-    certificates: [
-        {
-            id: "cert-java-basics",
-            title: "Java Fundamentals",
-            issueDate: "2026-05-20",
-            imageUrl: "/certs/java-basics.jpg"
-        },
-        {
-            id: "cert-oop",
-            title: "Object Oriented Programming",
-            issueDate: "2026-06-01",
-            imageUrl: "/certs/oop.jpg"
-        }
-    ],
     achievements: [
         { id: "a1", title: "7 Day Streak", icon: "Flame", earnedAt: "2026-06-08" },
         { id: "a2", title: "Java Explorer", icon: "Coffee", earnedAt: "2026-05-25" },
@@ -78,7 +56,7 @@ export const mockDashboardData = {
             slug: "java-exception-handling",
             icon: "Code2",
             level: "Intermediate",
-            reason: "Next in your Java GnanaPath"
+            reason: "Recommended based on your activity"
         },
         {
             id: "spring-boot-intro",

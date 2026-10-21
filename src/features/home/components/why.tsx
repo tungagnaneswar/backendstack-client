@@ -7,62 +7,62 @@ import {
 } from "@/shared/ui/motion-wrapper";
 import { SectionHeader } from "@/shared/ui/section-header";
 import {
+  BookOpen,
+  Code2,
+  CheckCircle2,
+  Briefcase,
   Sparkles,
-  Globe,
-  Languages,
-  Rocket,
-  Wallet,
-  Headphones,
+  GraduationCap,
 } from "lucide-react";
 
 const features = [
   {
+    icon: BookOpen,
+    title: "Zero Paywalls, Open Access",
+    description:
+      "Democratizing computer science and Java engineering. Every curriculum, deep-dive article, and architectural guide is 100% free.",
+    iconBg: "bg-teal-500/10 text-teal-700 dark:text-teal-300 border-teal-500/20",
+    iconHover: "group-hover:bg-primary group-hover:text-primary-foreground",
+  },
+  {
+    icon: Code2,
+    title: "Modern OpenJDK Standards",
+    description:
+      "Built around Java 17 and 21 LTS. Learn modern idioms including Records, Sealed Types, Pattern Matching, and Virtual Threads.",
+    iconBg: "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/20",
+    iconHover: "group-hover:bg-sky-600 group-hover:text-white",
+  },
+  {
+    icon: CheckCircle2,
+    title: "Production System Architectures",
+    description:
+      "Beyond basic syntax: study distributed Spring Boot microservices, asynchronous event streaming with Kafka, and caching.",
+    iconBg: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20",
+    iconHover: "group-hover:bg-emerald-600 group-hover:text-white",
+  },
+  {
+    icon: Briefcase,
+    title: "Verified Off-Campus Drives",
+    description:
+      "Direct links to official career portals and verified social hiring leads for 2024, 2025, and 2026 engineering batches.",
+    iconBg: "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20",
+    iconHover: "group-hover:bg-amber-600 group-hover:text-white",
+  },
+  {
     icon: Sparkles,
-    title: "AI Native",
+    title: "HotSpot & Runtime Internals",
     description:
-      "Built from the ground up with AI at its core. Every feature is enhanced by intelligent automation.",
-    iconBg: "bg-indigo-500/15 text-indigo-400 border-indigo-500/20",
-    iconHover: "group-hover:bg-indigo-500",
+      "Understand what happens beneath the bytecode: JIT tiered compilation (C1/C2), inlining heuristics, and low-pause ZGC tuning.",
+    iconBg: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
+    iconHover: "group-hover:bg-purple-600 group-hover:text-white",
   },
   {
-    icon: Globe,
-    title: "Built for Students",
+    icon: GraduationCap,
+    title: "Community Powered Ecosystem",
     description:
-      "Designed for modern education systems, compliance standards, and student workflows.",
-    iconBg: "bg-blue-500/15 text-blue-400 border-blue-500/20",
-    iconHover: "group-hover:bg-blue-500",
-  },
-  {
-    icon: Languages,
-    title: "Multi-language Ready",
-    description:
-      "Support for Hindi, Tamil, Telugu, Kannada, and more. True vernacular access.",
-    iconBg: "bg-violet-500/15 text-violet-400 border-violet-500/20",
-    iconHover: "group-hover:bg-violet-500",
-  },
-  {
-    icon: Rocket,
-    title: "Fast Deployment",
-    description:
-      "Go live in days, not months. Pre-built templates and guided onboarding.",
-    iconBg: "bg-emerald-500/15 text-emerald-400 border-emerald-500/20",
-    iconHover: "group-hover:bg-emerald-500",
-  },
-  {
-    icon: Wallet,
-    title: "Affordable Pricing",
-    description:
-      "Transparent pricing designed for educational institutions. No hidden costs.",
-    iconBg: "bg-amber-500/15 text-amber-400 border-amber-500/20",
-    iconHover: "group-hover:bg-amber-500",
-  },
-  {
-    icon: Headphones,
-    title: "Premium Support",
-    description:
-      "Dedicated account managers, 24/7 chat, and onsite training available.",
-    iconBg: "bg-rose-500/15 text-rose-400 border-rose-500/20",
-    iconHover: "group-hover:bg-rose-500",
+      "Sustained through community feedback, topic requests, and voluntary student & developer sponsorships.",
+    iconBg: "bg-teal-500/10 text-teal-700 dark:text-teal-300 border-teal-500/20",
+    iconHover: "group-hover:bg-primary group-hover:text-primary-foreground",
   },
 ];
 
@@ -71,10 +71,10 @@ export function WhySection() {
     <SectionWrapper className="section-padding bg-card/30">
       <div className="container-page">
         <SectionHeader
-          badge="Why Gnanadhan"
-          title="Why choose"
-          gradientText="Gnanadhan"
-          subtitle="More than just courses — we're building the complete learning infrastructure to take you from beginner to job-ready."
+          badge="Engineering Philosophy"
+          title="Built for depth, clarity &"
+          gradientText="production reality"
+          subtitle="No superficial video fluff or generic marketing slides. Only structured mental models, verifiable source code, and battle-tested architectures."
         />
 
         <StaggerContainer

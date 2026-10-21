@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/shared/ui/sheet";
-import { Menu, ChevronRight, GraduationCap, Bot, FileText, LogOut, User, ChevronDown, X, Wrench, Briefcase, Newspaper, LayoutDashboard, Sun, Moon } from "lucide-react";
+import { Menu, ChevronRight, GraduationCap, FileText, LogOut, User, ChevronDown, X, Newspaper, LayoutDashboard, Sun, Moon } from "lucide-react";
 import { useAuth } from "@/shared/context/AuthContext";
 import { useTheme } from "@/shared/context/ThemeContext";
 
@@ -31,17 +31,10 @@ interface NavLink {
   }[];
 }
 
-const toolsSubLinks = [
-  { href: "/resume-builder", label: "AI Resume Builder", icon: Bot, description: "Create ATS-friendly resumes" },
-  { href: "/cover-letter", label: "Cover Letter Generator", icon: FileText, description: "AI-powered cover letters" },
-  { href: "/mock-interview", label: "AI Mock Interview", icon: Briefcase, description: "Practice with AI" }
-];
-
 const publicNavLinks: NavLink[] = [
   { href: "/courses", label: "Courses", icon: GraduationCap },
   { href: "/interview-prep", label: "Interview Prep", icon: FileText },
   { href: "/articles", label: "Articles", icon: Newspaper },
-  { label: "AI Tools", icon: Wrench, subLinks: toolsSubLinks },
 ];
 
 const authNavLinks: NavLink[] = [
@@ -49,7 +42,6 @@ const authNavLinks: NavLink[] = [
   { href: "/courses", label: "Courses", icon: GraduationCap },
   { href: "/interview-prep", label: "Interview Prep", icon: FileText },
   { href: "/articles", label: "Articles", icon: Newspaper },
-  { label: "AI Tools", icon: Wrench, subLinks: toolsSubLinks },
 ];
 
 /** Theme toggle button — used in both desktop and mobile nav */
@@ -113,7 +105,7 @@ export function Navbar() {
     <header
       data-slot="navbar-header"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-        ? "bg-background/85 backdrop-blur-xl border-b border-border shadow-[0_1px_3px_rgba(0,0,0,0.12)]"
+        ? "bg-background/85 backdrop-blur-xl border-b border-border shadow-[0_1px_3px_rgba(13,118,110,0.12)] dark:shadow-[0_1px_3px_rgba(20,184,166,0.22)]"
         : "bg-transparent"
         }`}
     >
@@ -121,11 +113,11 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16 lg:h-[72px]">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center group-hover:scale-105 transition-transform duration-200 shadow-md shadow-indigo-500/20">
-              <span className="text-white font-bold text-sm">G</span>
+            <div className="w-8 h-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm shadow-sm group-hover:scale-105 transition-transform duration-200">
+              <span>G</span>
             </div>
-            <span className="font-semibold text-[20px] tracking-tight bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent">
-              Gnanadhan
+            <span className="font-bold text-[20px] tracking-tight text-foreground">
+              Gnana<span className="text-primary">dhan</span>
             </span>
           </Link>
 
@@ -148,7 +140,7 @@ export function Navbar() {
                     </button>
 
                     <div className="absolute top-full left-0 mt-1 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0">
-                      <div className="bg-popover rounded-2xl border border-border shadow-xl shadow-black/20 p-2 overflow-hidden">
+                      <div className="bg-popover rounded-2xl border border-border shadow-xl shadow-primary/20 p-2 overflow-hidden">
                         {link.subLinks.map((sub) => {
                           const SubIcon = sub.icon;
                           return (
@@ -211,7 +203,7 @@ export function Navbar() {
                   onClick={() => setDropdownOpen(!dropdownOpen)}
                   className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl hover:bg-primary/10 transition-all group"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 flex items-center justify-center shadow-md shadow-primary/25">
                     <span className="text-white font-bold text-[13px]">
                       {user && getInitials(user.name)}
                     </span>
@@ -235,12 +227,12 @@ export function Navbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.96 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute right-0 top-full mt-2 w-64 bg-popover rounded-2xl border border-border shadow-2xl shadow-black/20 overflow-hidden"
+                      className="absolute right-0 top-full mt-2 w-64 bg-popover rounded-2xl border border-border shadow-2xl shadow-primary/25 overflow-hidden"
                     >
                       {/* User info header */}
                       <div className="p-4 border-b border-border bg-primary/5">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
+                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 flex items-center justify-center shadow-md shadow-primary/25">
                             <span className="text-white font-bold text-sm">
                               {user && getInitials(user.name)}
                             </span>
@@ -284,7 +276,7 @@ export function Navbar() {
                 <Link href="/register" className={buttonVariants({ variant: "ghost", className: "text-[14px] font-medium text-foreground/70 hover:text-primary h-9 px-4 bg-transparent" })}>
                   Sign up
                 </Link>
-                <Link href="/login" className={buttonVariants({ className: "h-9 px-5 text-[14px] font-medium rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-500/20" })}>
+                <Link href="/login" className={buttonVariants({ className: "h-9 px-5 text-[14px] font-medium rounded-xl" })}>
                   Login
                   <ChevronRight className="w-3.5 h-3.5 ml-1" />
                 </Link>
@@ -305,11 +297,11 @@ export function Navbar() {
                     className="flex items-center gap-2.5"
                     onClick={() => setMobileOpen(false)}
                   >
-                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
-                      <span className="text-white font-bold text-sm">G</span>
+                    <div className="w-8 h-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm shadow-sm">
+                      <span>G</span>
                     </div>
-                    <span className="font-semibold text-[17px] tracking-tight bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent">
-                      Gnanadhan
+                    <span className="font-bold text-[18px] tracking-tight text-foreground">
+                      Gnana<span className="text-primary">dhan</span>
                     </span>
                   </Link>
                   <Button variant="ghost" size="icon" onClick={() => setMobileOpen(false)} className="h-8 w-8 text-muted-foreground hover:bg-primary/10 rounded-lg">
@@ -322,8 +314,8 @@ export function Navbar() {
                 {isLoggedIn && (
                   <div className="p-4 border-b border-border bg-primary/5">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
-                        <span className="text-white font-bold text-sm">
+                      <div className="w-10 h-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm shadow-sm">
+                        <span>
                           {user && getInitials(user.name)}
                         </span>
                       </div>
@@ -435,7 +427,7 @@ export function Navbar() {
                       <Link href="/register" onClick={() => setMobileOpen(false)} className={buttonVariants({ variant: "ghost", className: "w-full h-11 rounded-xl text-[14px] font-medium text-foreground/70 bg-transparent hover:bg-primary/10 border border-transparent" })}>
                         Sign up
                       </Link>
-                      <Link href="/login" onClick={() => setMobileOpen(false)} className={buttonVariants({ className: "w-full h-11 rounded-xl text-[14px] font-medium bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-500/20" })}>
+                      <Link href="/login" onClick={() => setMobileOpen(false)} className={buttonVariants({ className: "w-full h-11 rounded-xl text-[14px] font-medium" })}>
                         Login
                       </Link>
                     </>

@@ -147,10 +147,10 @@ export default function SecurityPage() {
         </div>
       </div>
 
-      <SectionWrapper className="py-20 lg:py-28 bg-slate-50 border-b border-slate-200/60">
+      <SectionWrapper className="py-20 lg:py-28 bg-muted/20 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-slate-900">Security at a Glance</h2>
+            <h2 className="text-3xl font-bold text-foreground">Security at a Glance</h2>
           </div>
           
           <StaggerContainer
@@ -159,14 +159,14 @@ export default function SecurityPage() {
           >
             {securityFeatures.map((feature) => (
               <StaggerItem key={feature.title}>
-                <div className="bg-white p-8 rounded-3xl border border-slate-200/60 shadow-sm hover:shadow-xl transition-all duration-300 h-full">
+                <div className="bg-card p-8 rounded-3xl border border-border shadow-sm hover:shadow-xl hover:border-primary/40 transition-all duration-300 h-full text-card-foreground">
                   <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${colorClasses[feature.color as keyof typeof colorClasses]} mb-6`}>
                     <feature.icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-3">
+                  <h3 className="text-xl font-bold text-foreground mb-3">
                     {feature.title}
                   </h3>
-                  <p className="text-slate-500 leading-relaxed text-sm font-medium">
+                  <p className="text-muted-foreground leading-relaxed text-sm font-medium">
                     {feature.description}
                   </p>
                 </div>
@@ -176,27 +176,27 @@ export default function SecurityPage() {
         </div>
       </SectionWrapper>
 
-      <SectionWrapper className="py-20 lg:py-28 bg-white">
+      <SectionWrapper className="py-20 lg:py-28 bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-16">
             <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold text-slate-900 mb-4">Detailed Security Policies</h2>
-              <p className="text-slate-500">Last Updated: {lastUpdated}</p>
+              <h2 className="text-3xl font-bold text-foreground mb-4">Detailed Security Policies</h2>
+              <p className="text-muted-foreground">Last Updated: {lastUpdated}</p>
             </div>
 
             {sections.map((section, index) => (
               <FadeIn key={section.title} delay={index * 0.05}>
                 <div className="flex gap-6">
                   <div className="flex-shrink-0 mt-1">
-                    <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 border border-indigo-100">
+                    <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 flex items-center justify-center text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/40">
                       <section.icon className="w-5 h-5" />
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-2xl font-bold text-slate-900 mb-4">
+                    <h3 className="text-2xl font-bold text-foreground mb-4">
                       {section.title}
                     </h3>
-                    <p className="text-slate-600 leading-relaxed text-lg">
+                    <p className="text-muted-foreground leading-relaxed text-lg">
                       {section.content}
                     </p>
                   </div>

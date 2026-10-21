@@ -18,15 +18,15 @@ interface DiagramProps {
  */
 export function Diagram({ children, title, type = "ascii" }: DiagramProps) {
   return (
-    <div className="my-6 rounded-xl border border-indigo-100 bg-gradient-to-br from-indigo-50/50 to-white overflow-hidden">
+    <div className="my-6 rounded-xl border border-border bg-muted/20 overflow-hidden">
       {title && (
-        <div className="px-4 py-2.5 border-b border-indigo-100 bg-indigo-50/50">
-          <span className="text-[12px] font-bold text-indigo-600 uppercase tracking-wider">
+        <div className="px-4 py-2.5 border-b border-border bg-muted/40">
+          <span className="text-[12px] font-bold text-primary uppercase tracking-wider">
             {type === "mermaid" ? "📊 Diagram" : "📐 Diagram"} — {title}
           </span>
         </div>
       )}
-      <pre className="p-5 text-[13.5px] font-mono text-neutral-700 leading-relaxed overflow-x-auto whitespace-pre">
+      <pre className="p-5 text-[13.5px] font-mono text-neutral-700 dark:text-neutral-200 leading-relaxed overflow-x-auto whitespace-pre">
         {children}
       </pre>
     </div>

@@ -41,7 +41,7 @@ export function CareerChart() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.3 }}
-      className="rounded-[2.5rem] border border-indigo-100/60 bg-white p-8 shadow-2xl shadow-indigo-900/[0.03]"
+      className="rounded-[2.5rem] border border-border bg-card p-8 shadow-2xl shadow-primary/10"
     >
       <div className="flex items-center justify-between mb-8">
         <div>
@@ -54,7 +54,7 @@ export function CareerChart() {
         </div>
         <div className="flex items-center gap-4 text-[12px] font-bold">
           <span className="flex items-center gap-2 text-slate-600">
-            <span className="w-2.5 h-2.5 rounded-full bg-indigo-600 shadow-lg shadow-indigo-500/30" />
+            <span className="w-2.5 h-2.5 rounded-full bg-primary shadow-lg shadow-primary/25" />
             Success
           </span>
           <span className="flex items-center gap-2 text-slate-600">
@@ -128,7 +128,7 @@ export function DepartmentChart() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.4 }}
-      className="rounded-[2.5rem] border border-indigo-100/60 bg-white p-8 shadow-2xl shadow-indigo-900/[0.03]"
+      className="rounded-[2.5rem] border border-border bg-card p-8 shadow-2xl shadow-primary/10"
     >
       <div className="mb-8">
         <h3 className="text-lg font-black text-slate-900 tracking-tight">

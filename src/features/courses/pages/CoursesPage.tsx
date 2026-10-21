@@ -15,6 +15,7 @@ import type { LucideIcon } from "lucide-react";
 import Link from 'next/link';
 import { useAuth } from '@/shared/context/AuthContext';
 import { useUserContext } from '@/shared/context/UserContext';
+import { SnakeBorder } from '@/shared/ui/snake-border';
 
 const iconMap: Record<string, LucideIcon> = {
     Code2, Zap, Sparkles, Database, Cloud, GitBranch, Network,
@@ -41,13 +42,7 @@ const levelColor: Record<string, string> = {
     Advanced: "bg-rose-500/15 text-rose-400 border-rose-500/20",
 };
 
-// ── Authentic learner activity (simulates a real community) ────────────
-const recentActivity = [
-    { name: "Ravi K.", action: "completed", subject: "Java OOP Basics", time: "2m ago", avatar: "RK" },
-    { name: "Priya S.", action: "started", subject: "DSA — Linked Lists", time: "5m ago", avatar: "PS" },
-    { name: "Arjun M.", action: "completed", subject: "React Hooks Deep Dive", time: "12m ago", avatar: "AM" },
-    { name: "Sneha P.", action: "earned", subject: "Java Beginner Badge", time: "18m ago", avatar: "SP" },
-];
+
 
 // ── Learner testimonials ────────────────────────────────────────────────
 const testimonials = [
@@ -56,9 +51,9 @@ const testimonials = [
         role: "SDE-1 @ Infosys",
         avatar: "KR",
         avatarBg: "bg-orange-500/15 text-orange-400",
-        quote: "The Java GnanaPath is genuinely the best free resource I found. Got an Infosys offer 2 months after completing it.",
+        quote: "The Java courses are genuinely the best free resource I found. Got an Infosys offer 2 months after completing it.",
         stars: 5,
-        course: "Java GnanaPath",
+        course: "Java Programming",
     },
     {
         name: "Meera Joshi",
@@ -67,16 +62,16 @@ const testimonials = [
         avatarBg: "bg-pink-500/15 text-pink-400",
         quote: "DSA practice here is structured unlike random LeetCode grinding. The explanations actually made patterns click for me.",
         stars: 5,
-        course: "DSA GnanaPath",
+        course: "Data Structures & Algorithms",
     },
     {
         name: "Aditya Sharma",
         role: "3rd Year CSE, VIT",
         avatar: "AS",
         avatarBg: "bg-primary/15 text-primary",
-        quote: "I went from zero to building full-stack projects. The AI mock interviews helped me crack my first internship.",
+        quote: "I went from zero to building full-stack projects. The structured roadmaps and interview questions helped me crack my first internship.",
         stars: 5,
-        course: "Full Stack GnanaPath",
+        course: "Full Stack Web Development",
     },
 ];
 
@@ -85,7 +80,6 @@ export function CoursesPage() {
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState("");
     const [difficulty, setDifficulty] = useState("All Levels");
-    const [activeActivityIdx, setActiveActivityIdx] = useState(0);
 
     const { isAuthenticated: isLoggedIn } = useAuth();
     const { learningData } = useUserContext();
@@ -105,13 +99,7 @@ export function CoursesPage() {
         })();
     }, []);
 
-    // Cycle through live activity feed items
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setActiveActivityIdx(i => (i + 1) % recentActivity.length);
-        }, 3500);
-        return () => clearInterval(interval);
-    }, []);
+
 
     const staticCourses = getCourses();
     const allCourses = [...staticCourses, ...dynamicCourses];
@@ -137,15 +125,9 @@ export function CoursesPage() {
         );
     }
 
-    const learningPaths = [
-        { name: 'Java GnanaPath', tagline: 'From syntax to Spring Boot', icon: Coffee, color: 'text-orange-400', bg: 'bg-orange-500/15', level: 'Beginner → Advanced', duration: '12 Weeks', courses: 8, projects: 5, progress: 30, themeClass: 'bg-orange-500', levelTag: 'All Levels', learners: 642 },
-        { name: 'Full Stack GnanaPath', tagline: 'React + Node + Databases', icon: Zap, color: 'text-amber-400', bg: 'bg-amber-500/15', level: 'Intermediate', duration: '16 Weeks', courses: 12, projects: 8, progress: 0, themeClass: 'bg-amber-500', levelTag: 'Intermediate', learners: 418 },
-        { name: 'DSA GnanaPath', tagline: 'Arrays to Dynamic Programming', icon: Layers, color: 'text-pink-400', bg: 'bg-pink-500/15', level: 'Beginner → Advanced', duration: '10 Weeks', courses: 6, projects: 30, progress: 65, themeClass: 'bg-pink-500', levelTag: 'All Levels', learners: 891 },
-        { name: 'DevOps GnanaPath', tagline: 'CI/CD, Docker & Kubernetes', icon: Server, color: 'text-violet-400', bg: 'bg-violet-500/15', level: 'Advanced', duration: '8 Weeks', courses: 5, projects: 4, progress: 0, themeClass: 'bg-violet-500', levelTag: 'Advanced', learners: 203 },
-    ];
+
 
     const hasEnrolledCourses = isLoggedIn && searchTerm === "" && learningData?.enrolledCourses && learningData.enrolledCourses.length > 0;
-    const liveActivity = recentActivity[activeActivityIdx];
 
     return (
         <SectionWrapper className="bg-background">
@@ -157,177 +139,63 @@ export function CoursesPage() {
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-primary/10 rounded-full blur-[140px]" />
                 </div>
 
-                <div className="container-page">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
+                <div className="container-page max-w-4xl mx-auto text-center">
+                    {/* Platform feature badge */}
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-[13px] font-semibold text-primary mb-6 shadow-xs">
+                        <Sparkles className="w-3.5 h-3.5 text-primary" />
+                        <span>100% Free · Project-Driven Curriculum · Practical Code</span>
+                    </div>
 
-                        {/* ── Left: Copy & CTAs ── */}
-                        <div>
-                            {/* Live activity pulse */}
-                            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-card border border-border shadow-sm text-[12px] font-semibold text-foreground/70 mb-5">
-                                <span className="relative flex h-2 w-2">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                                </span>
-                                <span>
-                                    <span className="font-bold text-foreground">{liveActivity.name}</span>{' '}
-                                    {liveActivity.action}{' '}
-                                    <span className="text-primary font-bold">{liveActivity.subject}</span>
-                                    <span className="text-muted-foreground ml-2">{liveActivity.time}</span>
-                                </span>
-                            </div>
+                    <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-foreground tracking-tight leading-[1.12] mb-6">
+                        Master modern code.{' '}
+                        <span className="gradient-text">
+                            Build real projects.
+                        </span>
+                    </h1>
 
-                            <h1 className="text-4xl sm:text-5xl font-black text-foreground tracking-tight leading-[1.1] mb-5">
-                                The fastest path from{' '}
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-violet-400">
-                                    student to developer.
-                                </span>
-                            </h1>
+                    <p className="text-base md:text-lg text-muted-foreground mb-8 leading-relaxed max-w-2xl mx-auto font-normal">
+                        Comprehensive, self-paced courses in Java, Python, React, DSA, and System Design with in-depth readings and production-grade architectures.
+                    </p>
 
-                            <p className="text-base md:text-[17px] text-muted-foreground mb-8 leading-relaxed">
-                                Structured learning paths, real projects, and AI-powered mock interviews, everything you need to get your first dev job. Free, always.
-                            </p>
+                    {/* CTAs */}
+                    <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+                        <button
+                            onClick={() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })}
+                            className="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-bold text-[14px] shadow-sm transition-all duration-150 hover:-translate-y-0.5"
+                        >
+                            Browse All Courses <ArrowRight className="w-4 h-4" />
+                        </button>
+                        {isLoggedIn ? (
+                            <Link
+                                href="/dashboard"
+                                className="inline-flex items-center gap-2 px-6 py-3 bg-card border border-border hover:border-primary/40 hover:bg-muted text-foreground rounded-xl font-semibold text-[14px] transition-all duration-150"
+                            >
+                                Go to Dashboard
+                            </Link>
+                        ) : (
+                            <Link
+                                href="/register"
+                                className="inline-flex items-center gap-2 px-6 py-3 bg-card border border-border hover:border-primary/40 hover:bg-muted text-foreground rounded-xl font-semibold text-[14px] transition-all duration-150"
+                            >
+                                Create Free Account
+                            </Link>
+                        )}
+                    </div>
 
-                            {/* CTAs */}
-                            <div className="flex flex-col sm:flex-row items-start gap-3 mb-10">
-                                <Link
-                                    href="/dashboard"
-                                    className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-full font-bold text-[15px] shadow-md shadow-indigo-500/25 transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-                                >
-                                    Start Learning Free <ArrowRight className="w-4 h-4" />
-                                </Link>
-                                <button
-                                    onClick={() => document.getElementById('roadmaps')?.scrollIntoView({ behavior: 'smooth' })}
-                                    className="inline-flex items-center gap-2 px-6 py-3 bg-card border border-border hover:border-border/80 hover:bg-secondary text-foreground rounded-full font-semibold text-[15px] transition-all duration-150"
-                                >
-                                    View Learning Paths
-                                </button>
-                            </div>
-
-                            {/* Social proof */}
-                            <div className="flex flex-wrap items-center gap-5 text-[13px] text-muted-foreground">
-                                <span className="flex items-center gap-1.5 font-medium">
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                                    2,000+ active learners
-                                </span>
-                                <span className="flex items-center gap-1.5 font-medium">
-                                    <Trophy className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                                    147 learners hired in 2024
-                                </span>
-                                <span className="flex items-center gap-1.5 font-medium">
-                                    <Star className="w-3.5 h-3.5 text-primary shrink-0" />
-                                    4.9 / 5 learner rating
-                                </span>
-                            </div>
-                        </div>
-
-                        {/* ── Right: Product Preview Widget (compact horizontal) ── */}
-                        <div className="hidden lg:block relative">
-                            {/* Card glow behind widget */}
-                            <div className="absolute inset-0 bg-primary/20 blur-[100px] rounded-[3rem] -z-10" />
-                            <div className="w-full rounded-2xl border border-border shadow-2xl shadow-black/50 bg-card overflow-hidden">
-
-                                {/* Window chrome */}
-                                <div className="flex items-center gap-1.5 px-4 py-2.5 border-b border-border bg-secondary/50">
-                                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-                                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                                    <span className="ml-2 text-[11px] font-semibold text-muted-foreground">Gnanadhan · My Progress</span>
-                                </div>
-
-                                <div className="p-3 space-y-2.5">
-
-                                    {/* Row 1: Streak + Course Progress side by side */}
-                                    <div className="grid grid-cols-2 gap-2">
-                                        {/* Learning streak */}
-                                        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/20">
-                                            <Flame className="w-4 h-4 text-amber-400 shrink-0" />
-                                            <div className="min-w-0">
-                                                <p className="text-[11px] font-bold text-amber-400 truncate">7-day streak!</p>
-                                                <p className="text-[10px] text-amber-500/70 font-semibold">🔥 Keep it up</p>
-                                            </div>
-                                        </div>
-
-                                        {/* Active course progress */}
-                                        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-secondary border border-border">
-                                            <div className="w-7 h-7 rounded-lg bg-orange-500/15 flex items-center justify-center shrink-0">
-                                                <Coffee className="w-3.5 h-3.5 text-orange-400" />
-                                            </div>
-                                            <div className="flex-1 min-w-0">
-                                                <div className="flex items-center justify-between mb-1">
-                                                    <p className="text-[11px] font-bold text-foreground truncate">Java GnanaPath</p>
-                                                    <span className="text-[10px] font-bold text-primary ml-1 shrink-0">34%</span>
-                                                </div>
-                                                <div className="w-full h-1 bg-border rounded-full overflow-hidden">
-                                                    <div className="h-full bg-primary rounded-full" style={{ width: '34%' }} />
-                                                </div>
-                                                <p className="text-[9px] text-muted-foreground mt-0.5">Module 3 of 8 · Collections</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Row 2: Up Next + DSA Challenge + AI Interview in 3 columns */}
-                                    <div className="grid grid-cols-3 gap-2">
-                                        {/* Next lesson */}
-                                        <div className="flex flex-col gap-1 px-2.5 py-2 rounded-xl border border-primary/20 bg-primary/10">
-                                            <div className="flex items-center gap-1.5">
-                                                <Target className="w-3 h-3 text-primary shrink-0" />
-                                                <p className="text-[10px] font-bold text-primary">Up next</p>
-                                            </div>
-                                            <p className="text-[10px] text-primary/80 font-semibold leading-tight">Exception Handling</p>
-                                            <div className="flex items-center gap-1 text-[9px] text-primary/60 mt-auto">
-                                                <Clock className="w-2.5 h-2.5" />
-                                                <span>15 min</span>
-                                            </div>
-                                        </div>
-
-                                        {/* DSA Daily Challenge */}
-                                        <div className="flex flex-col gap-1 px-2.5 py-2 rounded-xl bg-pink-500/15 border border-pink-500/20">
-                                            <div className="flex items-center gap-1 justify-between">
-                                                <div className="flex items-center gap-1">
-                                                    <Layers className="w-3 h-3 text-pink-400 shrink-0" />
-                                                    <p className="text-[10px] font-bold text-pink-400">DSA</p>
-                                                </div>
-                                                <span className="text-[9px] font-semibold text-pink-400 bg-pink-500/20 px-1.5 py-0.5 rounded-full">New</span>
-                                            </div>
-                                            <p className="text-[10px] font-semibold text-foreground/80 leading-tight">Two Sum — Easy</p>
-                                            <div className="flex gap-1">
-                                                {['Array', 'HashMap'].map(t => (
-                                                    <span key={t} className="text-[9px] bg-pink-500/15 border border-pink-500/20 text-pink-400 px-1 py-0.5 rounded font-semibold">{t}</span>
-                                                ))}
-                                            </div>
-                                        </div>
-
-                                        {/* AI Interview */}
-                                        <div className="flex flex-col gap-1 px-2.5 py-2 rounded-xl bg-violet-500/15 border border-violet-500/20">
-                                            <div className="flex items-center gap-1.5">
-                                                <BrainCircuit className="w-3 h-3 text-violet-400 shrink-0" />
-                                                <p className="text-[10px] font-bold text-violet-400">AI Interview</p>
-                                            </div>
-                                            <p className="text-[10px] text-violet-400/80 font-semibold leading-tight">Practice Java OOP</p>
-                                            <span className="self-start text-[10px] font-bold text-violet-400 bg-violet-500/20 px-2 py-0.5 rounded-lg mt-auto">Start →</span>
-                                        </div>
-                                    </div>
-
-                                    {/* Row 3: Recent Activity as compact horizontal feed */}
-                                    <div className="border-t border-border pt-2">
-                                        <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5 px-1">Recent Activity</p>
-                                        <div className="flex flex-col gap-1">
-                                            {recentActivity.slice(0, 2).map((a) => (
-                                                <div key={a.name} className="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-secondary transition-colors">
-                                                    <span className="w-5 h-5 rounded-full bg-primary/15 text-primary text-[9px] font-black flex items-center justify-center shrink-0">{a.avatar}</span>
-                                                    <span className="text-[10px] text-muted-foreground flex-1 min-w-0 truncate">
-                                                        <span className="font-semibold text-foreground/80">{a.name}</span> {a.action} <span className="text-primary font-semibold">{a.subject}</span>
-                                                    </span>
-                                                    <span className="text-[9px] text-muted-foreground shrink-0">{a.time}</span>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-
+                    {/* Key Highlights */}
+                    <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-[13px] text-muted-foreground pt-6 border-t border-border/60">
+                        <span className="flex items-center gap-2 font-medium">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                            Self-Paced Learning
+                        </span>
+                        <span className="flex items-center gap-2 font-medium">
+                            <BookOpen className="w-4 h-4 text-primary shrink-0" />
+                            Hands-on Projects
+                        </span>
+                        <span className="flex items-center gap-2 font-medium">
+                            <Star className="w-4 h-4 text-amber-500 shrink-0" />
+                            Free & Open Access
+                        </span>
                     </div>
                 </div>
             </section>
@@ -336,131 +204,82 @@ export function CoursesPage() {
 
                 {/* ── Continue Learning (logged-in) ─────────────────────────── */}
                 {hasEnrolledCourses && (
-                    <section className="mb-10 rounded-2xl bg-card border border-border p-5 md:p-6 shadow-xl shadow-black/30 relative overflow-hidden">
+                    <section className="mb-10 rounded-2xl bg-card p-5 md:p-6 relative overflow-hidden shadow-none">
+                        {/* Static subtle base border track */}
+                        <div className="absolute inset-0 rounded-2xl border border-border pointer-events-none" />
+
+                        {/* Animated RGB Snake Border strictly in the borders */}
+                        <SnakeBorder borderRadius="rounded-2xl" borderWidth={2} duration={5} />
+
+                        {/* Ambient brand tint */}
                         <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-primary/10 to-transparent" />
-                        <div className="relative">
+
+                        <div className="relative z-10">
                             <div className="flex items-center justify-between mb-4">
-                            <div className="flex items-center gap-2">
-                                <Zap className="w-4 h-4 text-amber-500" />
-                                <h2 className="text-[15px] font-bold text-foreground">Pick up where you left off</h2>
-                                {learningData!.learningStreak.current > 0 && (
-                                    <span className="flex items-center gap-1 text-[10px] font-bold text-amber-400 bg-amber-500/15 border border-amber-500/20 px-2 py-0.5 rounded-full">
-                                        <Flame className="w-3 h-3" />
-                                        {learningData!.learningStreak.current}-day streak
-                                    </span>
-                                )}
+                                <div className="flex items-center gap-2">
+                                    <Zap className="w-4 h-4 text-amber-500" />
+                                    <h2 className="text-[15px] font-bold text-foreground">Pick up where you left off</h2>
+                                    {learningData!.learningStreak.current > 0 && (
+                                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-500 dark:text-amber-400 bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 rounded-full shadow-[0_0_10px_rgba(245,158,11,0.2)]">
+                                            <span className="relative flex items-center justify-center">
+                                                <Flame className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 animate-streak-flame" />
+                                                <span className="absolute inset-0 rounded-full bg-amber-400/40 blur-[3px] animate-pulse" />
+                                            </span>
+                                            <span className="tracking-tight">{learningData!.learningStreak.current}-day streak</span>
+                                        </span>
+                                    )}
+                                </div>
+                                <Link href="/dashboard" className="text-xs font-semibold text-primary hover:text-primary/80 transition-colors">
+                                    Dashboard →
+                                </Link>
                             </div>
-                            <Link href="/dashboard" className="text-xs font-semibold text-primary hover:text-primary/80 transition-colors">
-                                Dashboard →
-                            </Link>
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            {learningData!.enrolledCourses.slice(0, 2).map(course => {
-                                const Icon = (iconMap[course.icon as keyof typeof iconMap] || Coffee) as React.ElementType;
-                                return (
-                                    <Link
-                                        key={course.id}
-                                        href={`/courses/${course.slug}`}
-                                        className="group flex items-center gap-4 bg-background rounded-xl p-4 border border-border shadow-md shadow-black/20 hover:border-primary/40 hover:shadow-xl hover:shadow-black/40 hover:-translate-y-0.5 transition-all duration-300"
-                                    >
-                                        <div className={`w-10 h-10 rounded-xl ${course.iconBg} flex items-center justify-center shrink-0`}>
-                                            <Icon className={`w-5 h-5 ${course.iconColor}`} />
-                                        </div>
-                                        <div className="flex-1 min-w-0">
-                                            <p className="text-[13px] font-bold text-foreground truncate group-hover:text-primary transition-colors">{course.title}</p>
-                                            <div className="flex items-center gap-2 mt-1.5">
-                                                <div className="flex-1 h-1 bg-secondary rounded-full overflow-hidden">
-                                                    <div className="h-full bg-primary rounded-full" style={{ width: `${course.progress}%` }} />
-                                                </div>
-                                                <span className="text-[10px] font-bold text-muted-foreground shrink-0">{course.progress}% done</span>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                {learningData!.enrolledCourses.slice(0, 2).map(course => {
+                                    const Icon = (iconMap[course.icon as keyof typeof iconMap] || Coffee) as React.ElementType;
+                                    return (
+                                        <Link
+                                            key={course.id}
+                                            href={`/courses/${course.slug}`}
+                                            className="group flex items-center gap-4 bg-background rounded-xl p-4 border border-border hover:border-primary/50 hover:bg-card/90 hover:-translate-y-0.5 transition-all duration-300"
+                                        >
+                                            <div className={`w-10 h-10 rounded-xl ${course.iconBg} flex items-center justify-center shrink-0`}>
+                                                <Icon className={`w-5 h-5 ${course.iconColor}`} />
                                             </div>
-                                        </div>
-                                        <ArrowRight className="w-4 h-4 text-border group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
-                                    </Link>
-                                );
-                            })}
-                        </div>
-                        <div className="mt-3 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-card/70 border border-border/50 text-[12px]">
-                            <Target className="w-3.5 h-3.5 text-primary shrink-0" />
-                            <span className="text-muted-foreground">Recommended next:</span>
-                            <span className="font-bold text-foreground">Exception Handling in Java</span>
-                            <span className="ml-auto flex items-center gap-1 text-muted-foreground"><Clock className="w-3 h-3" /> 15 min</span>
-                        </div>
+                                            <div className="flex-1 min-w-0">
+                                                <p className="text-[13px] font-bold text-foreground truncate group-hover:text-primary transition-colors">{course.title}</p>
+                                                <div className="flex items-center gap-2.5 mt-2">
+                                                    <div className="flex-1 h-1.5 bg-secondary/80 dark:bg-slate-800/80 rounded-full overflow-hidden p-[0.5px]">
+                                                        <div
+                                                            className="relative h-full bg-gradient-to-r from-primary via-teal-400 to-emerald-400 rounded-full transition-all duration-500 overflow-hidden shadow-[0_0_8px_rgba(20,184,166,0.3)]"
+                                                            style={{ width: `${course.progress}%` }}
+                                                        >
+                                                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-progress-shimmer" />
+                                                        </div>
+                                                    </div>
+                                                    <span className="text-[11px] font-bold text-muted-foreground group-hover:text-foreground transition-colors shrink-0">
+                                                        {course.progress}% done
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <ArrowRight className="w-4 h-4 text-border group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+                                        </Link>
+                                    );
+                                })}
+                            </div>
+                            <Link
+                                href="/courses/java-collections"
+                                className="mt-3 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-card/70 border border-border/50 text-[12px] hover:border-primary/40 hover:bg-card transition-colors group/rec"
+                            >
+                                <Target className="w-3.5 h-3.5 text-primary shrink-0" />
+                                <span className="text-muted-foreground">Recommended next:</span>
+                                <span className="font-bold text-foreground group-hover/rec:text-primary transition-colors">Exception Handling in Java</span>
+                                <span className="ml-auto flex items-center gap-1 text-muted-foreground"><Clock className="w-3 h-3" /> 15 min</span>
+                            </Link>
                         </div>
                     </section>
                 )}
 
-                {/* ── Learning Paths ────────────────────────────────────────── */}
-                <section id="roadmaps" className="mb-12">
-                    <div className="flex items-end justify-between mb-5">
-                        <div>
-                            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary mb-1.5">Structured Paths</p>
-                            <h2 className="text-2xl md:text-[28px] font-black text-foreground tracking-tight leading-tight">
-                                GnanaPaths — Your Career Roadmap
-                            </h2>
-                            <p className="text-[13px] text-muted-foreground mt-1.5">Follow a structured sequence of courses, projects, and interviews built around real hiring requirements.</p>
-                        </div>
-                    </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {learningPaths.map((path) => {
-                            const Icon = path.icon;
-                            const pathSlug = path.name.toLowerCase().replace(/ /g, '-');
-                            const isInProgress = path.progress > 0 && path.progress < 100;
-                            const ctaLabel = isInProgress ? 'Continue' : path.progress === 100 ? 'Review' : 'Start Path';
-                            return (
-                                <Link
-                                    href={`/paths/${pathSlug}`}
-                                    key={path.name}
-                                    className="group relative flex flex-col gap-3 p-5 rounded-2xl bg-card border border-border hover:border-primary/40 shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/40 hover:-translate-y-1 transition-all duration-300 overflow-hidden text-left"
-                                >
-                                    {/* Thin progress bar */}
-                                    {path.progress > 0 && (
-                                        <div className="absolute top-0 left-0 right-0 h-[3px] bg-secondary">
-                                            <div className={`h-full ${path.themeClass}`} style={{ width: `${path.progress}%` }} />
-                                        </div>
-                                    )}
-
-                                    <div className="flex items-start justify-between mt-0.5">
-                                        <div className="flex items-center gap-3">
-                                            <div className={`w-11 h-11 rounded-xl ${path.bg} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200`}>
-                                                <Icon className={`w-5 h-5 ${path.color}`} />
-                                            </div>
-                                            <div>
-                                                <p className="font-bold text-[15px] text-foreground group-hover:text-primary transition-colors leading-tight">{path.name}</p>
-                                                <p className="text-[12px] text-muted-foreground mt-0.5">{path.tagline}</p>
-                                            </div>
-                                        </div>
-                                        <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg border shrink-0 ml-2 ${levelColor[path.levelTag] || 'bg-secondary text-muted-foreground border-border'}`}>
-                                            {path.levelTag}
-                                        </span>
-                                    </div>
-
-                                    <div className="flex items-center gap-4 text-[12px] text-muted-foreground">
-                                        <span className="flex items-center gap-1"><BookOpen className="w-3.5 h-3.5" />{path.courses} courses</span>
-                                        <span className="flex items-center gap-1"><GitBranch className="w-3.5 h-3.5" />{path.projects} projects</span>
-                                        <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" />{path.duration}</span>
-                                    </div>
-
-                                    <div className="flex items-center justify-between pt-2.5 border-t border-border">
-                                        <div className="flex items-center gap-2">
-                                            <span className="text-[13px] font-bold text-primary">{ctaLabel}</span>
-                                            {isInProgress && <span className="text-[11px] font-semibold text-muted-foreground">{path.progress}% done</span>}
-                                        </div>
-                                        <span className="text-[11px] text-muted-foreground flex items-center gap-1">
-                                            <span className="flex -space-x-1 mr-1">
-                                                {['bg-orange-300', 'bg-blue-300', 'bg-emerald-300'].map((c, i) => (
-                                                    <span key={i} className={`w-4 h-4 rounded-full ${c} border-2 border-card`} />
-                                                ))}
-                                            </span>
-                                            {path.learners.toLocaleString()} learning
-                                        </span>
-                                    </div>
-                                </Link>
-                            );
-                        })}
-                    </div>
-                </section>
 
                 {/* ── Course Catalog ────────────────────────────────────────── */}
                 <section id="catalog" className="mb-14">
@@ -545,7 +364,7 @@ export function CoursesPage() {
                                 <StaggerItem key={course.id || index} className={isFeatured ? "md:col-span-2 lg:col-span-1" : ""}>
                                     <Link
                                         href={`/courses/${slug}`}
-                                        className={`group flex flex-col h-full bg-card rounded-2xl border shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/40 hover:-translate-y-1 transition-all duration-300 overflow-hidden ${isFeatured ? 'border-primary/40 ring-1 ring-primary/20 bg-gradient-to-b from-primary/[0.03] to-transparent' : 'border-border'}`}
+                                        className={`group flex flex-col h-full bg-card rounded-2xl border shadow-lg shadow-primary/15 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-1 transition-all duration-300 overflow-hidden ${isFeatured ? 'border-primary/40 ring-1 ring-primary/20 bg-gradient-to-b from-primary/[0.03] to-transparent' : 'border-border'}`}
                                     >
                                         {/* Color accent strip */}
                                         <div className={`h-1 w-full bg-gradient-to-r ${color} opacity-70`} />
@@ -565,13 +384,6 @@ export function CoursesPage() {
                                                     <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${levelColor[levelKey] || 'bg-slate-50 text-slate-500 border-slate-100'}`}>
                                                         {levelKey}
                                                     </span>
-                                                    <button
-                                                        className="flex items-center gap-0.5 px-2 py-0.5 bg-violet-50 text-violet-600 hover:bg-violet-100 border border-violet-100 rounded-md text-[10px] font-bold transition-colors opacity-0 group-hover:opacity-100"
-                                                        onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('open-jnani-ai')); }}
-                                                        aria-label="Ask AI about this course"
-                                                    >
-                                                        <BrainCircuit className="w-3 h-3" /> AI
-                                                    </button>
                                                 </div>
                                             </div>
 
@@ -641,7 +453,7 @@ export function CoursesPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {testimonials.map((t) => (
-                            <div key={t.name} className="flex flex-col gap-3.5 p-5 rounded-2xl bg-card border border-border shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30 hover:-translate-y-0.5 transition-all duration-300">
+                            <div key={t.name} className="flex flex-col gap-3.5 p-5 rounded-2xl bg-card border border-border shadow-lg shadow-primary/15 hover:shadow-xl hover:shadow-primary/25 hover:-translate-y-0.5 transition-all duration-300">
                                 {/* Stars */}
                                 <div className="flex gap-0.5">
                                     {Array.from({ length: t.stars }).map((_, i) => (
@@ -671,28 +483,39 @@ export function CoursesPage() {
                 </section>
 
                 {/* ── Bottom CTA ────────────────────────────────────────────── */}
-                <section className="mb-12 rounded-2xl bg-gradient-to-br from-primary/80 to-violet-800 p-8 md:p-10 relative overflow-hidden shadow-2xl shadow-primary/20">
-                    <div className="absolute inset-0 opacity-[0.1] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 80% 20%, white 0%, transparent 60%)' }} />
-                    <div className="max-w-xl relative">
-                        <p className="text-white/80 text-[11px] font-bold uppercase tracking-widest mb-3">Join 2,000+ learners</p>
-                        <h2 className="text-2xl md:text-[28px] font-black text-white mb-3 leading-tight drop-shadow-md">
+                <section className="mb-12 rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-700 to-sky-700 dark:from-emerald-800 dark:via-teal-900 dark:to-cyan-950 p-8 md:p-10 relative overflow-hidden shadow-2xl shadow-teal-950/20 border border-white/15">
+                    {/* Subtle white grid & luminous glow */}
+                    <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:2.5rem_2.5rem] pointer-events-none" />
+                    <div className="absolute inset-0 opacity-40 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(255,255,255,0.3) 0%, transparent 60%)' }} />
+                    <div className="max-w-xl relative z-10">
+                        <p className="text-emerald-200/90 text-[11px] font-bold uppercase tracking-widest mb-3">Join 2,000+ learners</p>
+                        <h2 className="text-2xl md:text-[28px] font-black text-white mb-3 leading-tight drop-shadow-sm">
                             Ready to start your dev career?
                         </h2>
-                        <p className="text-indigo-100/80 text-[14px] mb-6 leading-relaxed">
-                            Free courses, structured roadmaps, and AI interview prep—everything you need to go from learner to hired.
+                        <p className="text-white/85 text-[14px] mb-6 leading-relaxed">
+                            Free courses, structured roadmaps, and technical interview prep-everything you need to go from learner to hired.
                         </p>
                         <div className="flex flex-wrap gap-3">
-                            <Link
-                                href="/register"
-                                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-indigo-700 rounded-full font-bold text-[14px] hover:bg-indigo-50 transition-colors shadow-md shadow-indigo-900/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-indigo-600"
-                            >
-                                Create Free Account <ArrowRight className="w-4 h-4" />
-                            </Link>
+                            {isLoggedIn ? (
+                                <Link
+                                    href="/dashboard"
+                                    className="inline-flex items-center gap-2 px-6 py-3 bg-white text-teal-950 rounded-full font-bold text-[14px] hover:bg-emerald-50 transition-colors shadow-md shadow-teal-950/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-600"
+                                >
+                                    Go to Dashboard <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            ) : (
+                                <Link
+                                    href="/register"
+                                    className="inline-flex items-center gap-2 px-6 py-3 bg-white text-teal-950 rounded-full font-bold text-[14px] hover:bg-emerald-50 transition-colors shadow-md shadow-teal-950/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-600"
+                                >
+                                    Create Free Account <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            )}
                             <button
-                                onClick={() => document.getElementById('roadmaps')?.scrollIntoView({ behavior: 'smooth' })}
-                                className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-full font-semibold text-[14px] transition-colors border border-white/20"
+                                onClick={() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })}
+                                className="inline-flex items-center gap-2 px-6 py-3 bg-white/15 hover:bg-white/25 text-white rounded-full font-semibold text-[14px] transition-colors border border-white/25 backdrop-blur-xs"
                             >
-                                See Learning Paths
+                                Browse All Courses
                             </button>
                         </div>
                     </div>

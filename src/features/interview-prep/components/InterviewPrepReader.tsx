@@ -55,14 +55,14 @@ export function InterviewPrepReader() {
   const activeData = QA_DATA[activeCategory] || [];
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-24 pb-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-background text-foreground pt-24 pb-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-10 text-center">
-          <h1 className="text-[32px] font-extrabold text-slate-900 tracking-tight flex items-center justify-center gap-3">
-            <BookOpen className="w-8 h-8 text-indigo-600" />
+          <h1 className="text-[32px] font-extrabold text-foreground tracking-tight flex items-center justify-center gap-3">
+            <BookOpen className="w-8 h-8 text-primary" />
             Interview Question Bank
           </h1>
-          <p className="text-slate-500 mt-2 max-w-2xl mx-auto">
+          <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
             Read through curated technology-specific interview questions and answers, complete with real-world examples to help you explain concepts clearly in your interviews.
           </p>
         </div>
@@ -70,8 +70,8 @@ export function InterviewPrepReader() {
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Sidebar */}
           <div className="w-full lg:w-72 flex-shrink-0">
-            <div className="bg-white rounded-2xl border border-slate-200/60 p-4 shadow-sm sticky top-28">
-              <h3 className="font-bold text-slate-800 mb-4 px-2">Technologies</h3>
+            <div className="bg-card rounded-2xl border border-border p-4 shadow-sm sticky top-28 text-card-foreground">
+              <h3 className="font-bold text-foreground mb-4 px-2">Technologies</h3>
               <div className="space-y-1">
                 {TECH_CATEGORIES.map((tech) => {
                   const Icon = tech.icon;
@@ -83,17 +83,19 @@ export function InterviewPrepReader() {
                         setActiveCategory(tech.id);
                         setExpandedId(0);
                       }}
-                      className={`w-full flex items-center justify-between px-3 py-3 rounded-xl transition-all ${
-                        isActive ? "bg-indigo-50 text-indigo-700 font-bold" : "text-slate-600 hover:bg-slate-50 font-medium"
+                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all ${
+                        isActive
+                          ? "bg-primary/10 text-primary font-bold"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground font-medium"
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className={`p-1.5 rounded-lg ${isActive ? "bg-indigo-100" : tech.bg}`}>
-                          <Icon className={`w-4 h-4 ${isActive ? "text-indigo-700" : tech.color}`} />
+                        <div className={`p-1.5 rounded-lg ${isActive ? "bg-primary/20 text-primary" : `${tech.bg} dark:bg-muted`}`}>
+                          <Icon className={`w-4 h-4 ${isActive ? "text-primary" : tech.color}`} />
                         </div>
                         {tech.name}
                       </div>
-                      {isActive && <ChevronRight className="w-4 h-4 text-indigo-500" />}
+                      {isActive && <ChevronRight className="w-4 h-4 text-primary" />}
                     </button>
                   );
                 })}
@@ -107,15 +109,15 @@ export function InterviewPrepReader() {
               {activeData.map((item, idx) => {
                 const isExpanded = expandedId === idx;
                 return (
-                  <div key={idx} className="bg-white rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden transition-all hover:border-indigo-100">
+                  <div key={idx} className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden transition-all hover:border-border/80 text-card-foreground">
                     <button
                       onClick={() => setExpandedId(isExpanded ? null : idx)}
                       className="w-full text-left px-6 py-5 flex items-center justify-between focus:outline-none"
                     >
-                      <h4 className={`text-lg font-bold pr-4 ${isExpanded ? "text-indigo-700" : "text-slate-800"}`}>
+                      <h4 className={`text-lg font-bold pr-4 ${isExpanded ? "text-primary" : "text-foreground"}`}>
                         {item.q}
                       </h4>
-                      <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform duration-300 flex-shrink-0 ${isExpanded ? "rotate-180 text-indigo-500" : ""}`} />
+                      <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform duration-300 flex-shrink-0 ${isExpanded ? "rotate-180 text-primary" : ""}`} />
                     </button>
                     
                     <AnimatePresence>
@@ -127,18 +129,18 @@ export function InterviewPrepReader() {
                           transition={{ duration: 0.2 }}
                           className="overflow-hidden"
                         >
-                          <div className="px-6 pb-6 pt-2 border-t border-slate-50">
-                            <div className="prose prose-slate max-w-none">
-                              <p className="text-slate-600 leading-relaxed text-[15px]">
+                          <div className="px-6 pb-6 pt-2 border-t border-border">
+                            <div className="prose prose-slate dark:prose-invert max-w-none">
+                              <p className="text-muted-foreground leading-relaxed text-[15px]">
                                 {item.a}
                               </p>
                             </div>
                             
-                            <div className="mt-6 bg-indigo-50/50 border border-indigo-100 rounded-xl p-5">
-                              <h5 className="font-bold text-indigo-800 mb-2 flex items-center gap-2 text-sm uppercase tracking-wider">
+                            <div className="mt-5 bg-muted/40 border border-border rounded-xl p-5">
+                              <h5 className="font-bold text-foreground mb-2 flex items-center gap-2 text-sm uppercase tracking-wider">
                                 💡 Real World Application
                               </h5>
-                              <p className="text-indigo-900/80 text-[14.5px] leading-relaxed">
+                              <p className="text-muted-foreground text-[14.5px] leading-relaxed">
                                 {item.example.replace("Real World Example: ", "")}
                               </p>
                             </div>
@@ -151,8 +153,8 @@ export function InterviewPrepReader() {
               })}
 
               {activeData.length === 0 && (
-                <div className="text-center py-20 bg-white rounded-2xl border border-dashed border-slate-200">
-                  <p className="text-slate-500 font-medium">More questions coming soon for this category!</p>
+                <div className="text-center py-20 bg-card rounded-2xl border border-dashed border-border text-card-foreground">
+                  <p className="text-muted-foreground font-medium">More questions coming soon for this category!</p>
                 </div>
               )}
             </div>

@@ -32,7 +32,7 @@ const productDetails = [
       "From building your first resume to preparing for your dream career — Gnanadhan equips you with AI-powered tools designed for the modern job market.",
     icon: GraduationCap,
     gradient: "from-blue-600 to-indigo-600",
-    shadow: "shadow-blue-500/20",
+    shadow: "shadow-primary/25",
     iconBg: "bg-blue-50",
     iconColor: "text-blue-600",
     features: [
@@ -70,7 +70,7 @@ const productDetails = [
       "Transform your career cell with data-driven insights, talent management, and student readiness tracking.",
     icon: Building2,
     gradient: "from-violet-600 to-purple-600",
-    shadow: "shadow-violet-500/20",
+    shadow: "shadow-primary/25",
     iconBg: "bg-violet-50",
     iconColor: "text-violet-600",
     features: [
@@ -107,17 +107,17 @@ export default function ProductsPage() {
     <>
       {/* Hero */}
       <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/50 via-white to-violet-50/30 -z-10" />
+        <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/50 via-background to-violet-50/30 dark:from-indigo-950/20 dark:via-background dark:to-violet-950/10 -z-10" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
               Products
             </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-foreground tracking-tight mb-6 leading-tight">
               Tools for every{" "}
-              <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">stakeholder</span>
+              <span className="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">stakeholder</span>
             </h1>
-            <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed font-medium">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed font-medium">
               Modular, powerful products that work independently or together as a
               complete education operating system.
             </p>
@@ -129,7 +129,7 @@ export default function ProductsPage() {
       {productDetails.map((product, idx) => (
         <SectionWrapper
           key={product.id}
-          className={`py-24 lg:py-32 ${idx % 2 === 0 ? "bg-white" : "bg-slate-50/50"
+          className={`py-24 lg:py-32 border-t border-border ${idx % 2 === 0 ? "bg-background" : "bg-muted/20"
             }`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -143,10 +143,10 @@ export default function ProductsPage() {
                 <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-2">
                   {product.subtitle}
                 </p>
-                <h2 className="text-3xl lg:text-4xl font-black text-slate-900 tracking-tight mb-6">
+                <h2 className="text-3xl lg:text-4xl font-black text-foreground tracking-tight mb-6">
                   {product.title}
                 </h2>
-                <p className="text-[17px] text-slate-500 leading-relaxed mb-10 font-medium">
+                <p className="text-[17px] text-muted-foreground leading-relaxed mb-10 font-medium">
                   {product.description}
                 </p>
                 <Link href="/contact">
@@ -163,14 +163,14 @@ export default function ProductsPage() {
               >
                 {product.features.map((feature) => (
                   <StaggerItem key={feature.title}>
-                    <div className="group p-6 rounded-3xl bg-white border border-slate-200/60 hover:shadow-2xl hover:shadow-indigo-500/5 hover:border-indigo-100 transition-all duration-400">
-                      <div className={`w-10 h-10 rounded-xl ${product.iconBg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                    <div className="group p-6 rounded-3xl bg-card border border-border hover:shadow-2xl hover:shadow-primary/20 hover:border-primary/40 transition-all duration-400 text-card-foreground">
+                      <div className={`w-10 h-10 rounded-xl ${product.iconBg} dark:bg-muted flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                         <feature.icon className={`w-5 h-5 ${product.iconColor}`} />
                       </div>
-                      <h3 className="text-[16px] font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">
+                      <h3 className="text-[16px] font-bold text-foreground mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                         {feature.title}
                       </h3>
-                      <p className="text-[14px] text-slate-500 leading-relaxed font-medium">
+                      <p className="text-[14px] text-muted-foreground leading-relaxed font-medium">
                         {feature.description}
                       </p>
                     </div>

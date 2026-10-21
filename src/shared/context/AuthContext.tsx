@@ -56,17 +56,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setIsLoading(true);
         try {
             const response = await apiClient.post('/auth/login', credentials);
-            const { user: userData } = response.data.data;
+            const userData = response.data?.data?.user;
             
+            if (!userData) {
+                throw new Error("Invalid response format received from server.");
+            }
+
             setUser(userData);
 
             // Handle redirect rules
             if (pathname === '/login') {
-                router.push('/dashboard');
+                const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+                const redirectParam = urlParams?.get('redirect');
+                if (redirectParam && redirectParam.startsWith('/')) {
+                    router.push(redirectParam);
+                } else {
+                    router.push(userData.role === 'admin' ? '/admin' : '/dashboard');
+                }
             }
-        } catch (error) {
-            console.error("Login failed", error);
-            throw error;
         } finally {
             setIsLoading(false);
         }
@@ -76,16 +83,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setIsLoading(true);
         try {
             const response = await apiClient.post('/auth/register', userDataPayload);
-            const { user: userData } = response.data.data;
+            const userData = response.data?.data?.user;
             
+            if (!userData) {
+                throw new Error("Invalid response format received from server.");
+            }
+
             setUser(userData);
 
             if (pathname === '/register') {
                 router.push('/dashboard');
             }
-        } catch (error) {
-            console.error("Register failed", error);
-            throw error;
         } finally {
             setIsLoading(false);
         }

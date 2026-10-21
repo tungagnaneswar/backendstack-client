@@ -15,8 +15,8 @@ interface GradientTextProps {
 export function GradientText({
   children,
   className = "",
-  from = "from-indigo-600",
-  to = "to-violet-600",
+  from = "from-teal-600 to-emerald-600 dark:from-teal-300 dark:to-emerald-400",
+  to = "",
 }: GradientTextProps) {
   return (
     <span

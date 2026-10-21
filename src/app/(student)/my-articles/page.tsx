@@ -42,7 +42,7 @@ export default function MyArticlesPage() {
               >
                 <Link
                   href={`/courses/${course!.slug}/${lesson!.slug}`}
-                  className="group relative flex flex-col h-full bg-white rounded-3xl p-6 border border-slate-200 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-300"
+                  className="group relative flex flex-col h-full bg-white rounded-3xl p-6 border border-slate-200 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/20 transition-all duration-300"
                 >
                   <div className="flex items-center justify-between mb-4">
                     <Badge className="bg-indigo-50 text-indigo-700 group-hover:bg-indigo-100 border-0 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg">

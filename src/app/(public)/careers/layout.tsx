@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Careers | Gnanadhan",
+  title: "Tech Jobs & Off-Campus Drives | Gnanadhan",
   description:
-    "Join Gnanadhan and help build the future of education globally. Explore open positions.",
+    "Curated tech jobs, internships, and off-campus drives gathered from LinkedIn, Twitter/X, and verified company career portals for students and developers.",
 };
 
 export default function CareersLayout({ children }: { children: React.ReactNode }) {

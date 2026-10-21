@@ -25,7 +25,7 @@ export function LearningSection() {
           {lessons.map((lesson) => (
             <div
               key={lesson.slug}
-              className="group relative bg-card rounded-[var(--card-radius-lg)] p-8 border border-border shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-black/40 hover:-translate-y-1 hover:border-primary/40 transition-all duration-500 flex flex-col h-full"
+              className="group relative bg-card rounded-[var(--card-radius-lg)] p-8 border border-border shadow-lg shadow-primary/15 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-1 hover:border-primary/40 transition-all duration-500 flex flex-col h-full"
             >
               <div className="mb-6">
                 <Badge className="bg-primary/10 text-primary hover:bg-primary/20 border-0 mb-4 px-3 py-1 text-[12px] font-semibold">
@@ -65,7 +65,7 @@ export function LearningSection() {
           ))}
 
           {/* Placeholder for more content */}
-          <div className="group relative bg-gradient-to-br from-indigo-600 to-violet-700 rounded-[var(--card-radius-lg)] p-8 text-white shadow-xl shadow-indigo-500/20 flex flex-col justify-center items-center text-center">
+          <div className="group relative bg-gradient-to-br from-indigo-600 to-violet-700 rounded-[var(--card-radius-lg)] p-8 text-white shadow-xl shadow-primary/25 flex flex-col justify-center items-center text-center">
             <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
               <BookOpen className="w-8 h-8 text-white" />
             </div>

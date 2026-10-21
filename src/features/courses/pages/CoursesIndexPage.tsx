@@ -53,7 +53,7 @@ export function CoursesIndexPage() {
                       <div className="p-8 flex-1 flex flex-col">
                         <div className="flex items-center justify-between mb-8">
                           <div
-                            className={`flex items-center justify-center w-14 h-14 rounded-2xl ${course.iconBg} ${course.iconColor} shadow-lg shadow-indigo-500/5 group-hover:scale-110 transition-transform duration-300`}
+                            className={`flex items-center justify-center w-14 h-14 rounded-2xl ${course.iconBg} ${course.iconColor} shadow-lg shadow-primary/10 group-hover:scale-110 transition-transform duration-300`}
                           >
                             <IconComponent className="w-7 h-7" />
                           </div>

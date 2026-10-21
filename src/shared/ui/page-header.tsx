@@ -54,9 +54,7 @@ export function PageHeader({
       )}
     >
       {/* Background elements */}
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background" />
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/8 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
-      <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-primary/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4" />
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background pointer-events-none" />
 
       <div className="container-page relative">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 lg:gap-12">
@@ -65,7 +63,7 @@ export function PageHeader({
           {backLink && (
             <Link
               href={backLink.href}
-              className="inline-flex items-center text-[12px] sm:text-[13px] font-bold text-indigo-500 uppercase tracking-wider mb-4 sm:mb-5 hover:text-indigo-600 transition-colors group"
+              className="inline-flex items-center text-[12px] sm:text-[13px] font-semibold text-primary uppercase tracking-wider mb-4 sm:mb-5 hover:text-primary/80 transition-colors group"
             >
               <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform" />
               {backLink.label}

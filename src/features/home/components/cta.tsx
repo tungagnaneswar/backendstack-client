@@ -7,53 +7,49 @@ import Link from "next/link";
 
 export function CTASection() {
   return (
-    <SectionWrapper className="section-padding bg-indigo-950 relative overflow-hidden rounded-[2.5rem] mx-2 mb-12 shadow-2xl shadow-indigo-900/40">
-      {/* Background patterns and orbs */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:3rem_3rem]" />
-      <div className="absolute -top-24 -left-24 w-[500px] h-[500px] bg-gradient-to-br from-indigo-500/30 to-transparent rounded-full blur-[100px]" />
-      <div className="absolute -bottom-24 -right-24 w-[400px] h-[400px] bg-gradient-to-tl from-violet-500/20 to-transparent rounded-full blur-[80px]" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(99,102,241,0.1),transparent_70%)]" />
+    <SectionWrapper className="container-page mb-16">
+      <div className="relative overflow-hidden rounded-2xl bg-primary text-primary-foreground p-8 sm:p-12 lg:p-16 border border-primary/20 shadow-xl">
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
 
-      <div className="relative max-w-4xl mx-auto px-2 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/10 mb-8 backdrop-blur-md">
-          <Sparkles className="w-4 h-4 text-amber-400" />
-          <span className="text-[13px] font-bold text-indigo-100 tracking-wide uppercase">
-            Start Your Journey
-          </span>
-        </div>
-        
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight mb-8 leading-[1.1]">
-          Start learning today.
-          <br />
-          <span className="bg-gradient-to-r from-indigo-300 via-violet-200 to-white bg-clip-text text-transparent">
-            Land your dream job.
-          </span>
-        </h2>
-        
-        <p className="text-lg sm:text-xl text-indigo-100/70 max-w-2xl mx-auto mb-12 leading-relaxed font-medium">
-          Join thousands of students already building real skills with
-          Gnanadhan. Completely free, forever.
-        </p>
-        
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-          <Link href="/articles">
-            <Button
-              size="lg"
-              className="h-14 px-10 text-[16px] font-bold rounded-2xl bg-white text-indigo-900 hover:bg-indigo-50 shadow-2xl shadow-white/10 hover:shadow-white/20 transition-all duration-300 transform hover:-translate-y-1"
-            >
-              Start Learning Free
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
-          </Link>
-          <Link href="/articles">
-            <Button
-              size="lg"
-              variant="outline"
-              className="h-14 px-10 text-[16px] font-bold rounded-2xl bg-transparent border-white/20 text-white hover:bg-white/10 hover:border-white/40 transition-all duration-300"
-            >
-              Browse Articles
-            </Button>
-          </Link>
+        <div className="relative max-w-3xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/20 mb-6 backdrop-blur-sm">
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            <span className="text-[12px] font-bold text-white tracking-wider uppercase">
+              The Open Java Community
+            </span>
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-6 leading-[1.15]">
+            Master the Java Ecosystem.
+            <br />
+            <span>From Zero to Production Scale.</span>
+          </h2>
+
+          <p className="text-base sm:text-lg text-white/85 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+            Join thousands of learners, developers, and engineers mastering Core Java 21, Spring Boot microservices, and JVM internals on Gnanadhan. 100% free with zero paywalls.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link href="/courses/java">
+              <Button
+                size="lg"
+                className="h-12 px-8 text-[15px] font-semibold rounded-xl bg-white text-teal-950 hover:bg-white/90 shadow-lg transition-all"
+              >
+                Start Core Java Track
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+            <Link href="/jobs">
+              <Button
+                size="lg"
+                variant="outline"
+                className="h-12 px-8 text-[15px] font-semibold rounded-xl bg-transparent border-white/30 text-white hover:bg-white/10 hover:border-white/50 transition-all"
+              >
+                Browse Off-Campus Drives
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
     </SectionWrapper>

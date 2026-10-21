@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ScrollManager } from "@/shared/components/layout/ScrollManager";
-import { JnaniFAB } from "@/shared/ui/ai/JnaniFAB";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -12,32 +11,35 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://gnanadhan.com"),
   title: {
-    default: "Gnanadhan | AI Platform for Students & Careers",
+    default: "Gnanadhan | The Open Java Ecosystem & Engineering Platform",
     template: "%s | Gnanadhan",
   },
   description:
-    "Gnanadhan is an AI-powered educational platform helping students master coding, prepare for careers, and build future-ready skills. Free courses, hands-on learning, and career development tools.",
+    "Gnanadhan is the open Java community platform built for learners mastering Core Java & DSA, engineers architecting distributed Spring Boot microservices, and researchers profiling HotSpot JVM internals. 100% free with zero paywalls.",
   keywords: [
-    "education",
-    "AI",
-    "students",
-    "colleges",
-    "careers",
-    "career development",
-    "Learn to Code",
     "Java",
-    "Python",
-    "DSA",
-    "EdTech",
+    "OpenJDK",
+    "Spring Boot",
+    "Java 21",
+    "JVM Internals",
+    "ZGC",
+    "Virtual Threads",
+    "Project Loom",
+    "Data Structures in Java",
+    "Microservices",
+    "GraalVM",
+    "Off-Campus Drives",
+    "Java Developer",
+    "Java Community",
     "India",
   ],
-  authors: [{ name: "Gnanadhan Team" }],
+  authors: [{ name: "Gnanadhan Engineering Community" }],
   creator: "Gnanadhan",
   publisher: "Gnanadhan",
   openGraph: {
-    title: "Gnanadhan | AI Platform for Students & Careers",
+    title: "Gnanadhan | The Open Java Ecosystem & Engineering Platform",
     description:
-      "Modern AI-powered platform for education, career development, and academic excellence.",
+      "From Core Java primitives to high-throughput Spring Boot microservices and HotSpot JVM runtime architecture.",
     url: "https://gnanadhan.com",
     siteName: "Gnanadhan",
     locale: "en_IN",
@@ -45,9 +47,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gnanadhan | AI-Powered Learning Platform",
+    title: "Gnanadhan | The Open Java Ecosystem & Engineering Platform",
     description:
-      "Master the skills for your future career with Gnanadhan's free courses and career prep tools.",
+      "The definitive community destination for Java learners, engineers, and researchers.",
     creator: "@gnanadhan",
   },
   robots: {
@@ -78,6 +80,22 @@ export default function RootLayout({
   return (
     // <html lang="en" className="h-full antialiased">
     <html lang="en" data-scroll-behavior="smooth" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                const stored = localStorage.getItem('gnanadhan-theme');
+                if (stored === 'light') {
+                  document.documentElement.classList.remove('dark');
+                } else {
+                  document.documentElement.classList.add('dark');
+                }
+              } catch (e) {}
+            `,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col font-sans">
         <AppProviders>
           {/* Global Scroll Control */}
@@ -87,7 +105,6 @@ export default function RootLayout({
             disabledPaths={globalDisabledPaths} 
           />
           {children}
-          <JnaniFAB />
         </AppProviders>
       </body>
     </html>

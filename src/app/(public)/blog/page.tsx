@@ -103,7 +103,7 @@ export default function BlogPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn>
               <Link href="#" className="group block">
-                <div className="rounded-2xl border border-neutral-200/60 bg-gradient-to-br from-neutral-50 to-white p-8 lg:p-12 hover:shadow-xl hover:shadow-neutral-900/[0.04] hover:border-neutral-300/80 transition-all duration-500">
+                <div className="rounded-2xl border border-neutral-200/60 bg-gradient-to-br from-neutral-50 to-white p-8 lg:p-12 hover:shadow-xl hover:shadow-primary/15 hover:border-primary/40 transition-all duration-500">
                   <div className="flex items-center gap-3 mb-6">
                     <Badge
                       className={`${categoryColors[featuredPost.category]} border-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full`}
@@ -161,7 +161,7 @@ export default function BlogPage() {
               {posts.map((post) => (
                 <StaggerItem key={post.title}>
                   <Link href="#" className="group block h-full">
-                    <article className="h-full rounded-2xl border border-neutral-200/60 bg-white p-6 hover:shadow-lg hover:shadow-neutral-900/[0.03] hover:border-neutral-300/80 transition-all duration-400 flex flex-col">
+                    <article className="h-full rounded-2xl border border-neutral-200/60 bg-white p-6 hover:shadow-lg hover:shadow-primary/15 hover:border-primary/40 transition-all duration-400 flex flex-col">
                       <div className="flex items-center gap-3 mb-4">
                         <Badge
                           className={`${categoryColors[post.category] || "bg-neutral-100 text-neutral-600"} border-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full`}

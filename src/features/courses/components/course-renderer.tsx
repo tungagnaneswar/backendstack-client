@@ -106,7 +106,7 @@ function renderMarkdown(content: string) {
       elements.push(
         <h3
           key={key++}
-          className="text-[19px] font-bold text-neutral-900 mt-10 mb-4 tracking-tight"
+          className="text-[19px] font-bold text-neutral-900 dark:text-foreground mt-10 mb-4 tracking-tight"
         >
           {renderInline(line.slice(4))}
         </h3>
@@ -120,7 +120,7 @@ function renderMarkdown(content: string) {
       elements.push(
         <h4
           key={key++}
-          className="text-[16px] font-semibold text-neutral-800 mt-8 mb-3"
+          className="text-[16px] font-semibold text-neutral-800 dark:text-neutral-200 mt-8 mb-3"
         >
           {renderInline(line.slice(5))}
         </h4>
@@ -140,7 +140,7 @@ function renderMarkdown(content: string) {
       elements.push(
         <blockquote
           key={key++}
-          className="my-6 border-l-[3px] border-neutral-900 bg-neutral-50 pl-5 pr-4 py-4 rounded-r-lg text-[15px] text-neutral-700 leading-relaxed italic"
+          className="my-6 border-l-[3px] border-primary dark:border-primary bg-neutral-50 dark:bg-card pl-5 pr-4 py-4 rounded-r-lg text-[15px] text-neutral-700 dark:text-neutral-300 leading-relaxed italic border-y border-r border-neutral-200/50 dark:border-border"
         >
           {renderInline(quoteLines.join(" "))}
         </blockquote>
@@ -170,14 +170,14 @@ function renderMarkdown(content: string) {
         const headerRow = rows[0];
         const bodyRows = rows.slice(1);
         elements.push(
-          <div key={key++} className="my-6 overflow-x-auto rounded-xl border border-neutral-200/80">
+          <div key={key++} className="my-6 overflow-x-auto rounded-xl border border-neutral-200/80 dark:border-border">
             <table className="w-full text-[14px]">
               <thead>
-                <tr className="bg-neutral-50">
+                <tr className="bg-neutral-50 dark:bg-muted/50">
                   {headerRow.map((cell, ci) => (
                     <th
                       key={ci}
-                      className="px-4 py-3 text-left font-semibold text-neutral-700 border-b border-neutral-200/80"
+                      className="px-4 py-3 text-left font-semibold text-neutral-700 dark:text-foreground border-b border-neutral-200/80 dark:border-border"
                     >
                       {renderInline(cell)}
                     </th>
@@ -188,12 +188,12 @@ function renderMarkdown(content: string) {
                 {bodyRows.map((row, ri) => (
                   <tr
                     key={ri}
-                    className="border-b border-neutral-100 last:border-0 hover:bg-neutral-50/50 transition-colors"
+                    className="border-b border-neutral-100 dark:border-border/60 last:border-0 hover:bg-neutral-50/50 dark:hover:bg-muted/30 transition-colors"
                   >
                     {row.map((cell, ci) => (
                       <td
                         key={ci}
-                        className="px-4 py-3 text-neutral-600"
+                        className="px-4 py-3 text-neutral-600 dark:text-neutral-300"
                       >
                         {renderInline(cell)}
                       </td>
@@ -221,9 +221,9 @@ function renderMarkdown(content: string) {
           {listItems.map((item, idx) => (
             <li
               key={idx}
-              className="flex items-start gap-3 text-[15px] text-neutral-700 leading-relaxed"
+              className="flex items-start gap-3 text-[15px] text-neutral-700 dark:text-neutral-300 leading-relaxed"
             >
-              <span className="mt-2 w-1.5 h-1.5 rounded-full bg-neutral-400 shrink-0" />
+              <span className="mt-2 w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-500 shrink-0" />
               <span>{renderInline(item)}</span>
             </li>
           ))}
@@ -245,9 +245,9 @@ function renderMarkdown(content: string) {
           {listItems.map((item, idx) => (
             <li
               key={idx}
-              className="flex items-start gap-3 text-[15px] text-neutral-700 leading-relaxed"
+              className="flex items-start gap-3 text-[15px] text-neutral-700 dark:text-neutral-300 leading-relaxed"
             >
-              <span className="mt-0.5 w-6 h-6 rounded-full bg-neutral-100 flex items-center justify-center shrink-0 text-[12px] font-semibold text-neutral-500">
+              <span className="mt-0.5 w-6 h-6 rounded-full bg-neutral-100 dark:bg-muted flex items-center justify-center shrink-0 text-[12px] font-semibold text-neutral-500 dark:text-muted-foreground">
                 {idx + 1}
               </span>
               <span>{renderInline(item)}</span>
@@ -262,7 +262,7 @@ function renderMarkdown(content: string) {
     elements.push(
       <p
         key={key++}
-        className="text-[15.5px] text-neutral-700 leading-[1.85] mb-4"
+        className="text-[15.5px] text-neutral-700 dark:text-neutral-300 leading-[1.85] mb-4"
       >
         {renderInline(line)}
       </p>
@@ -318,21 +318,21 @@ function renderInline(text: string): React.ReactNode {
     switch (earliest.type) {
       case "bolditalic":
         parts.push(
-          <strong key={key++} className="font-bold italic text-neutral-900">
+          <strong key={key++} className="font-bold italic text-neutral-900 dark:text-foreground">
             {earliest.match[1]}
           </strong>
         );
         break;
       case "bold":
         parts.push(
-          <strong key={key++} className="font-semibold text-neutral-900">
+          <strong key={key++} className="font-semibold text-neutral-900 dark:text-foreground">
             {earliest.match[1]}
           </strong>
         );
         break;
       case "italic":
         parts.push(
-          <em key={key++} className="italic text-neutral-600">
+          <em key={key++} className="italic text-neutral-600 dark:text-neutral-400">
             {earliest.match[1]}
           </em>
         );
@@ -341,7 +341,7 @@ function renderInline(text: string): React.ReactNode {
         parts.push(
           <code
             key={key++}
-            className="px-1.5 py-0.5 bg-neutral-100 text-neutral-800 rounded-md text-[13.5px] font-mono border border-neutral-200/60"
+            className="px-1.5 py-0.5 bg-neutral-100 dark:bg-muted text-neutral-800 dark:text-foreground rounded-md text-[13.5px] font-mono border border-neutral-200/60 dark:border-border"
           >
             {earliest.match[1]}
           </code>
@@ -489,40 +489,40 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
 
 
       {/* Hero Section */}
-      <section className="pt-28 pb-12 lg:pt-36 lg:pb-16 bg-white">
+      <section className="pt-28 pb-12 lg:pt-36 lg:pb-16 bg-white dark:bg-background border-b border-border">
         <div className="container-page max-w-4xl">
           <FadeIn>
             {/* Breadcrumb */}
             {courseSlug && (
-              <nav className="flex items-center gap-2 text-[13px] text-neutral-400 mb-6" aria-label="Breadcrumb">
-                <Link href="/courses" className="hover:text-neutral-600 transition-colors">Courses</Link>
+              <nav className="flex items-center gap-2 text-[13px] text-neutral-400 dark:text-muted-foreground mb-6" aria-label="Breadcrumb">
+                <Link href="/courses" className="hover:text-primary transition-colors">Courses</Link>
                 <ChevronRight className="w-3.5 h-3.5" />
-                <Link href={`/courses/${courseSlug}`} className="hover:text-neutral-600 transition-colors">{courseTitle}</Link>
+                <Link href={`/courses/${courseSlug}`} className="hover:text-primary transition-colors">{courseTitle}</Link>
                 <ChevronRight className="w-3.5 h-3.5" />
-                <span className="text-neutral-600 font-medium truncate max-w-[200px]">{lesson.title}</span>
+                <span className="text-foreground font-medium truncate max-w-[200px]">{lesson.title}</span>
               </nav>
             )}
 
             <div className="flex items-center gap-3 mb-5">
-              <Badge className="bg-violet-100 text-violet-700 border-0 text-[11px] font-semibold px-3 py-1 rounded-full">
+              <Badge className="bg-primary/10 text-primary border-primary/20 text-[11px] font-semibold px-3 py-1 rounded-full">
                 {lesson.category}
               </Badge>
               {currentIndex >= 0 && (
-                <span className="text-[12px] text-neutral-400 font-medium">
+                <span className="text-[12px] text-muted-foreground font-medium">
                   Lesson {currentIndex + 1} of {courseLessons.length}
                 </span>
               )}
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-neutral-900 tracking-tight leading-[1.15] mb-5">
+            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-neutral-900 dark:text-foreground tracking-tight leading-[1.15] mb-5">
               {lesson.title}
             </h1>
 
-            <p className="text-[17px] text-neutral-500 leading-relaxed max-w-3xl mb-8">
+            <p className="text-[17px] text-neutral-500 dark:text-muted-foreground leading-relaxed max-w-3xl mb-8">
               {lesson.description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-5 text-[13px] text-neutral-400">
+            <div className="flex flex-wrap items-center gap-5 text-[13px] text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <User className="w-3.5 h-3.5" />
                 {lesson.author}
@@ -562,8 +562,8 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                         key={a.slug}
                         href={`/courses/${courseSlug}/${a.slug}`}
                         className={`block w-full text-left px-3 py-2 rounded-lg text-[13px] transition-all duration-200 ${isActive
-                          ? "bg-violet-50 text-violet-700 font-semibold"
-                          : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-50"
+                          ? "bg-primary/10 text-primary font-semibold"
+                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
                           }`}
                       >
                         <span className="font-medium mr-1.5">{idx + 1}.</span> {a.title}
@@ -599,14 +599,14 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                     animate={{ y: 0 }}
                     exit={{ y: "100%" }}
                     transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                    className="absolute bottom-0 left-0 right-0 bg-white rounded-t-2xl p-6 pb-10 max-h-[70vh] overflow-y-auto shadow-2xl"
+                    className="absolute bottom-0 left-0 right-0 bg-card border-t border-border rounded-t-2xl p-6 pb-10 max-h-[70vh] overflow-y-auto shadow-2xl"
                   >
                     <div className="flex items-center justify-between mb-4">
-                      <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-widest">
+                      <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest">
                         On this page
                       </p>
-                      <button onClick={() => setShowTocMobile(false)} className="p-1 rounded-lg hover:bg-neutral-100 transition-colors">
-                        <X className="w-4 h-4 text-neutral-400" />
+                      <button onClick={() => setShowTocMobile(false)} className="p-1 rounded-lg hover:bg-muted transition-colors">
+                        <X className="w-4 h-4 text-muted-foreground" />
                       </button>
                     </div>
                     <nav className="space-y-1">
@@ -618,10 +618,10 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                             key={section.id}
                             onClick={() => scrollToSection(section.id)}
                             className={`flex items-center gap-3 w-full text-left px-3 py-2.5 rounded-lg text-[14px] transition-all duration-200 ${activeSection === section.id
-                              ? "bg-violet-50 text-violet-700 font-semibold"
+                              ? "bg-primary/10 text-primary font-semibold"
                               : isVisited
-                                ? "text-neutral-600 hover:bg-neutral-50"
-                                : "text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50"
+                                ? "text-foreground hover:bg-muted"
+                                : "text-muted-foreground hover:text-foreground hover:bg-muted"
                               }`}
                           >
                             <Icon className="w-4 h-4 shrink-0" />
@@ -633,13 +633,13 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                         );
                       })}
                     </nav>
-                    <div className="mt-4 pt-4 border-t border-neutral-100">
-                      <div className="flex items-center justify-between text-[12px] text-neutral-400">
+                    <div className="mt-4 pt-4 border-t border-border">
+                      <div className="flex items-center justify-between text-[12px] text-muted-foreground">
                         <span>{visitedSections.size} of {lesson.sections.length} sections read</span>
-                        <span className="font-semibold text-neutral-600">{completionPercent}%</span>
+                        <span className="font-semibold text-foreground">{completionPercent}%</span>
                       </div>
-                      <div className="mt-2 w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden">
-                        <div className="h-full bg-violet-500 rounded-full transition-all duration-500" style={{ width: `${completionPercent}%` }} />
+                      <div className="mt-2 w-full h-1.5 bg-muted rounded-full overflow-hidden">
+                        <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${completionPercent}%` }} />
                       </div>
                     </div>
                   </motion.div>
@@ -662,17 +662,17 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-60px" }}
                     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className={`${idx > 0 ? "mt-16 pt-16 border-t border-neutral-100" : ""}`}
+                    className={`${idx > 0 ? "mt-16 pt-16 border-t border-border" : ""}`}
                   >
                     <div className="flex items-center gap-3 mb-6">
-                      <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-violet-50 text-violet-600">
+                      <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary/10 text-primary">
                         <SectionIcon className="w-[18px] h-[18px]" />
                       </span>
                       <div className="flex items-center gap-2.5">
-                        <span className="text-[12px] font-semibold text-neutral-400">
+                        <span className="text-[12px] font-semibold text-muted-foreground">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
-                        <h2 className="text-[26px] font-bold text-neutral-900 tracking-tight">
+                        <h2 className="text-[26px] font-bold text-neutral-900 dark:text-foreground tracking-tight">
                           {section.title}
                         </h2>
                       </div>
@@ -686,19 +686,19 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
               })}
 
               {/* End Card */}
-              <div className="mt-20 p-10 rounded-[2.5rem] border border-indigo-100 bg-gradient-to-br from-indigo-50/50 via-white to-white text-center relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-100/30 rounded-full blur-3xl -mr-16 -mt-16" />
+              <div className="mt-20 p-10 rounded-[2.5rem] border border-border bg-gradient-to-br from-indigo-50/50 via-white to-white dark:from-card dark:via-card dark:to-card text-center relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-16 -mt-16" />
 
                 <div className="relative z-10">
-                  <div className={`w-16 h-16 rounded-2xl ${isCompleted ? 'bg-emerald-500' : 'bg-gradient-to-br from-violet-600 to-indigo-600'} flex items-center justify-center mx-auto mb-6 shadow-xl shadow-indigo-500/20`}>
+                  <div className={`w-16 h-16 rounded-2xl ${isCompleted ? 'bg-emerald-500' : 'bg-gradient-to-br from-teal-600 to-emerald-600'} flex items-center justify-center mx-auto mb-6 shadow-xl shadow-primary/25`}>
                     {isCompleted ? <Check className="w-8 h-8 text-white" /> : <BookOpen className="w-8 h-8 text-white" />}
                   </div>
 
-                  <h3 className="text-2xl font-black text-slate-900 mb-3 tracking-tight">
+                  <h3 className="text-2xl font-black text-slate-900 dark:text-foreground mb-3 tracking-tight">
                     {isCompleted ? "Lesson Mastered! 🏆" : "You made it to the end! 🎉"}
                   </h3>
 
-                  <p className="text-[16px] text-slate-500 max-w-md mx-auto leading-relaxed mb-8">
+                  <p className="text-[16px] text-slate-500 dark:text-muted-foreground max-w-md mx-auto leading-relaxed mb-8">
                     {isCompleted
                       ? "You've already earned 50 XP for this lesson. Great job staying consistent!"
                       : `Mastered the concepts? Click below to claim your 50 XP and update your Gnan Score.`}
@@ -708,7 +708,7 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                     {!isCompleted ? (
                       <Button
                         onClick={() => completeLesson(courseSlug, lesson.slug)}
-                        className="w-full sm:w-auto px-8 py-6 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold text-[15px] shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-1"
+                        className="w-full sm:w-auto px-8 py-6 bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl font-bold text-[15px] shadow-lg shadow-primary/25 transition-all hover:-translate-y-1"
                       >
                         <Zap className="w-4 h-4 mr-2 fill-current" />
                         Complete Lesson & Claim XP
@@ -716,7 +716,7 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                     ) : nextLesson ? (
                       <Link
                         href={`/courses/${courseSlug}/${nextLesson.slug}`}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-slate-900 text-white text-[15px] font-bold rounded-2xl hover:bg-slate-800 transition-all duration-300 shadow-md hover:-translate-y-1"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground text-[15px] font-bold rounded-2xl hover:bg-primary/90 transition-all duration-300 shadow-md hover:-translate-y-1"
                       >
                         Next Lesson: {nextLesson.title.split('–')[0]}
                         <ChevronRight className="w-4 h-4" />
@@ -724,7 +724,7 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                     ) : (
                       <Link
                         href={`/courses/${courseSlug}`}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-slate-900 text-white text-[15px] font-bold rounded-2xl hover:bg-slate-800 transition-all duration-300 shadow-md hover:-translate-y-1"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground text-[15px] font-bold rounded-2xl hover:bg-primary/90 transition-all duration-300 shadow-md hover:-translate-y-1"
                       >
                         Back to course overview
                         <ChevronRight className="w-4 h-4" />
@@ -740,25 +740,25 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                   {prevLesson ? (
                     <Link
                       href={`/courses/${courseSlug}/${prevLesson.slug}`}
-                      className="group flex items-center gap-3 p-5 rounded-2xl border border-neutral-200/60 hover:border-violet-200 hover:bg-violet-50/30 transition-all duration-300"
+                      className="group flex items-center gap-3 p-5 rounded-2xl border border-border bg-card hover:border-primary/40 transition-all duration-300"
                     >
-                      <ChevronLeft className="w-5 h-5 text-neutral-400 group-hover:text-violet-500 transition-colors shrink-0" />
+                      <ChevronLeft className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
                       <div className="min-w-0">
-                        <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">Previous</p>
-                        <p className="text-[14px] font-semibold text-neutral-700 group-hover:text-violet-700 transition-colors truncate">{prevLesson.title}</p>
+                        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">Previous</p>
+                        <p className="text-[14px] font-semibold text-foreground group-hover:text-primary transition-colors truncate">{prevLesson.title}</p>
                       </div>
                     </Link>
                   ) : <div />}
                   {nextLesson && (
                     <Link
                       href={`/courses/${courseSlug}/${nextLesson.slug}`}
-                      className="group flex items-center justify-end gap-3 p-5 rounded-2xl border border-neutral-200/60 hover:border-violet-200 hover:bg-violet-50/30 transition-all duration-300 text-right"
+                      className="group flex items-center justify-end gap-3 p-5 rounded-2xl border border-border bg-card hover:border-primary/40 transition-all duration-300 text-right"
                     >
                       <div className="min-w-0">
-                        <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">Next</p>
-                        <p className="text-[14px] font-semibold text-neutral-700 group-hover:text-violet-700 transition-colors truncate">{nextLesson.title}</p>
+                        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">Next</p>
+                        <p className="text-[14px] font-semibold text-foreground group-hover:text-primary transition-colors truncate">{nextLesson.title}</p>
                       </div>
-                      <ChevronRight className="w-5 h-5 text-neutral-400 group-hover:text-violet-500 transition-colors shrink-0" />
+                      <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
                     </Link>
                   )}
                 </div>
@@ -769,7 +769,7 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
             <aside className="hidden lg:block w-64 shrink-0">
               <div className="sticky top-28">
                 <div className="mb-8">
-                  <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-widest mb-4">
+                  <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-4">
                     On this page
                   </p>
                   <nav className="space-y-0.5">
@@ -781,13 +781,13 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                           key={section.id}
                           onClick={() => scrollToSection(section.id)}
                           className={`flex items-center gap-2.5 w-full text-left px-3 py-2 rounded-lg text-[13px] transition-all duration-200 group ${activeSection === section.id
-                            ? "bg-violet-50 text-violet-700 font-semibold"
+                            ? "bg-primary/10 text-primary font-semibold"
                             : isVisited
-                              ? "text-neutral-600 hover:text-neutral-800 hover:bg-neutral-50"
-                              : "text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50"
+                              ? "text-foreground hover:bg-muted"
+                              : "text-muted-foreground hover:text-foreground hover:bg-muted"
                             }`}
                         >
-                          <Icon className={`w-3.5 h-3.5 shrink-0 ${activeSection === section.id ? "text-violet-500" : ""}`} />
+                          <Icon className={`w-3.5 h-3.5 shrink-0 ${activeSection === section.id ? "text-primary" : ""}`} />
                           <span className="flex-1 truncate">{section.title}</span>
                           {isVisited && activeSection !== section.id && (
                             <Check className="w-3 h-3 text-emerald-500 shrink-0 opacity-70" />
@@ -798,30 +798,30 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                   </nav>
                 </div>
 
-                <div className="pt-6 border-t border-neutral-100">
+                <div className="pt-6 border-t border-border">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">
+                    <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
                       Sections Read
                     </span>
-                    <span className="text-[12px] font-semibold text-violet-600">
+                    <span className="text-[12px] font-semibold text-primary">
                       {completionPercent}%
                     </span>
                   </div>
-                  <div className="w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-muted rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-violet-500 to-indigo-500 rounded-full transition-all duration-500 ease-out"
+                      className="h-full bg-primary rounded-full transition-all duration-500 ease-out"
                       style={{ width: `${completionPercent}%` }}
                     />
                   </div>
-                  <p className="mt-2 text-[11px] text-neutral-400">
+                  <p className="mt-2 text-[11px] text-muted-foreground">
                     {visitedSections.size} / {lesson.sections.length} sections
                   </p>
                 </div>
 
                 {/* Keyboard shortcut hint */}
-                <div className="mt-6 pt-6 border-t border-neutral-100">
-                  <p className="text-[11px] text-neutral-400 leading-relaxed">
-                    <span className="font-medium">Tip:</span> Use <kbd className="px-1.5 py-0.5 bg-neutral-100 rounded text-[10px] font-mono border border-neutral-200">↑</kbd> <kbd className="px-1.5 py-0.5 bg-neutral-100 rounded text-[10px] font-mono border border-neutral-200">↓</kbd> to navigate sections
+                <div className="mt-6 pt-6 border-t border-border">
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    <span className="font-medium">Tip:</span> Use <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono border border-border">↑</kbd> <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono border border-border">↓</kbd> to navigate sections
                   </p>
                 </div>
               </div>

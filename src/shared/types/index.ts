@@ -20,7 +20,6 @@ export enum NotificationType {
   ENROLLMENT = 'enrollment',
   COURSE_UPDATE = 'course_update',
   PAYMENT = 'payment',
-  CERTIFICATE = 'certificate',
   MESSAGE = 'message',
   ANNOUNCEMENT = 'announcement',
 }
@@ -151,7 +150,7 @@ export type Payment = {
 };
 
 // ============================================================================
-// Review & Certificate Types
+// Review Types
 // ============================================================================
 
 export type Review = {
@@ -160,15 +159,6 @@ export type Review = {
   courseId: string;
   rating: number; // 1 to 5
   comment?: string;
-  createdAt: Date;
-  updatedAt: Date;
-};
-
-export type Certificate = {
-  id: string;
-  userId: string;
-  courseId: string;
-  certificateUrl: string;
   createdAt: Date;
   updatedAt: Date;
 };

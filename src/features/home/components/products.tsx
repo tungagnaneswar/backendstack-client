@@ -76,7 +76,7 @@ export function ProductsSection() {
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8" staggerDelay={0.12}>
           {products.map((product) => (
             <StaggerItem key={product.title}>
-              <div className={`group relative rounded-[var(--card-radius-lg)] border ${product.borderColor} bg-card p-8 lg:p-10 shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-black/40 hover:-translate-y-1 transition-all duration-500 overflow-hidden`}>
+              <div className={`group relative rounded-[var(--card-radius-lg)] border ${product.borderColor} bg-card p-8 lg:p-10 shadow-lg shadow-primary/15 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-1 transition-all duration-500 overflow-hidden`}>
                 {/* Subtle gradient background on hover */}
                 <div
                   className={`absolute inset-0 rounded-[var(--card-radius-lg)] bg-gradient-to-br ${product.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}

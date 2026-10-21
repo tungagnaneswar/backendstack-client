@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { cn } from "@/shared/lib/utils";
@@ -7,7 +7,6 @@ import {
   Users,
   GraduationCap,
   BarChart3,
-  Briefcase,
   Settings,
   Bell,
   HelpCircle,
@@ -20,7 +19,6 @@ import { useState } from "react";
 const mainNav = [
   { icon: LayoutDashboard, label: "My Learning", href: "/dashboard", color: "text-blue-400" },
   { icon: GraduationCap, label: "Explore Content", href: "/dashboard/explore", color: "text-violet-400" },
-  { icon: Briefcase, label: "Resume Builder", href: "/resume-builder", color: "text-amber-400" },
   { icon: HelpCircle, label: "Quizzes", href: "/quizzes", color: "text-emerald-400" },
 ];
 
@@ -35,29 +33,30 @@ export function DashboardSidebar() {
   return (
     <aside
       className={cn(
-        "h-screen sticky top-0 flex flex-col bg-indigo-950 text-white transition-all duration-300 border-r border-indigo-900/50 shadow-2xl shadow-indigo-950/20",
-        collapsed ? "w-[80px]" : "w-[280px]"
+        "h-screen sticky top-0 flex flex-col bg-sidebar text-sidebar-foreground transition-all duration-300 border-r border-sidebar-border shadow-xs",
+        collapsed ? "w-[72px]" : "w-[260px]"
       )}
     >
       {/* Header */}
-      <div className="flex items-center justify-between px-5 h-20 border-b border-indigo-900/50">
-        <Link href="/" className="flex items-center gap-3 overflow-hidden group">
-          <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center flex-shrink-0 shadow-lg shadow-white/10 group-hover:scale-105 transition-transform">
-            <span className="text-indigo-900 font-black text-lg">G</span>
+      <div className="flex items-center justify-between px-4 h-16 border-b border-sidebar-border">
+        <Link href="/" className="flex items-center gap-2.5 overflow-hidden group">
+          <div className="w-8 h-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center flex-shrink-0 font-bold text-sm shadow-xs group-hover:scale-105 transition-transform">
+            <span>G</span>
           </div>
           {!collapsed && (
-            <span className="font-black text-lg tracking-tight whitespace-nowrap bg-gradient-to-r from-white to-indigo-300 bg-clip-text text-transparent">
-              Gnanadhan
+            <span className="font-bold text-lg tracking-tight whitespace-nowrap text-sidebar-foreground">
+              Gnana<span className="text-primary">dhan</span>
             </span>
           )}
         </Link>
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="w-8 h-8 rounded-xl flex items-center justify-center hover:bg-white/10 transition-colors border border-white/5"
+          className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-sidebar-accent transition-colors border border-sidebar-border"
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           <ChevronLeft
             className={cn(
-              "w-4.5 h-4.5 text-indigo-300 transition-transform",
+              "w-4 h-4 text-muted-foreground transition-transform",
               collapsed && "rotate-180"
             )}
           />
@@ -66,73 +65,68 @@ export function DashboardSidebar() {
 
       {/* Search */}
       {!collapsed && (
-        <div className="px-4 py-5">
-          <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 text-indigo-300/50 text-[14px] font-medium group focus-within:bg-white/10 focus-within:border-indigo-500/50 transition-all">
-            <Search className="w-4 h-4 group-focus-within:text-indigo-300" />
+        <div className="px-3 py-4">
+          <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-sidebar-accent/50 border border-sidebar-border text-muted-foreground text-[13px] font-medium group focus-within:border-primary transition-all">
+            <Search className="w-3.5 h-3.5 text-muted-foreground group-focus-within:text-primary" />
             <span className="flex-1">Quick search...</span>
-            <span className="text-[10px] font-black bg-white/10 px-2 py-0.5 rounded-lg text-indigo-300">
-              âŒ˜K
+            <span className="text-[10px] font-semibold bg-muted px-1.5 py-0.5 rounded text-muted-foreground">
+              Ctrl+K
             </span>
           </div>
         </div>
       )}
 
       {/* Main Nav */}
-      <nav className="flex-1 px-3 py-2 space-y-1.5 overflow-y-auto custom-scrollbar">
+      <nav className="flex-1 px-2.5 py-2 space-y-1 overflow-y-auto">
         {mainNav.map((item, i) => (
           <Link
             key={item.label}
             href={item.href}
             className={cn(
-              "flex items-center gap-4 px-4 py-3.5 rounded-2xl text-[15px] font-bold transition-all group relative",
+              "flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14px] font-medium transition-all group relative",
               i === 0
-                ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/20"
-                : "text-indigo-200/60 hover:text-white hover:bg-white/5"
+                ? "bg-primary text-primary-foreground shadow-xs font-semibold"
+                : "text-sidebar-foreground/75 hover:text-sidebar-foreground hover:bg-sidebar-accent"
             )}
           >
-            <item.icon className={cn("w-5 h-5 flex-shrink-0 transition-transform group-hover:scale-110", i === 0 ? "text-white" : item.color)} />
+            <item.icon className={cn("w-4.5 h-4.5 flex-shrink-0 transition-transform group-hover:scale-105", i === 0 ? "text-primary-foreground" : "text-primary")} />
             {!collapsed && <span>{item.label}</span>}
-            {i === 0 && !collapsed && (
-              <div className="absolute right-4 w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-            )}
           </Link>
         ))}
       </nav>
 
       {/* Bottom Nav */}
-      <div className="px-3 py-4 border-t border-indigo-900/50 space-y-1.5">
+      <div className="px-2.5 py-3 border-t border-sidebar-border space-y-1">
         {bottomNav.map((item) => (
           <Link
             key={item.label}
             href={item.href}
-            className="flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-bold text-indigo-300/40 hover:text-white hover:bg-white/5 transition-all group"
+            className="flex items-center gap-3 px-3 py-2 rounded-xl text-[13px] font-medium text-muted-foreground hover:text-sidebar-foreground hover:bg-sidebar-accent transition-all"
           >
-            <item.icon className="w-5 h-5 flex-shrink-0 group-hover:scale-110 transition-transform" />
+            <item.icon className="w-4 h-4 flex-shrink-0" />
             {!collapsed && <span>{item.label}</span>}
           </Link>
         ))}
       </div>
 
       {/* User */}
-      <div className="px-3 pb-6">
-        <div className="flex items-center gap-4 px-4 py-3.5 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-all cursor-pointer group">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-            <span className="text-[14px] font-black text-white uppercase">
-              A
-            </span>
+      <div className="px-2.5 pb-4">
+        <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-sidebar-accent/50 border border-sidebar-border hover:bg-sidebar-accent transition-all cursor-pointer group">
+          <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary border border-primary/20 flex items-center justify-center flex-shrink-0 font-bold text-xs">
+            <span>U</span>
           </div>
           {!collapsed && (
             <div className="flex-1 min-w-0">
-              <p className="text-[14px] font-black text-white truncate leading-tight">
-                Student User
+              <p className="text-[13px] font-bold text-sidebar-foreground truncate leading-tight">
+                Student
               </p>
-              <p className="text-[11px] font-bold text-indigo-300/40 truncate mt-0.5">
-                student@college.edu
+              <p className="text-[11px] text-muted-foreground truncate mt-0.5">
+                student@gnanadhan.in
               </p>
             </div>
           )}
           {!collapsed && (
-            <LogOut className="w-4.5 h-4.5 text-indigo-300/30 group-hover:text-rose-400 transition-colors" />
+            <LogOut className="w-4 h-4 text-muted-foreground group-hover:text-rose-500 transition-colors" />
           )}
         </div>
       </div>

@@ -79,8 +79,8 @@ export function PricingSection() {
               key={plan.name}
               className={`relative rounded-[var(--card-radius-lg)] p-8 transition-all duration-500 ${
                 plan.popular
-                  ? "bg-gradient-to-b from-indigo-600 to-violet-700 text-white shadow-2xl shadow-indigo-500/30 scale-[1.05] z-10 border-0"
-                  : "bg-card border border-border shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-black/40 hover:-translate-y-1 hover:border-primary/40"
+                  ? "bg-gradient-to-b from-indigo-600 to-violet-700 text-white shadow-2xl shadow-primary/30 scale-[1.05] z-10 border-0"
+                  : "bg-card border border-border shadow-lg shadow-primary/15 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-1 hover:border-primary/40"
               }`}
             >
               {plan.popular && (
@@ -154,8 +154,8 @@ export function PricingSection() {
                 <Button
                   className={`w-full h-12 rounded-2xl text-[15px] font-bold transition-all duration-300 ${
                     plan.popular
-                      ? "bg-white text-indigo-600 hover:bg-indigo-50 shadow-xl shadow-indigo-900/10"
-                      : "bg-gradient-to-r from-indigo-600 to-violet-600 text-white hover:shadow-lg hover:shadow-indigo-500/20"
+                      ? "bg-white text-indigo-600 hover:bg-indigo-50 shadow-xl shadow-primary/20"
+                      : "bg-gradient-to-r from-indigo-600 to-violet-600 text-white hover:shadow-lg hover:shadow-primary/25"
                   }`}
                 >
                   {plan.cta}

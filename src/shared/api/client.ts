@@ -77,10 +77,11 @@ apiClient.interceptors.response.use(
             } catch (refreshError) {
                 processQueue(refreshError, null);
                 
-                // Only redirect if we're running in the browser and not already on auth pages
+                // Only redirect if we're running in the browser and currently on a protected route
                 if (typeof window !== 'undefined') {
-                    const publicPaths = ['/login', '/register', '/'];
-                    if (!publicPaths.includes(window.location.pathname)) {
+                    const protectedPrefixes = ['/dashboard', '/profile', '/quizzes', '/my-courses', '/my-articles', '/admin'];
+                    const isProtected = protectedPrefixes.some(prefix => window.location.pathname.startsWith(prefix));
+                    if (isProtected) {
                         window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
                     }
                 }

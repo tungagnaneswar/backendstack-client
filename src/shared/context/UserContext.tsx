@@ -7,10 +7,8 @@ import { mockInterviewData } from '@/data/mock/interview';
 
 interface UserLearningData {
     enrolledCourses: typeof mockDashboardData.enrolledCourses;
-    activePath: typeof mockDashboardData.activePath;
     learningStreak: typeof mockDashboardData.learningStreak;
     achievements: typeof mockDashboardData.achievements;
-    certificates: typeof mockDashboardData.certificates;
     weeklyGoal: typeof mockDashboardData.weeklyGoal;
     interviewStats: typeof mockInterviewData.stats;
     interviewSessions: typeof mockInterviewData.upcomingSessions;
@@ -47,10 +45,8 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
             // In a real app, this would fetch from backend using user.id
             setLearningData({
                 enrolledCourses: mockDashboardData.enrolledCourses,
-                activePath: mockDashboardData.activePath,
                 learningStreak: mockDashboardData.learningStreak,
                 achievements: mockDashboardData.achievements,
-                certificates: mockDashboardData.certificates,
                 weeklyGoal: mockDashboardData.weeklyGoal,
                 interviewStats: mockInterviewData.stats,
                 interviewSessions: mockInterviewData.upcomingSessions,

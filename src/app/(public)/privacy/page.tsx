@@ -86,27 +86,27 @@ export default function PrivacyPolicyPage() {
 
   return (
     <>
-      <div className="bg-slate-50/50 pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-slate-200/60">
+      <div className="bg-muted/20 pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-border">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <p className="text-[13px] font-bold text-indigo-500 uppercase tracking-widest mb-3">
               Legal
             </p>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight mb-6">
+            <h1 className="text-4xl sm:text-5xl font-black text-foreground tracking-tight mb-6">
               Privacy Policy
             </h1>
-            <p className="text-lg text-slate-500 font-medium">
+            <p className="text-lg text-muted-foreground font-medium">
               Last Updated: {lastUpdated}
             </p>
           </FadeIn>
         </div>
       </div>
 
-      <SectionWrapper className="py-16 lg:py-24 bg-white">
+      <SectionWrapper className="py-16 lg:py-24 bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="prose prose-lg prose-slate max-w-none">
+          <div className="prose prose-lg prose-slate dark:prose-invert max-w-none">
             <FadeIn>
-              <p className="text-lg text-slate-600 leading-relaxed mb-12">
+              <p className="text-lg text-muted-foreground leading-relaxed mb-12">
                 At Gnanadhan, we take your privacy seriously. This Privacy Policy
                 explains how we collect, use, disclose, and safeguard your
                 information when you visit our website or use our educational platform.
@@ -120,11 +120,11 @@ export default function PrivacyPolicyPage() {
                 <FadeIn key={section.id} delay={index * 0.05}>
                   <h2
                     id={section.id}
-                    className="text-2xl font-bold text-slate-900 mb-4 scroll-mt-32"
+                    className="text-2xl font-bold text-foreground mb-4 scroll-mt-32"
                   >
                     {section.title}
                   </h2>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="text-muted-foreground leading-relaxed">
                     {section.content}
                   </p>
                 </FadeIn>

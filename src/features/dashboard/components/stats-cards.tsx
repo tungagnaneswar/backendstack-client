@@ -51,7 +51,7 @@ export function StatsCards() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: i * 0.08 }}
-          className="group relative rounded-[2rem] border border-border bg-card p-6 shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-black/40 hover:-translate-y-1 hover:border-primary/40 transition-all duration-500 overflow-hidden"
+          className="group relative rounded-[2rem] border border-border bg-card p-6 shadow-lg shadow-primary/15 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-1 hover:border-primary/40 transition-all duration-500 overflow-hidden"
         >
           {/* Subtle hover background highlight */}
           <div className={`absolute inset-0 bg-gradient-to-br ${stat.gradient} opacity-0 group-hover:opacity-[0.05] transition-opacity duration-500`} />

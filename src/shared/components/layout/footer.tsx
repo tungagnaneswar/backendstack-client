@@ -12,7 +12,6 @@ const footerLinks = {
     { href: "/courses", label: "Courses" },
     { href: "/interview-prep", label: "Interview Prep" },
     { href: "/articles", label: "Articles" },
-    { href: "/ai-tools", label: "AI Tools" },
   ],
   Community: [
     { href: "/support", label: "Support Gnanadhan ❤️" },
@@ -20,6 +19,7 @@ const footerLinks = {
   ],
   Company: [
     { href: "/about", label: "About" },
+    { href: "/jobs", label: "Jobs & Careers" },
     { href: "/contact", label: "Contact" },
     { href: "/security", label: "Security" },
   ],
@@ -47,11 +47,11 @@ export function Footer() {
             {/* Brand Column */}
             <div className="col-span-2 md:col-span-3 lg:col-span-2 pr-0 lg:pr-12">
               <Link href="/" className="flex items-center gap-4 mb-6 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg w-fit">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-xl shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 ease-out">
-                  <span className="text-white font-black text-2xl tracking-tighter">G</span>
+                <div className="w-12 h-12 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center shadow-sm group-hover:scale-105 transition-all duration-300">
+                  <span className="font-black text-2xl tracking-tighter">G</span>
                 </div>
-                <span className="font-extrabold text-[26px] tracking-tight text-foreground">
-                  Gnanadhan
+                <span className="font-extrabold text-[24px] tracking-tight text-foreground">
+                  Gnana<span className="text-primary">dhan</span>
                 </span>
               </Link>
               <p className="text-[16px] text-muted-foreground leading-relaxed max-w-[320px] mb-8 font-medium">
