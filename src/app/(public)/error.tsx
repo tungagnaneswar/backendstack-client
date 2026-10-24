@@ -1,24 +1,26 @@
 "use client";
 
 import { useEffect } from "react";
-import { UnderDevelopmentPage } from "@/shared/components/error";
+import { ErrorPage } from "@/shared/components/error";
 
 export default function PublicError({
-    error,
-    reset,
+  error,
+  reset,
 }: {
-    error: Error & { digest?: string };
-    reset: () => void;
+  error: Error & { digest?: string };
+  reset: () => void;
 }) {
-    useEffect(() => {
-        console.error("Public page error:", error);
-    }, [error]);
+  useEffect(() => {
+    console.error("Public page error:", error);
+  }, [error]);
 
-    return (
-        <UnderDevelopmentPage
-            featureName="Page Error"
-            subtitle="Something went wrong while loading this page. Please try again or return to the home page."
-            showBackButton={true}
-        />
-    );
+  return (
+    <ErrorPage
+      title="Page Loading Error"
+      subtitle="Something went wrong while loading this page. Please try refreshing or return to the homepage."
+      error={error}
+      reset={reset}
+      showBackButton={true}
+    />
+  );
 }

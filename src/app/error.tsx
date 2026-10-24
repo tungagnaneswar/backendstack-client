@@ -1,24 +1,26 @@
 "use client";
 
 import { useEffect } from "react";
-import { UnderDevelopmentPage } from "@/shared/components/error";
+import { ErrorPage } from "@/shared/components/error";
 
 export default function RootError({
-    error,
-    reset,
+  error,
+  reset,
 }: {
-    error: Error & { digest?: string };
-    reset: () => void;
+  error: Error & { digest?: string };
+  reset: () => void;
 }) {
-    useEffect(() => {
-        console.error("Application error:", error);
-    }, [error]);
+  useEffect(() => {
+    console.error("Application error:", error);
+  }, [error]);
 
-    return (
-        <UnderDevelopmentPage
-            featureName="Feature Temporarily Unavailable"
-            subtitle="We&apos;re experiencing technical difficulties. Our team has been notified and is working to resolve this issue. Please try again in a few moments."
-            showBackButton={true}
-        />
-    );
+  return (
+    <ErrorPage
+      title="Application Error"
+      subtitle="We encountered an unexpected issue while loading this page. You can try refreshing or returning to the homepage."
+      error={error}
+      reset={reset}
+      showBackButton={true}
+    />
+  );
 }
