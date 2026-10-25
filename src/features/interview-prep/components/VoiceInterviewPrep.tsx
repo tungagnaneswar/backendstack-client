@@ -443,7 +443,7 @@ export function VoiceInterviewPrep() {
           <div className="lg:col-span-8 space-y-6">
             
             {/* Myth AI Interviewer Prompt Card */}
-            <div className="bg-card rounded-2xl border border-border p-6 shadow-sm relative overflow-hidden text-card-foreground">
+            <div className="bg-card rounded-2xl border border-border p-6 shadow-sm relative z-30 text-card-foreground">
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white shadow-md shadow-primary/25 relative">
@@ -479,7 +479,11 @@ export function VoiceInterviewPrep() {
                   {/* Voice Settings Popover Trigger */}
                   <button
                     onClick={() => setShowVoiceSettings(!showVoiceSettings)}
-                    className="p-2.5 rounded-xl border border-border bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                    className={`p-2.5 rounded-xl border transition-colors ${
+                      showVoiceSettings
+                        ? "bg-primary/15 border-primary text-primary shadow-xs"
+                        : "border-border bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted"
+                    }`}
                     title="Customize Myth AI's voice persona"
                   >
                     <Settings2 className="w-4 h-4" />
@@ -513,9 +517,9 @@ export function VoiceInterviewPrep() {
                         initial={{ opacity: 0, y: 8, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                        className="absolute right-0 top-full mt-2 w-80 bg-popover rounded-2xl border border-border shadow-2xl p-4 z-50 text-left"
+                        className="absolute right-0 top-full mt-2 w-84 max-w-[calc(100vw-2.5rem)] bg-card text-card-foreground rounded-2xl border border-border shadow-2xl shadow-primary/10 p-4.5 z-50 text-left"
                       >
-                        <div className="flex items-center justify-between pb-3 border-b border-border mb-3">
+                        <div className="flex items-center justify-between pb-3 border-b border-border mb-3.5">
                           <span className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
                             <SlidersHorizontal className="w-3.5 h-3.5 text-primary" /> Myth AI Voice Persona
                           </span>
@@ -534,7 +538,7 @@ export function VoiceInterviewPrep() {
                               onClick={() => setFriendlyTone(true)}
                               className={`p-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 border transition-all ${
                                 friendlyTone
-                                  ? "bg-primary/15 text-primary border-primary"
+                                  ? "bg-primary/15 text-primary border-primary shadow-2xs"
                                   : "bg-muted/30 border-border text-muted-foreground hover:bg-muted"
                               }`}
                             >
@@ -544,7 +548,7 @@ export function VoiceInterviewPrep() {
                               onClick={() => setFriendlyTone(false)}
                               className={`p-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 border transition-all ${
                                 !friendlyTone
-                                  ? "bg-primary/15 text-primary border-primary"
+                                  ? "bg-primary/15 text-primary border-primary shadow-2xs"
                                   : "bg-muted/30 border-border text-muted-foreground hover:bg-muted"
                               }`}
                             >
@@ -555,14 +559,14 @@ export function VoiceInterviewPrep() {
 
                         {/* Available Voice Dropdown */}
                         {availableVoices.length > 0 && (
-                          <div className="mb-3">
+                          <div className="mb-3.5">
                             <label className="text-xs font-semibold text-muted-foreground block mb-1.5">
                               Voice Engine
                             </label>
                             <select
                               value={selectedVoiceName}
                               onChange={(e) => setSelectedVoiceName(e.target.value)}
-                              className="w-full bg-muted/40 border border-border rounded-xl px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary truncate"
+                              className="w-full bg-background border border-border rounded-xl px-3 py-2 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary truncate cursor-pointer shadow-2xs"
                             >
                               {availableVoices.map((v) => {
                                 const isNatural = /natural|neural|google|jenny|aria|zira/i.test(v.name);
@@ -576,9 +580,10 @@ export function VoiceInterviewPrep() {
                           </div>
                         )}
 
-                        <p className="text-[11px] text-muted-foreground leading-snug">
-                          Tip: Myth AI automatically selects your browser's most natural, warm human voice for an encouraging interview environment.
-                        </p>
+                        <div className="p-3 rounded-xl bg-primary/5 border border-primary/15 text-[11px] text-muted-foreground leading-relaxed flex items-start gap-2">
+                          <Sparkles className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                          <span>Myth AI automatically selects your browser's most natural, warm human voice for an encouraging interview environment.</span>
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
