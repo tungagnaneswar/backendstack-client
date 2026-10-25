@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { 
   Zap, 
   Target, 
-  Award, 
   BookOpen, 
   Clock, 
   ChevronRight,
@@ -111,7 +110,7 @@ export default function StudentDashboard() {
 
           </div>
 
-          {/* Right Column: Streaks, Goals & Achievements */}
+          {/* Right Column: Streaks & Goals */}
           <div className="lg:col-span-4 space-y-6">
             
             {/* Streak Widget */}
@@ -127,29 +126,6 @@ export default function StudentDashboard() {
                 <div className="flex justify-between items-center mt-3 text-sm font-semibold">
                     <span className="text-muted-foreground">{data.weeklyGoal.completedHours}h completed</span>
                     <span className="text-foreground">{data.weeklyGoal.targetHours}h target</span>
-                </div>
-            </div>
-
-            {/* Achievements Snippet */}
-            <div className="bg-card rounded-2xl border border-border shadow-xs p-6 text-card-foreground">
-                <div className="flex items-center justify-between mb-5">
-                    <div className="flex items-center gap-2">
-                        <Award className="w-5 h-5 text-amber-500" />
-                        <h3 className="font-bold text-foreground">Recent Badges</h3>
-                    </div>
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                    {data.achievements.slice(0, 3).map(badge => {
-                        const BadgeIcon = (Icons[badge.icon as keyof typeof Icons] as React.ElementType) || Award;
-                        return (
-                            <div key={badge.id} className="w-12 h-12 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-center text-primary" title={badge.title}>
-                                <BadgeIcon className="w-5 h-5" />
-                            </div>
-                        )
-                    })}
-                    <Link href="/profile" className="w-12 h-12 bg-muted/40 border border-border border-dashed rounded-xl flex items-center justify-center text-muted-foreground font-bold text-xs cursor-pointer hover:bg-muted transition-colors">
-                        +{data.achievements.length > 3 ? data.achievements.length - 3 : 'More'}
-                    </Link>
                 </div>
             </div>
 

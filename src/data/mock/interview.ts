@@ -53,7 +53,7 @@ export const mockInterviewData = {
     upcomingSessions: [
         {
             id: "us-1",
-            title: "Mock Interview with Jnani AI",
+            title: "Mock Interview with Myth AI",
             topic: "Advanced DSA",
             scheduledFor: "Today, 5:00 PM"
         }

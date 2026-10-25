@@ -11,6 +11,7 @@ const footerLinks = {
   Learn: [
     { href: "/courses", label: "Courses" },
     { href: "/interview-prep", label: "Interview Prep" },
+    { href: "/interview-prep/voice", label: "Voice AI Interview Prep" },
     { href: "/articles", label: "Articles" },
   ],
   Community: [

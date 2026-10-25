@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/shared/ui/sheet";
-import { Menu, ChevronRight, GraduationCap, FileText, LogOut, User, ChevronDown, X, Newspaper, LayoutDashboard, Sun, Moon } from "lucide-react";
+import { Menu, ChevronRight, GraduationCap, FileText, LogOut, User, ChevronDown, X, Newspaper, LayoutDashboard, Sun, Moon, Mic } from "lucide-react";
 import { useAuth } from "@/shared/context/AuthContext";
 import { useTheme } from "@/shared/context/ThemeContext";
 
@@ -31,16 +31,39 @@ interface NavLink {
   }[];
 }
 
+const interviewSubLinks = [
+  {
+    href: "/interview-prep",
+    label: "Interview Prep",
+    icon: FileText,
+    description: "Curated questions and answer bank for tech interviews",
+  },
+  {
+    href: "/interview-prep/voice",
+    label: "Voice AI Interview Prep",
+    icon: Mic,
+    description: "Interactive mock interviews with real-time Myth AI voice feedback",
+  },
+];
+
 const publicNavLinks: NavLink[] = [
   { href: "/courses", label: "Courses", icon: GraduationCap },
-  { href: "/interview-prep", label: "Interview Prep", icon: FileText },
+  {
+    label: "Interview Prep",
+    icon: FileText,
+    subLinks: interviewSubLinks,
+  },
   { href: "/articles", label: "Articles", icon: Newspaper },
 ];
 
 const authNavLinks: NavLink[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/courses", label: "Courses", icon: GraduationCap },
-  { href: "/interview-prep", label: "Interview Prep", icon: FileText },
+  {
+    label: "Interview Prep",
+    icon: FileText,
+    subLinks: interviewSubLinks,
+  },
   { href: "/articles", label: "Articles", icon: Newspaper },
 ];
 
@@ -124,7 +147,10 @@ export function Navbar() {
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => {
-              const isActive = link.href ? pathname === link.href : false;
+              const isChildActive = link.subLinks
+                ? link.subLinks.some((sub) => pathname === sub.href)
+                : false;
+              const isActive = link.href ? pathname === link.href : isChildActive;
               const Icon = link.icon;
               const badge = link.badge;
 
@@ -132,32 +158,55 @@ export function Navbar() {
                 return (
                   <div key={link.label} className="relative group">
                     <button
-                      className={`px-3.5 py-2 text-[15px] font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 text-foreground/70 hover:text-primary hover:bg-primary/10`}
+                      className={`px-3.5 py-2 text-[15px] font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 ${
+                        isActive
+                          ? "text-primary bg-primary/10"
+                          : "text-foreground/70 hover:text-primary hover:bg-primary/10"
+                      }`}
                     >
                       {Icon && <Icon className="w-4 h-4" />}
                       {link.label}
                       <ChevronDown className="w-3.5 h-3.5 ml-0.5 group-hover:rotate-180 transition-transform duration-200" />
                     </button>
 
-                    <div className="absolute top-full left-0 mt-1 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0">
+                    <div className="absolute top-full left-0 mt-1 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0">
                       <div className="bg-popover rounded-2xl border border-border shadow-xl shadow-primary/20 p-2 overflow-hidden">
                         {link.subLinks.map((sub) => {
                           const SubIcon = sub.icon;
+                          const isSubActive = pathname === sub.href;
                           return (
                             <Link
                               key={sub.href}
                               href={sub.href}
-                              className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-primary/10 transition-colors"
+                              className={`flex items-start gap-3 p-2.5 rounded-xl transition-colors ${
+                                isSubActive
+                                  ? "bg-primary/15 text-primary"
+                                  : "hover:bg-primary/10 text-foreground"
+                              }`}
                             >
                               {SubIcon && (
-                                <div className="mt-0.5 p-1.5 bg-primary/15 text-primary rounded-lg">
+                                <div
+                                  className={`mt-0.5 p-1.5 rounded-lg shrink-0 ${
+                                    isSubActive
+                                      ? "bg-primary text-primary-foreground"
+                                      : "bg-primary/15 text-primary"
+                                  }`}
+                                >
                                   <SubIcon className="w-4 h-4" />
                                 </div>
                               )}
                               <div>
-                                <div className="text-[14px] font-medium text-foreground">{sub.label}</div>
+                                <div
+                                  className={`text-[14px] font-semibold leading-snug ${
+                                    isSubActive ? "text-primary" : "text-foreground"
+                                  }`}
+                                >
+                                  {sub.label}
+                                </div>
                                 {sub.description && (
-                                  <div className="text-[12px] text-muted-foreground mt-0.5 leading-tight">{sub.description}</div>
+                                  <div className="text-[12px] text-muted-foreground mt-0.5 leading-snug">
+                                    {sub.description}
+                                  </div>
                                 )}
                               </div>
                             </Link>
