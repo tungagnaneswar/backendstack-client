@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/shared/ui/sheet";
-import { Menu, ChevronRight, GraduationCap, FileText, LogOut, User, ChevronDown, X, Newspaper, LayoutDashboard, Sun, Moon, Mic } from "lucide-react";
+import { Menu, ChevronRight, GraduationCap, FileText, LogOut, User, ChevronDown, X, Newspaper, LayoutDashboard, Sun, Moon, Mic, Compass } from "lucide-react";
 import { useAuth } from "@/shared/context/AuthContext";
 import { useTheme } from "@/shared/context/ThemeContext";
 
@@ -54,6 +54,7 @@ const publicNavLinks: NavLink[] = [
     subLinks: interviewSubLinks,
   },
   { href: "/articles", label: "Articles", icon: Newspaper },
+  { href: "/resources", label: "Resources", icon: Compass },
 ];
 
 const authNavLinks: NavLink[] = [
@@ -65,6 +66,7 @@ const authNavLinks: NavLink[] = [
     subLinks: interviewSubLinks,
   },
   { href: "/articles", label: "Articles", icon: Newspaper },
+  { href: "/resources", label: "Resources", icon: Compass },
 ];
 
 /** Theme toggle button — used in both desktop and mobile nav */

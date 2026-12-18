@@ -13,6 +13,7 @@ const footerLinks = {
     { href: "/interview-prep", label: "Interview Prep" },
     { href: "/interview-prep/voice", label: "Voice AI Interview Prep" },
     { href: "/articles", label: "Articles" },
+    { href: "/resources", label: "Resources" },
   ],
   Community: [
     { href: "/support", label: "Support Gnanadhan ❤️" },
