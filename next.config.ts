@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
   // Optimize bundle size
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion", "shadcn-ui"],
+    agentUpgrade: "security",
   },
   async rewrites() {
     let apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
