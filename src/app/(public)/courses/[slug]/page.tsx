@@ -1,33 +1,28 @@
+import { siteUrl } from "@/shared/constants/site";
+import { getCourse } from "@/shared/api/catalog";
 import type { Metadata } from "next";
 import { CourseOverviewPage } from "@/features/courses/pages/CourseOverviewPage";
-import { getCourseBySlug, getCourses } from "@/data/content/courses/course-catalog";
 
 type Props = {
     params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-    return getCourses().map((course) => ({ slug: course.slug }));
-}
-
 export async function generateMetadata({
     params,
 }: Props): Promise<Metadata> {
     const { slug } = await params;
-    const course = getCourseBySlug(slug);
-
-    if (!course) {
-        return { title: "Course Not Found | Gnanadhan" };
-    }
+    const course = await getCourse(slug);
 
     return {
-        title: `${course.title} | Gnanadhan Learn`,
+        title: `${course.title}`,
+        alternates: { canonical: siteUrl("/courses/" + slug) },
+        robots: { index: course.lessons.length > 0 },
         description: course.description,
         openGraph: {
             title: course.title,
             description: course.description,
             type: "website",
-            url: `https://gnanadhan.com/courses/${slug}`,
+            url: siteUrl(`/courses/${slug}`),
         },
         twitter: {
             card: "summary_large_image",
@@ -39,5 +34,5 @@ export async function generateMetadata({
 
 export default async function Page({ params }: Props) {
     const { slug } = await params;
-    return <CourseOverviewPage course={slug} />;
+    return <CourseOverviewPage track={await getCourse(slug)} />;
 }

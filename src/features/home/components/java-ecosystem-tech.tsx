@@ -3,12 +3,6 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  SectionWrapper, 
-  StaggerContainer, 
-  StaggerItem 
-} from "@/shared/ui/motion-wrapper";
-import { SectionHeader } from "@/shared/ui/section-header";
 import {
   Server,
   Database,
@@ -24,12 +18,9 @@ import {
   ArrowRight,
   Search,
   Workflow,
-  Sparkles,
   GitBranch,
   Gauge,
   Box,
-  FileCode,
-  CheckCheck
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -87,8 +78,8 @@ const SUPPORTIVE_TECHNOLOGIES: SupportiveTech[] = [
     hikari:
       maximum-pool-size: 20
       connection-timeout: 20000`,
-    courseLink: "/courses/system-design",
-    courseLabel: "Master in System Design",
+    courseLink: "/courses/system-design/message-queues-and-microservices",
+    courseLabel: "Message queues and microservices",
   },
   {
     id: "spring-security",
@@ -118,8 +109,8 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()))
         .build();
 }`,
-    courseLink: "/courses/java",
-    courseLabel: "Enterprise Security in Java",
+    courseLink: "/courses/java/interface-vs-abstract-class",
+    courseLabel: "Java interfaces and abstract classes",
   },
   {
     id: "quarkus",
@@ -148,8 +139,8 @@ public class OrderResource {
         return Order.listAll();
     }
 }`,
-    courseLink: "/courses/devops",
-    courseLabel: "Cloud-Native Java Track",
+    courseLink: "/courses/system-design/scaling-and-load-balancing",
+    courseLabel: "Scaling and load balancing",
   },
 
   // 2. Persistence & Caching
@@ -176,8 +167,8 @@ config.setJdbcUrl("jdbc:postgresql://db:5432/orders");
 config.setMaximumPoolSize(25);
 config.setLeakDetectionThreshold(5000);
 HikariDataSource ds = new HikariDataSource(config);`,
-    courseLink: "/courses/databases",
-    courseLabel: "Database Engineering Track",
+    courseLink: "/courses/databases/database-architecture-optimization",
+    courseLabel: "Database architecture and optimization",
   },
   {
     id: "hibernate-jpa",
@@ -209,8 +200,8 @@ public class Account {
     @Column(nullable = false)
     private BigDecimal balance;
 }`,
-    courseLink: "/courses/databases",
-    courseLabel: "Advanced JPA & ORM",
+    courseLink: "/courses/databases/intermediate-sql-joins-aggregations",
+    courseLabel: "SQL joins and aggregations",
   },
   {
     id: "redis-redisson",
@@ -238,8 +229,8 @@ if (lock.tryLock(5, 30, TimeUnit.SECONDS)) {
         lock.unlock();
     }
 }`,
-    courseLink: "/courses/system-design",
-    courseLabel: "Distributed Caching in System Design",
+    courseLink: "/courses/system-design/databases-and-caching",
+    courseLabel: "Databases and caching",
   },
 
   // 3. Streaming & Concurrency
@@ -270,8 +261,8 @@ public void onOrderEvent(@Payload OrderEvent event, Acknowledgment ack) {
     fulfillmentService.process(event);
     ack.acknowledge();
 }`,
-    courseLink: "/courses/system-design",
-    courseLabel: "Event-Driven Architecture Guide",
+    courseLink: "/courses/system-design/message-queues-and-microservices",
+    courseLabel: "Message queues and microservices",
   },
   {
     id: "project-loom",
@@ -297,8 +288,8 @@ try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
         executor.submit(() -> remoteService.fetchStatus(i));
     });
 } // Automatically joins and completes cleanly`,
-    courseLink: "/articles",
-    courseLabel: "Virtual Threads Architectural Guide",
+    courseLink: "/courses/java/multithreading-in-java",
+    courseLabel: "Multithreading in Java",
   },
   {
     id: "netty",
@@ -324,8 +315,8 @@ ServerBootstrap b = new ServerBootstrap();
 b.group(bossGroup, workerGroup)
  .channel(NioServerSocketChannel.class)
  .childHandler(new HttpChannelInitializer());`,
-    courseLink: "/courses/system-design",
-    courseLabel: "High-Throughput Networking",
+    courseLink: "/courses/system-design/scaling-and-load-balancing",
+    courseLabel: "Scaling and load balancing",
   },
 
   // 4. Testing & Tooling
@@ -358,8 +349,8 @@ class OrderRepositoryIT {
     @Test
     void verifiesRealPostgresBehavior() { ... }
 }`,
-    courseLink: "/courses/java",
-    courseLabel: "Production Integration Testing",
+    courseLink: "/courses/java/exception-handling-in-java",
+    courseLabel: "Exception handling",
   },
   {
     id: "junit-assertj",
@@ -386,8 +377,8 @@ void shouldAcceptLegitimateStatuses(String status) {
     assertThat(result.isValid()).isTrue();
     assertThat(result.getErrors()).isEmpty();
 }`,
-    courseLink: "/courses/java",
-    courseLabel: "Core Java Testing Patterns",
+    courseLink: "/courses/java/class-vs-object",
+    courseLabel: "Classes and objects",
   },
   {
     id: "jmh",
@@ -414,8 +405,8 @@ public void benchmarkPatternMatching(Blackhole bh) {
     String label = formatter.format(sampleTransaction);
     bh.consume(label);
 }`,
-    courseLink: "/articles",
-    courseLabel: "Read Benchmarking Guide",
+    courseLink: "/courses/java/how-java-works-internally",
+    courseLabel: "How Java works internally",
   },
 
   // 5. Runtimes & Cloud
@@ -446,7 +437,7 @@ public String route(Transaction tx) {
     };
 }`,
     courseLink: "/courses/java",
-    courseLabel: "Java 21 Foundations Course",
+    courseLabel: "Java programming",
   },
   {
     id: "hotspot-zgc",
@@ -473,8 +464,8 @@ java -XX:+UseZGC \\
      -Xms8g -Xmx8g \\
      -XX:+UseStringDeduplication \\
      -jar service.jar`,
-    courseLink: "/articles",
-    courseLabel: "JVM & Low-Pause GC Deep Dive",
+    courseLink: "/courses/java/jvm-vs-jre-vs-jdk",
+    courseLabel: "JVM, JRE and JDK",
   },
   {
     id: "graalvm-native",
@@ -499,8 +490,8 @@ java -XX:+UseZGC \\
 
 # Resulting binary: target/payment-service (38MB)
 # Cold start latency: 0.024s | RSS: 32MB`,
-    courseLink: "/courses/devops",
-    courseLabel: "GraalVM on Kubernetes",
+    courseLink: "/courses/java/how-java-works-internally",
+    courseLabel: "How Java works internally",
   },
   {
     id: "maven-gradle",
@@ -531,8 +522,8 @@ java -XX:+UseZGC \\
         </dependency>
     </dependencies>
 </dependencyManagement>`,
-    courseLink: "/courses/devops",
-    courseLabel: "DevOps & Build Pipelines",
+    courseLink: "/courses/java/jvm-vs-jre-vs-jdk",
+    courseLabel: "JVM, JRE and JDK",
   },
 ];
 
@@ -582,19 +573,15 @@ export function JavaEcosystemTechSection() {
   };
 
   return (
-    <SectionWrapper className="section-padding bg-background border-t border-border relative">
-      <div className="container-page max-w-7xl mx-auto">
-        <SectionHeader
-          badge="Production Infrastructure"
-          title="Supportive Technologies under the"
-          gradientText="Java Ecosystem"
-          subtitle="Real enterprise systems are never built in isolation. Master the verified frameworks, data stores, event brokers, and runtimes that power production Java."
-        />
+    <section className="border-t py-16 lg:py-20" aria-labelledby="reference">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <h2 id="reference" className="text-3xl font-bold tracking-tight sm:text-4xl">Java ecosystem</h2>
+        <p className="mb-8 mt-3 text-muted-foreground">Explore the frameworks, databases and messaging tools behind Java services.</p>
 
         {/* Filter Controls: Category Tabs & Search Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 sm:mb-10">
+        <div className="flex flex-col-reverse items-start gap-4 mb-8">
           {/* Category Tabs */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-muted/60 border border-border w-full md:w-auto overflow-x-auto no-scrollbar">
+          <div className="flex flex-wrap items-center gap-2">
             {CATEGORIES.map((category) => {
               const count =
                 category === "All"
@@ -605,10 +592,10 @@ export function JavaEcosystemTechSection() {
               return (
                 <button
                   key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${
+                  aria-pressed={isSelected} onClick={() => setSelectedCategory(category)}
+                  className={`px-3 py-2 rounded-lg border text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${
                     isSelected
-                      ? "bg-card text-foreground shadow-xs border border-border font-bold"
+                      ? "bg-primary text-primary-foreground border-transparent"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted/80"
                   }`}
                 >
@@ -616,7 +603,7 @@ export function JavaEcosystemTechSection() {
                   <span
                     className={`text-[10px] px-1.5 py-0.2 rounded-md ${
                       isSelected
-                        ? "bg-primary/10 text-primary font-bold"
+                        ? "bg-white/15 text-inherit"
                         : "bg-muted text-muted-foreground"
                     }`}
                   >
@@ -628,14 +615,14 @@ export function JavaEcosystemTechSection() {
           </div>
 
           {/* Quick Search Input */}
-          <div className="relative w-full md:w-72 shrink-0">
+          <div className="relative w-full sm:max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
-            <input
+            <input aria-label="Search Java technologies"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search tech, e.g. Loom, Kafka, ZGC..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-card border border-border placeholder:text-muted-foreground/70 focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-foreground"
+              className="w-full pl-9 pr-14 py-3 text-sm rounded-xl bg-card border border-border placeholder:text-muted-foreground/70 focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-foreground"
             />
             {searchQuery && (
               <button
@@ -649,20 +636,17 @@ export function JavaEcosystemTechSection() {
         </div>
 
         {/* Supportive Technologies Cards Grid */}
-        <StaggerContainer
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          staggerDelay={0.05}
-        >
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filteredTech.map((tech) => {
             const isSnippetOpen = expandedSnippetId === tech.id;
             const isCopied = copiedId === tech.id;
 
             return (
-              <StaggerItem key={tech.id} className="h-full">
+              <article key={tech.id} className="min-w-0">
                 <div className="group rounded-2xl bg-card border border-border hover:border-primary/40 hover:shadow-md transition-all duration-300 p-6 flex flex-col justify-between h-full relative">
                   <div>
                     {/* Header: Icon, Tech Name & Spec Badge */}
-                    <div className="flex items-start justify-between gap-3 mb-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                       <div className="flex items-center gap-3">
                         <div
                           className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border ${tech.iconBg}`}
@@ -687,7 +671,7 @@ export function JavaEcosystemTechSection() {
                     </div>
 
                     {/* Architectural Description */}
-                    <p className="text-xs text-muted-foreground leading-relaxed mb-5 font-normal">
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-5 font-normal">
                       {tech.description}
                     </p>
 
@@ -696,7 +680,7 @@ export function JavaEcosystemTechSection() {
                       {tech.keyFeatures.map((feature, idx) => (
                         <div
                           key={idx}
-                          className="flex items-start gap-2 text-[11px] text-foreground/90 font-medium"
+                          className="flex items-start gap-2 text-[13px] text-foreground"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
                           <span>{feature}</span>
@@ -709,13 +693,14 @@ export function JavaEcosystemTechSection() {
                     {/* Snippet Toggle Button */}
                     <div className="pt-2 mb-3">
                       <button
+                        aria-expanded={isSnippetOpen}
                         onClick={() => toggleSnippet(tech.id)}
-                        className="inline-flex items-center justify-between w-full px-3 py-1.5 rounded-lg bg-muted/60 hover:bg-muted text-[11px] font-semibold text-muted-foreground hover:text-foreground border border-border transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-between w-full px-3 py-2.5 rounded-lg bg-muted/60 hover:bg-muted text-sm font-semibold text-muted-foreground hover:text-foreground border border-border transition-colors cursor-pointer"
                       >
                         <span className="flex items-center gap-1.5">
                           <Terminal className="w-3.5 h-3.5 text-primary" />
                           <span>
-                            {isSnippetOpen ? "Hide Config Snippet" : "Inspect Code / Config"}
+                            {isSnippetOpen ? "Hide example" : "View example"}
                           </span>
                         </span>
                         <span className="text-[10px] text-muted-foreground uppercase font-mono">
@@ -739,7 +724,7 @@ export function JavaEcosystemTechSection() {
                                 <button
                                   onClick={() => handleCopyCode(tech.id, tech.snippetCode)}
                                   className="inline-flex items-center gap-1 hover:text-white transition-colors cursor-pointer"
-                                  title="Copy snippet"
+                                  title="Copy snippet" aria-label={"Copy " + tech.name + " example"}
                                 >
                                   {isCopied ? (
                                     <>
@@ -764,11 +749,11 @@ export function JavaEcosystemTechSection() {
                     </div>
 
                     {/* Footer Course / Article Bridge Link */}
-                    <div className="pt-2 border-t border-border/50 flex items-center justify-between">
+                    <div className="pt-3 border-t flex flex-col items-start gap-1">
                       <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                        Curriculum Bridge
+                        Related lesson
                       </span>
-                      <Link
+                      <Link prefetch={false}
                         href={tech.courseLink}
                         className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-primary/80 transition-colors group/link"
                       >
@@ -778,15 +763,15 @@ export function JavaEcosystemTechSection() {
                     </div>
                   </div>
                 </div>
-              </StaggerItem>
+              </article>
             );
           })}
-        </StaggerContainer>
+        </div>
 
         {filteredTech.length === 0 && (
           <div className="text-center py-12 border border-dashed border-border rounded-2xl bg-card">
             <p className="text-sm font-semibold text-foreground mb-1">
-              No matching supportive technologies found
+              No tools match your search
             </p>
             <p className="text-xs text-muted-foreground mb-4">
               Try adjusting your search query or reset the category filter.
@@ -811,10 +796,10 @@ export function JavaEcosystemTechSection() {
               <span>Production Topology</span>
             </div>
             <h4 className="text-lg font-bold text-foreground">
-              How Supportive Technologies Connect in Enterprise Java
+              How the pieces fit together
             </h4>
             <p className="text-xs text-muted-foreground leading-relaxed mt-1">
-              Every layer in Gnanadhan's curriculum is mapped to this exact production topology — from client ingress to the HotSpot JVM execution engine.
+              A typical service authenticates a request, runs the application logic and reads or writes data. The exact tools depend on the project.
             </p>
           </div>
 
@@ -877,6 +862,6 @@ export function JavaEcosystemTechSection() {
           </div>
         </div>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }

@@ -1,30 +1,35 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 
-/**
- * Track page reading progress and scroll-to-top visibility.
- */
+function scrollToTop() {
+  window.scrollTo({ top: 0 });
+}
+
 export function useReadingProgress() {
   const [progress, setProgress] = useState(0);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
-  const handleScroll = useCallback(() => {
-    const scrollY = window.scrollY;
-    const docHeight =
-      document.documentElement.scrollHeight - window.innerHeight;
-    setProgress(Math.min((scrollY / docHeight) * 100, 100));
-    setShowScrollTop(scrollY > 500);
-  }, []);
-
   useEffect(() => {
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
-
-  const scrollToTop = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = height > 0 ? Math.round(window.scrollY / height * 100) : 0;
+      setProgress(Math.max(0, Math.min(100, percent)));
+      setShowScrollTop(window.scrollY > 500);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, []);
-
   return { progress, showScrollTop, scrollToTop };
 }

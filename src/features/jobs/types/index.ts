@@ -14,7 +14,7 @@ export interface CuratedJob {
     batch?: string;
     source: 'LinkedIn' | 'Twitter/X' | 'Official Career Portal' | 'Wellfound';
     sourceUrl: string;
-    postedAt: string;
+    postedAt?: string;
     deadline?: string;
     tags: string[];
     description: string;

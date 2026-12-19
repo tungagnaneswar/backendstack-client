@@ -1,20 +1,21 @@
+import { siteUrl } from "@/shared/constants/site";
 import { Metadata } from "next";
 import { SectionWrapper, FadeIn } from "@/shared/ui/motion-wrapper";
 import { CTASection } from "@/features/home/components/cta";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy | Gnanadhan",
-  description: "Learn how Gnanadhan uses cookies to improve your experience.",
+  title: "Cookie Policy",
+  description: "Learn how BackendStack uses cookies to improve your experience.",
   openGraph: {
-    title: "Cookie Policy | Gnanadhan",
-    description: "Learn how Gnanadhan uses cookies to improve your experience.",
-    url: "https://gnanadhan.com/cookies",
-    siteName: "Gnanadhan",
+    title: "Cookie Policy",
+    description: "Learn how BackendStack uses cookies to improve your experience.",
+    url: siteUrl("/cookies"),
+    siteName: "BackendStack",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cookie Policy | Gnanadhan",
-    description: "Learn how Gnanadhan uses cookies to improve your experience.",
+    title: "Cookie Policy",
+    description: "Learn how BackendStack uses cookies to improve your experience.",
   },
 };
 
@@ -25,7 +26,7 @@ export default function CookiePolicyPage() {
     {
       id: "what-are-cookies",
       title: "What Cookies Are",
-      content: "Cookies are small text files that are placed on your computer or mobile device when you visit a website. They are widely used to make websites work more efficiently and provide information to the owners of the site. At Gnanadhan, we use cookies to understand how you interact with our platform and to improve your educational experience.",
+      content: "Cookies are small text files that are placed on your computer or mobile device when you visit a website. They are widely used to make websites work more efficiently and provide information to the owners of the site. At BackendStack, we use cookies to understand how you interact with our platform and to improve your educational experience.",
     },
     {
       id: "essential-cookies",
@@ -50,7 +51,7 @@ export default function CookiePolicyPage() {
     {
       id: "managing-cookies",
       title: "Managing Cookies",
-      content: "Most web browsers allow you to control cookies through their settings preferences. You can configure your browser to accept all cookies, reject all cookies, or notify you when a cookie is sent. However, if you choose to disable essential cookies, you may not be able to fully experience the interactive features of the Gnanadhan platform.",
+      content: "Most web browsers allow you to control cookies through their settings preferences. You can configure your browser to accept all cookies, reject all cookies, or notify you when a cookie is sent. However, if you choose to disable essential cookies, you may not be able to fully experience the interactive features of the BackendStack platform.",
     },
     {
       id: "cookie-retention",
@@ -87,7 +88,7 @@ export default function CookiePolicyPage() {
           <div className="prose prose-lg prose-slate dark:prose-invert max-w-none">
             <FadeIn>
               <p className="text-lg text-muted-foreground leading-relaxed mb-12">
-                This Cookie Policy explains how Gnanadhan uses cookies and similar
+                This Cookie Policy explains how BackendStack uses cookies and similar
                 technologies to recognize you when you visit our website. It explains
                 what these technologies are and why we use them, as well as your rights
                 to control our use of them.

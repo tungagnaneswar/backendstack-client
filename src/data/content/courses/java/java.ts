@@ -1,10 +1,10 @@
 export const javaOverviewLesson = {
   slug: "java",
-  title: "Java Programming – Complete Beginner to Advanced Guide",
+  title: "Java for backend development",
   description:
-    "Learn Java from scratch. Understand what Java is, how it works internally, its syntax, real-world use cases, common mistakes, interview questions, and FAQs — all in simple English.",
+    "Get familiar with Java syntax and the JVM before building a book reservation service.",
   category: "Java Programming",
-  author: "Gnanadhan",
+  author: "BackendStack",
   date: "Apr 25, 2026",
   readTime: "25 min read",
   keywords: [
@@ -23,15 +23,11 @@ export const javaOverviewLesson = {
     {
       id: "introduction",
       title: "Introduction",
-      content: `If you've ever wondered which programming language runs your bank's mobile app, your favourite food delivery app, or even NASA's Mars Rover software — there's a high chance the answer is **Java**.
+      content: `A reader requests the last available copy of a book. The backend needs to check the request, reserve one copy and respond to the reader. What happens when another request arrives at the same moment?
 
-Java has been one of the most popular programming languages in the world for over **25 years**. It consistently ranks in the **top 3** on every major programming index — TIOBE, Stack Overflow, and GitHub.
+This course uses that problem to connect Java fundamentals to backend design. Start with a local program, then learn how to represent requests, share state safely, store reservations and test an HTTP endpoint.
 
-But here's the thing — many students and beginners hear the name "Java" and immediately feel overwhelmed. They think it's complicated, outdated, or only for "serious" programmers.
-
-**That's a myth.** Java is actually one of the most beginner-friendly, well-structured languages you can learn. And once you truly understand it, everything else — Spring Boot, Android development, microservices, cloud computing — becomes much easier.
-
-In this guide, we'll break Java down piece by piece. No jargon. No fluff. Just clear, honest explanations that make you say: *"Finally, I understood."*`,
+Use this overview as a reference. The next lesson runs a small program with JDK 21. The examples build toward a Spring Boot project.`,
     },
     {
       id: "what-is-java",
@@ -40,7 +36,7 @@ In this guide, we'll break Java down piece by piece. No jargon. No fluff. Just c
 
 ### The One-Line Definition
 
-> Java is a programming language that lets you write code once and run it on any device — a computer, a phone, a server, or even a smart TV — without changing a single line.
+> Java bytecode runs on a compatible JVM. Portability also depends on the libraries and operating system services your program needs.
 
 ### Real-World Analogy
 
@@ -178,7 +174,7 @@ int age = 21;                  // Whole numbers
 double salary = 45000.50;     // Decimal numbers
 char grade = 'A';             // Single character
 boolean isStudent = true;     // true or false
-String name = "Gnanadhan";   // Text (technically an object, not primitive)
+String name = "BackendStack";   // Text (technically an object, not primitive)
 
 // Printing variables
 System.out.println("Name: " + name);

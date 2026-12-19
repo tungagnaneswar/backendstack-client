@@ -6,10 +6,11 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  --container-6xl: 80rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, monospace;
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -69,13 +70,13 @@
 }
 
 :root {
-  --background: oklch(0.985 0.005 210);
-  --foreground: oklch(0.18 0.02 220);
+  --background: #f7f9fa;
+  --foreground: #11252d;
   --card: #ffffff;
-  --card-foreground: oklch(0.18 0.02 220);
+  --card-foreground: #11252d;
   --popover: #ffffff;
-  --popover-foreground: oklch(0.18 0.02 220);
-  --primary: oklch(0.48 0.13 175);
+  --popover-foreground: #11252d;
+  --primary: #08735f;
   --primary-foreground: #ffffff;
   --secondary: oklch(0.96 0.015 175);
   --secondary-foreground: oklch(0.25 0.08 175);
@@ -86,22 +87,22 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.91 0.01 220);
   --input: oklch(0.91 0.01 220);
-  --ring: oklch(0.48 0.13 175);
-  --chart-1: oklch(0.48 0.13 175);
+  --ring: #08735f;
+  --chart-1: #08735f;
   --chart-2: oklch(0.65 0.15 150);
   --chart-3: oklch(0.70 0.15 75);
   --chart-4: oklch(0.60 0.15 230);
   --chart-5: oklch(0.65 0.18 30);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.985 0.005 210);
-  --sidebar-foreground: oklch(0.18 0.02 220);
-  --sidebar-primary: oklch(0.48 0.13 175);
+  --radius: 0.625rem;
+  --sidebar: #f7f9fa;
+  --sidebar-foreground: #11252d;
+  --sidebar-primary: #08735f;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: oklch(0.95 0.015 175);
   --sidebar-accent-foreground: oklch(0.25 0.08 175);
   --sidebar-border: oklch(0.91 0.01 220);
-  --sidebar-ring: oklch(0.48 0.13 175);
-  --brand: oklch(0.48 0.13 175);
+  --sidebar-ring: #08735f;
+  --brand: #08735f;
   --brand-foreground: #ffffff;
   --brand-muted: oklch(0.95 0.025 175);
 
@@ -112,73 +113,64 @@
   --snake-color-3: #6366F1;
   --snake-color-4: #D97706;
   /* Green Shadow Tokens (Light) */
-  --tw-shadow-color: rgba(13, 118, 110, 0.15);
-  --shadow-2xs: 0 1px rgba(13, 118, 110, 0.08);
-  --shadow-xs: 0 1px 2px 0 rgba(13, 118, 110, 0.10);
-  --shadow-sm: 0 1px 3px 0 rgba(13, 118, 110, 0.12), 0 1px 2px -1px rgba(13, 118, 110, 0.08);
-  --shadow: 0 1px 3px 0 rgba(13, 118, 110, 0.12), 0 1px 2px -1px rgba(13, 118, 110, 0.08);
-  --shadow-md: 0 4px 6px -1px rgba(13, 118, 110, 0.14), 0 2px 4px -2px rgba(13, 118, 110, 0.09);
-  --shadow-lg: 0 10px 15px -3px rgba(13, 118, 110, 0.16), 0 4px 6px -4px rgba(13, 118, 110, 0.10);
-  --shadow-xl: 0 20px 25px -5px rgba(13, 118, 110, 0.18), 0 8px 10px -6px rgba(13, 118, 110, 0.12);
-  --shadow-2xl: 0 25px 50px -12px rgba(13, 118, 110, 0.25);
-  --shadow-inner: inset 0 2px 4px 0 rgba(13, 118, 110, 0.10);
-  --drop-shadow-xs: 0 1px 1px rgba(13, 118, 110, 0.10);
-  --drop-shadow-sm: 0 1px 2px rgba(13, 118, 110, 0.16);
-  --drop-shadow: 0 1px 2px rgba(13, 118, 110, 0.16), 0 1px 1px rgba(13, 118, 110, 0.10);
-  --drop-shadow-md: 0 3px 3px rgba(13, 118, 110, 0.16);
-  --drop-shadow-lg: 0 4px 4px rgba(13, 118, 110, 0.18);
-  --drop-shadow-xl: 0 9px 7px rgba(13, 118, 110, 0.16);
-  --drop-shadow-2xl: 0 25px 25px rgba(13, 118, 110, 0.22);
+  --card-shadow-hover: 0 16px 32px -8px rgba(8, 32, 42, 0.12);
+  --tw-shadow-color: rgba(8, 32, 42, 0.15);
+  --shadow-2xs: 0 1px rgba(8, 32, 42, 0.08);
+  --shadow-xs: 0 1px 2px 0 rgba(8, 32, 42, 0.10);
+  --shadow-sm: 0 1px 3px 0 rgba(8, 32, 42, 0.12), 0 1px 2px -1px rgba(8, 32, 42, 0.08);
+  --shadow: 0 1px 3px 0 rgba(8, 32, 42, 0.12), 0 1px 2px -1px rgba(8, 32, 42, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(8, 32, 42, 0.14), 0 2px 4px -2px rgba(8, 32, 42, 0.09);
+  --shadow-lg: 0 10px 15px -3px rgba(8, 32, 42, 0.16), 0 4px 6px -4px rgba(8, 32, 42, 0.10);
+  --shadow-xl: 0 20px 25px -5px rgba(8, 32, 42, 0.18), 0 8px 10px -6px rgba(8, 32, 42, 0.12);
+  --shadow-2xl: 0 25px 50px -12px rgba(8, 32, 42, 0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgba(8, 32, 42, 0.10);
+  --drop-shadow-xs: 0 1px 1px rgba(8, 32, 42, 0.10);
+  --drop-shadow-sm: 0 1px 2px rgba(8, 32, 42, 0.16);
+  --drop-shadow: 0 1px 2px rgba(8, 32, 42, 0.16), 0 1px 1px rgba(8, 32, 42, 0.10);
+  --drop-shadow-md: 0 3px 3px rgba(8, 32, 42, 0.16);
+  --drop-shadow-lg: 0 4px 4px rgba(8, 32, 42, 0.18);
+  --drop-shadow-xl: 0 9px 7px rgba(8, 32, 42, 0.16);
+  --drop-shadow-2xl: 0 25px 25px rgba(8, 32, 42, 0.22);
 }
 
 .dark {
-  /* Background: #0B132B deep rich slate-navy */
-  --background: #0B132B;
-  /* Foreground: High contrast white #F8FAFC */
-  --foreground: #F8FAFC;
-  /* Card: #152238 rich slate card level */
-  --card: #152238;
-  --card-foreground: #F8FAFC;
-  /* Popover */
-  --popover: #152238;
-  --popover-foreground: #F8FAFC;
-  /* Primary: vibrant accessible teal #14B8A6 */
-  --primary: #14B8A6;
-  --primary-foreground: #042F2E;
-  /* Secondary: #1E293B */
-  --secondary: #1E293B;
-  --secondary-foreground: #F8FAFC;
-  /* Muted */
-  --muted: #1E293B;
-  --muted-foreground: #94A3B8;
-  /* Accent */
-  --accent: #134E4A;
-  --accent-foreground: #2DD4BF;
-  /* Destructive */
-  --destructive: #EF4444;
-  /* Borders: Stronger #24344D for crisp definition */
-  --border: #24344D;
-  --input: #24344D;
-  --ring: #14B8A6;
+  /* Neutral surfaces, from the page up to floating menus. */
+  --background: #121212;
+  --foreground: #f5f5f5;
+  --card: #1c1c1c;
+  --card-foreground: var(--foreground);
+  --popover: #222222;
+  --popover-foreground: var(--foreground);
+  --primary: #ededed;
+  --primary-foreground: #171717;
+  --secondary: #292929;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: #b3b3b3;
+  --accent: #333333;
+  --accent-foreground: var(--foreground);
+  --destructive: #ef4444;
+  --border: #363636;
+  --input: #494949;
+  --ring: #bdbdbd;
+
   /* Charts */
-  --chart-1: #14B8A6;
+  --chart-1: #49d6b8;
   --chart-2: #38BDF8;
   --chart-3: #F59E0B;
   --chart-4: #818CF8;
   --chart-5: #F43F5E;
-  /* Sidebar */
-  --sidebar: #0B132B;
-  --sidebar-foreground: #F8FAFC;
-  --sidebar-primary: #14B8A6;
-  --sidebar-primary-foreground: #042F2E;
-  --sidebar-accent: #152238;
-  --sidebar-accent-foreground: #F8FAFC;
-  --sidebar-border: #24344D;
-  --sidebar-ring: #14B8A6;
-  /* Brand */
-  --brand: #14B8A6;
-  --brand-foreground: #042F2E;
-  --brand-muted: #134E4A;
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --brand: var(--primary);
+  --brand-foreground: var(--primary-foreground);
+  --brand-muted: var(--muted);
 
   /* RGB Snake Border application tokens (Dark) */
   --snake-color-head: #5EEAD4;
@@ -187,26 +179,26 @@
   --snake-color-3: #818CF8;
   --snake-color-4: #F59E0B;
 
-  /* Green Shadow Tokens (Dark) */
-  --tw-shadow-color: rgba(20, 184, 166, 0.35);
-  --shadow-2xs: 0 1px rgba(20, 184, 166, 0.15);
-  --shadow-xs: 0 1px 2px 0 rgba(20, 184, 166, 0.18);
-  --shadow-sm: 0 1px 3px 0 rgba(20, 184, 166, 0.22), 0 1px 2px -1px rgba(20, 184, 166, 0.14);
-  --shadow: 0 1px 3px 0 rgba(20, 184, 166, 0.22), 0 1px 2px -1px rgba(20, 184, 166, 0.14);
-  --shadow-md: 0 4px 8px -1px rgba(20, 184, 166, 0.28), 0 2px 4px -2px rgba(20, 184, 166, 0.18);
-  --shadow-lg: 0 10px 20px -3px rgba(20, 184, 166, 0.32), 0 4px 6px -4px rgba(20, 184, 166, 0.22);
-  --shadow-xl: 0 20px 28px -5px rgba(20, 184, 166, 0.38), 0 8px 12px -6px rgba(20, 184, 166, 0.26);
-  --shadow-2xl: 0 25px 50px -12px rgba(20, 184, 166, 0.45);
-  --shadow-inner: inset 0 2px 4px 0 rgba(20, 184, 166, 0.22);
-  --drop-shadow-xs: 0 1px 1px rgba(20, 184, 166, 0.18);
-  --drop-shadow-sm: 0 1px 2px rgba(20, 184, 166, 0.24);
-  --drop-shadow: 0 1px 2px rgba(20, 184, 166, 0.24), 0 1px 1px rgba(20, 184, 166, 0.16);
-  --drop-shadow-md: 0 3px 3px rgba(20, 184, 166, 0.28);
-  --drop-shadow-lg: 0 4px 6px rgba(20, 184, 166, 0.32);
-  --drop-shadow-xl: 0 9px 10px rgba(20, 184, 166, 0.35);
-  --drop-shadow-2xl: 0 25px 25px rgba(20, 184, 166, 0.42);
+  /* Dark shadows */
+  --tw-shadow-color: rgba(0, 0, 0, 0.35);
+  --shadow-2xs: 0 1px rgba(0, 0, 0, 0.15);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.18);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.22), 0 1px 2px -1px rgba(0, 0, 0, 0.14);
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.22), 0 1px 2px -1px rgba(0, 0, 0, 0.14);
+  --shadow-md: 0 4px 8px -1px rgba(0, 0, 0, 0.28), 0 2px 4px -2px rgba(0, 0, 0, 0.18);
+  --shadow-lg: 0 10px 20px -3px rgba(0, 0, 0, 0.32), 0 4px 6px -4px rgba(0, 0, 0, 0.22);
+  --shadow-xl: 0 20px 28px -5px rgba(0, 0, 0, 0.38), 0 8px 12px -6px rgba(0, 0, 0, 0.26);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.22);
+  --drop-shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.18);
+  --drop-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --drop-shadow: 0 1px 2px rgba(0, 0, 0, 0.24), 0 1px 1px rgba(0, 0, 0, 0.16);
+  --drop-shadow-md: 0 3px 3px rgba(0, 0, 0, 0.28);
+  --drop-shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.32);
+  --drop-shadow-xl: 0 9px 10px rgba(0, 0, 0, 0.35);
+  --drop-shadow-2xl: 0 25px 25px rgba(0, 0, 0, 0.42);
 
-  --card-shadow-hover: 0 16px 32px -8px rgba(20, 184, 166, 0.30);
+  --card-shadow-hover: 0 16px 32px -8px rgba(0, 0, 0, 0.30);
 }
 
 
@@ -221,7 +213,6 @@
   --card-radius: 1.25rem;
   --card-radius-lg: 1.5rem;
   --card-border: var(--border);
-  --card-shadow-hover: 0 16px 32px -8px rgba(13, 118, 110, 0.12);
 
   /* Transitions */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -230,11 +221,15 @@
 }
 
 @layer base {
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), summary { cursor: pointer; }
+  .dark { color-scheme: dark; }
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
   }
   html {
     @apply font-sans scroll-smooth;
@@ -266,10 +261,34 @@
   -webkit-text-fill-color: transparent;
 }
 .dark .gradient-text {
-  background: linear-gradient(135deg, #2DD4BF, #67E8F9);
+  background: linear-gradient(135deg, var(--foreground), var(--muted-foreground));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Shared primary action on the learning path and course overview. */
+.learning-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(110deg, #08735f, #115fb0);
+  color: white;
+  font-weight: 600;
+  transition: filter 160ms;
+}
+.dark .learning-action {
+  background: linear-gradient(110deg, #79e3d6, #9cbaff);
+  color: #141414;
+}
+.learning-action:hover { filter: brightness(1.09); }
+.learning-action:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
 }
 
 /* Interactive card base */
@@ -329,7 +348,33 @@
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.48 0.13 175);
+  background: #08735f;
+}
+
+.dark::-webkit-scrollbar-thumb,
+.dark ::-webkit-scrollbar-thumb {
+  background: #555;
+}
+.dark::-webkit-scrollbar-thumb:hover,
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+/* CodeMirror supplies its own colors. Keep syntax highlighting on neutral surfaces. */
+.dark .practice-editor .cm-editor,
+.dark .practice-editor .cm-gutters {
+  background-color: var(--background);
+}
+.dark .practice-editor .cm-gutters {
+  color: var(--muted-foreground);
+  border-right-color: var(--border);
+}
+.dark .practice-editor .cm-activeLine,
+.dark .practice-editor .cm-activeLineGutter {
+  background-color: var(--muted);
+}
+.dark .practice-editor .cm-focused {
+  outline-color: var(--ring);
 }
 
 /* Hide scrollbar utility */
@@ -401,7 +446,7 @@
     var(--snake-color-4, #F59E0B) 240deg,
     var(--snake-color-3, #818CF8) 270deg,
     var(--snake-color-2, #38BDF8) 300deg,
-    var(--snake-color-1, #14B8A6) 330deg,
+    var(--snake-color-1, #49d6b8) 330deg,
     var(--snake-color-head, #5EEAD4) 356deg,
     transparent 360deg
   );
@@ -419,7 +464,7 @@
     background: linear-gradient(
       135deg,
       var(--snake-color-head, #5EEAD4) 0%,
-      var(--snake-color-1, #14B8A6) 25%,
+      var(--snake-color-1, #49d6b8) 25%,
       var(--snake-color-2, #38BDF8) 50%,
       var(--snake-color-3, #818CF8) 75%,
       var(--snake-color-4, #F59E0B) 100%
@@ -462,4 +507,57 @@
   .animate-streak-flame {
     animation: none !important;
   }
-}
+}
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Shared geometry for the fixed sidebar, toolbar, reading progress and page. */
+.learning-frame { --rail: 0px; }
+@media (min-width: 72rem) {
+  .learning-frame.rail-open { --rail: 15rem; }
+  .learning-frame.rail-compact { --rail: 4.5rem; }
+  .learning-frame.rail-open .practice-tracks { display: none; }
+  .learning-frame.rail-open .practice-filters { margin-top: 1.5rem; }
+}
+@media (max-width: 25rem) {
+  [data-slot="navbar-header"] a[aria-label="BackendStack home"] img { width: 1.875rem; }
+  [data-slot="navbar-header"] a[aria-label="BackendStack home"] span span { font-size: 1.06rem; }
+}
+@media (max-width: 22rem) {
+  [data-slot="navbar-header"] a[aria-label="BackendStack home"] span span { display: none; }
+}
+
+/* Keep the lesson header and reader aligned as the sidebars appear. */
+.lesson-columns {
+  display: grid;
+  justify-content: center;
+  grid-template-columns: minmax(0, 72ch);
+}
+@media (min-width: 64rem) {
+  .lesson-columns {
+    grid-template-columns: minmax(0, 72ch) 14rem;
+    column-gap: 2rem;
+  }
+}
+@media (min-width: 80rem) {
+  .lesson-columns {
+    grid-template-columns: 15rem minmax(0, 72ch) 14rem;
+    column-gap: 3rem;
+  }
+}
+@media (min-width: 80rem) and (max-width: 91.99rem) {
+  .learning-frame.rail-open .lesson-columns {
+    grid-template-columns: minmax(0, 72ch) 14rem;
+    column-gap: 2rem;
+  }
+  .learning-frame.rail-open .lesson-index { display: none; }
+  .learning-frame.rail-open .lesson-drawer { display: inline-flex; }
+}

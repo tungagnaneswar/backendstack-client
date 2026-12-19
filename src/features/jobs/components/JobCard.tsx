@@ -1,8 +1,7 @@
 'use client';
 
-import { 
-    MapPin, Clock, ArrowUpRight, CheckCircle2, 
-    Bookmark, GraduationCap, Banknote, Sparkles 
+import {
+  MapPin, CheckCircle2, Bookmark, GraduationCap, Banknote
 } from 'lucide-react';
 import { CuratedJob } from '../types';
 
@@ -67,7 +66,7 @@ export function JobCard({ job, isSelected, onSelect, isSaved, onToggleSave }: Jo
                                 {job.source}
                             </span>
                         </div>
-                        <span className="text-[11px] text-muted-foreground">{job.postedAt}</span>
+
                     </div>
                 </div>
 

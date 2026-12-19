@@ -1,82 +1,13 @@
-"use client";
+import { getArticles } from "@/shared/api/catalog";
 
 import { FadeIn, StaggerContainer, StaggerItem } from "@/shared/ui/motion-wrapper";
 import { Badge } from "@/shared/ui/badge";
 import { ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
 
-const featuredPost = {
-  title: "Why Modern Education Systems Need an AI Infrastructure Layer",
-  excerpt:
-    "Millions of colleges globally still run on spreadsheets and legacy systems. Here's our vision for changing that.",
-  category: "Vision",
-  date: "Apr 15, 2026",
-  readTime: "8 min read",
-  author: "Gnaneswar",
-  authorRole: "Founder",
-};
-
-const posts = [
-  {
-    title: "How AI Resume Builders Are Changing Campus Careers",
-    excerpt:
-      "Students at 50+ colleges are using AI to craft resumes that actually get shortlisted. Here's what we've learned.",
-    category: "Product",
-    date: "Apr 10, 2026",
-    readTime: "5 min read",
-  },
-  {
-    title: "The Complete Guide to Automating Your Career Cell",
-    excerpt:
-      "A step-by-step playbook for TPOs looking to digitize their entire career success workflow in under 2 weeks.",
-    category: "Guide",
-    date: "Apr 5, 2026",
-    readTime: "12 min read",
-  },
-  {
-    title: "Multi-Language Support: Reaching 500M+ Vernacular Users",
-    excerpt:
-      "Why we built native Hindi, Tamil, Telugu, and Kannada support — and what it means for EdTech accessibility.",
-    category: "Engineering",
-    date: "Mar 28, 2026",
-    readTime: "6 min read",
-  },
-  {
-    title: "From 0 to 100 Institutions: Our Growth Playbook",
-    excerpt:
-      "The strategies, mistakes, and breakthroughs from our first year of scaling Gnanadhan globally.",
-    category: "Growth",
-    date: "Mar 20, 2026",
-    readTime: "10 min read",
-  },
-  {
-    title: "Building a Career Analytics Dashboard That TPOs Actually Use",
-    excerpt:
-      "We interviewed 30 career officers to understand what data matters. Here's what we built.",
-    category: "Product",
-    date: "Mar 15, 2026",
-    readTime: "7 min read",
-  },
-  {
-    title: "The State of Campus Hiring Globally: 2026 Report",
-    excerpt:
-      "Key insights from analyzing 10,000+ career drives across 100+ institutions.",
-    category: "Research",
-    date: "Mar 8, 2026",
-    readTime: "15 min read",
-  },
-];
-
-const categoryColors: Record<string, string> = {
-  Vision: "bg-violet-100 text-violet-700",
-  Product: "bg-blue-100 text-blue-700",
-  Guide: "bg-emerald-100 text-emerald-700",
-  Engineering: "bg-amber-100 text-amber-700",
-  Growth: "bg-rose-100 text-rose-700",
-  Research: "bg-cyan-100 text-cyan-700",
-};
-
-export default function BlogPage() {
+export default async function BlogPage() {
+  const [featuredPost, ...posts] = await getArticles();
+  if (!featuredPost) return <p className="pt-32 text-center">No articles published yet.</p>;
   return (
     <>
         {/* Header */}
@@ -102,13 +33,13 @@ export default function BlogPage() {
         <section className="pb-16 lg:pb-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn>
-              <Link href="#" className="group block">
+              <Link href={"/articles/" + featuredPost.slug} className="group block">
                 <div className="rounded-2xl border border-neutral-200/60 bg-gradient-to-br from-neutral-50 to-white p-8 lg:p-12 hover:shadow-xl hover:shadow-primary/15 hover:border-primary/40 transition-all duration-500">
                   <div className="flex items-center gap-3 mb-6">
                     <Badge
-                      className={`${categoryColors[featuredPost.category]} border-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full`}
+                      className="bg-primary/10 text-primary border-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full"
                     >
-                      {featuredPost.category}
+                      {featuredPost.tags[0] ?? "Guide"}
                     </Badge>
                     <span className="text-[12px] text-neutral-400">
                       Featured
@@ -126,15 +57,15 @@ export default function BlogPage() {
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-full bg-neutral-200 flex items-center justify-center">
                         <span className="text-[12px] font-semibold text-neutral-600">
-                          {featuredPost.author[0]}
+                          {featuredPost.author.name[0]}
                         </span>
                       </div>
                       <div>
                         <p className="text-[13px] font-semibold text-neutral-800">
-                          {featuredPost.author}
+                          {featuredPost.author.name}
                         </p>
                         <div className="flex items-center gap-2 text-[12px] text-neutral-400">
-                          <span>{featuredPost.date}</span>
+                          <span>{featuredPost.publishedAt}</span>
                           <span>·</span>
                           <span className="flex items-center gap-1">
                             <Clock className="w-3 h-3" />
@@ -159,14 +90,14 @@ export default function BlogPage() {
               staggerDelay={0.08}
             >
               {posts.map((post) => (
-                <StaggerItem key={post.title}>
-                  <Link href="#" className="group block h-full">
+                <StaggerItem key={post.slug}>
+                  <Link href={"/articles/" + post.slug} className="group block h-full">
                     <article className="h-full rounded-2xl border border-neutral-200/60 bg-white p-6 hover:shadow-lg hover:shadow-primary/15 hover:border-primary/40 transition-all duration-400 flex flex-col">
                       <div className="flex items-center gap-3 mb-4">
                         <Badge
-                          className={`${categoryColors[post.category] || "bg-neutral-100 text-neutral-600"} border-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full`}
+                          className="bg-primary/10 text-primary border-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full"
                         >
-                          {post.category}
+                          {post.tags[0] ?? "Guide"}
                         </Badge>
                       </div>
 
@@ -179,7 +110,7 @@ export default function BlogPage() {
 
                       <div className="flex items-center justify-between mt-auto pt-4 border-t border-neutral-100">
                         <div className="flex items-center gap-2 text-[12px] text-neutral-400">
-                          <span>{post.date}</span>
+                          <span>{post.publishedAt}</span>
                           <span>·</span>
                           <span className="flex items-center gap-1">
                             <Clock className="w-3 h-3" />
@@ -198,4 +129,3 @@ export default function BlogPage() {
     </>
   );
 }
-

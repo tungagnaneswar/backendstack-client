@@ -125,7 +125,7 @@ export function TopStudents() {
             key={student.name}
             className="flex items-center gap-4 p-4 rounded-[1.5rem] bg-background/50 border border-border hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 group"
           >
-            <div className="flex items-center justify-center w-6 h-6 rounded-lg bg-secondary text-[12px] font-black text-muted-foreground group-hover:bg-primary group-hover:text-white transition-all">
+            <div className="flex items-center justify-center w-6 h-6 rounded-lg bg-secondary text-[12px] font-black text-muted-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-all">
               {i + 1}
             </div>
             <div className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${student.gradient} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform`}>

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock, Sparkles } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
-import type { Article } from "@/features/articles/types";
+import type { ArticleSummary } from "@/features/articles/types";
 
 const providerMeta: Record<string, { provider: string; pillClass: string }> = {
     "claude-ai": {
@@ -19,7 +19,7 @@ const providerMeta: Record<string, { provider: string; pillClass: string }> = {
     },
 };
 
-export function ArticleCard({ article }: { article: Article }) {
+export function ArticleCard({ article }: { article: ArticleSummary }) {
     const meta = providerMeta[article.slug] || {
         provider: "AI Research",
         pillClass: "bg-primary/10 text-primary border-primary/20",
@@ -40,6 +40,7 @@ export function ArticleCard({ article }: { article: Article }) {
                         src={article.coverImage}
                         alt={`${article.title} cover`}
                         fill
+                        sizes="(min-width: 1024px) 360px, (min-width: 768px) 46vw, 94vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                     <div className="absolute top-3 left-3">

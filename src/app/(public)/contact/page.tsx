@@ -1,5 +1,7 @@
 "use client";
 
+import { useState, type FormEvent } from "react";
+import { apiClient } from "@/shared/api/client";
 import { FadeIn } from "@/shared/ui/motion-wrapper";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
@@ -48,6 +50,25 @@ const colorClasses = {
 };
 
 export default function ContactPage() {
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState("");
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sending) return;
+    const form = event.currentTarget;
+    setSending(true);
+    setStatus("");
+    try {
+      await apiClient.post("/learning/contact", Object.fromEntries(new FormData(form)));
+      form.reset();
+      setStatus("Your message has been received.");
+    } catch {
+      setStatus("Unable to save your message. Check the fields and try again.");
+    } finally {
+      setSending(false);
+    }
+  }
+
   return (
     <>
         <section className="pt-32 pb-24 lg:pt-40 lg:pb-32 relative overflow-hidden">
@@ -138,62 +159,62 @@ export default function ContactPage() {
                     </h2>
                   </div>
                   
-                  <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+                  <form className="space-y-6" onSubmit={submit}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <label className="text-[13px] font-bold text-foreground ml-1 uppercase tracking-wider">
+                        <label htmlFor="firstName" className="text-[13px] font-bold text-foreground ml-1 uppercase tracking-wider">
                           First Name
                         </label>
-                        <Input
+                        <Input id="firstName" name="firstName" maxLength={100} required
                           placeholder="John"
                           className="h-12 rounded-2xl border-border bg-background focus:border-indigo-400 focus:ring-indigo-100 text-[15px] px-5 transition-all text-foreground"
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[13px] font-bold text-foreground ml-1 uppercase tracking-wider">
+                        <label htmlFor="lastName" className="text-[13px] font-bold text-foreground ml-1 uppercase tracking-wider">
                           Last Name
                         </label>
-                        <Input
+                        <Input id="lastName" name="lastName" maxLength={100}
                           placeholder="Doe"
                           className="h-12 rounded-2xl border-border bg-background focus:border-indigo-400 focus:ring-indigo-100 text-[15px] px-5 transition-all text-foreground"
                         />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[13px] font-bold text-foreground ml-1 uppercase tracking-wider">
+                      <label htmlFor="email" className="text-[13px] font-bold text-foreground ml-1 uppercase tracking-wider">
                         Work Email
                       </label>
-                      <Input
+                      <Input id="email" name="email" maxLength={255} required
                         type="email"
                         placeholder="john@institution.edu"
                         className="h-12 rounded-2xl border-border bg-background focus:border-indigo-400 focus:ring-indigo-100 text-[15px] px-5 transition-all text-foreground"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[13px] font-bold text-foreground ml-1 uppercase tracking-wider">
+                      <label htmlFor="institution" className="text-[13px] font-bold text-foreground ml-1 uppercase tracking-wider">
                         Institution
                       </label>
-                      <Input
+                      <Input id="institution" name="institution" maxLength={200}
                         placeholder="Your school or college name"
                         className="h-12 rounded-2xl border-border bg-background focus:border-indigo-400 focus:ring-indigo-100 text-[15px] px-5 transition-all text-foreground"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[13px] font-bold text-foreground ml-1 uppercase tracking-wider">
+                      <label htmlFor="message" className="text-[13px] font-bold text-foreground ml-1 uppercase tracking-wider">
                         Message
                       </label>
-                      <Textarea
+                      <Textarea id="message" name="message" maxLength={5000} required
                         placeholder="Tell us what you're looking for..."
                         rows={4}
                         className="rounded-2xl border-border bg-background focus:border-indigo-400 focus:ring-indigo-100 text-[15px] px-5 py-4 transition-all resize-none text-foreground"
                       />
                     </div>
-                    <Button className="w-full h-14 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-[16px] font-bold shadow-xl shadow-primary/25 transform hover:-translate-y-1 transition-all">
-                      Send Message
+                    <Button type="submit" disabled={sending} className="w-full h-14 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-[16px] font-bold shadow-xl shadow-primary/25 transform hover:-translate-y-1 transition-all">
+                      {sending ? "Sending…" : "Send Message"}
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
                     <p className="text-[13px] text-muted-foreground text-center font-medium">
-                      We typically respond within 2 hours during business days.
+                      <span role="status">{status}</span>
                     </p>
                   </form>
                 </div>
@@ -204,4 +225,3 @@ export default function ContactPage() {
     </>
   );
 }
-

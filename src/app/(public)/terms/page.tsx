@@ -1,20 +1,21 @@
+import { siteUrl } from "@/shared/constants/site";
 import { Metadata } from "next";
 import { SectionWrapper, FadeIn } from "@/shared/ui/motion-wrapper";
 import { CTASection } from "@/features/home/components/cta";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Gnanadhan",
-  description: "Read the Terms of Service for using the Gnanadhan platform.",
+  title: "Terms of Service",
+  description: "Read the Terms of Service for using the BackendStack platform.",
   openGraph: {
-    title: "Terms of Service | Gnanadhan",
-    description: "Read the Terms of Service for using the Gnanadhan platform.",
-    url: "https://gnanadhan.com/terms",
-    siteName: "Gnanadhan",
+    title: "Terms of Service",
+    description: "Read the Terms of Service for using the BackendStack platform.",
+    url: siteUrl("/terms"),
+    siteName: "BackendStack",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Terms of Service | Gnanadhan",
-    description: "Read the Terms of Service for using the Gnanadhan platform.",
+    title: "Terms of Service",
+    description: "Read the Terms of Service for using the BackendStack platform.",
   },
 };
 
@@ -25,7 +26,7 @@ export default function TermsOfServicePage() {
     {
       id: "acceptance",
       title: "Acceptance of Terms",
-      content: "By accessing or using the Gnanadhan platform, you agree to be bound by these Terms of Service. If you disagree with any part of the terms, then you may not access the service. These terms apply to all visitors, users, and others who access or use our platform.",
+      content: "By accessing or using the BackendStack platform, you agree to be bound by these Terms of Service. If you disagree with any part of the terms, then you may not access the service. These terms apply to all visitors, users, and others who access or use our platform.",
     },
     {
       id: "user-accounts",
@@ -40,12 +41,12 @@ export default function TermsOfServicePage() {
     {
       id: "educational-content",
       title: "Educational Content",
-      content: "The educational materials, courses, and resources provided on Gnanadhan are for informational and learning purposes. While we strive to provide accurate and up-to-date content, we make no guarantees regarding the completeness or accuracy of the educational materials.",
+      content: "The educational materials, courses, and resources provided on BackendStack are for informational and learning purposes. While we strive to provide accurate and up-to-date content, we make no guarantees regarding the completeness or accuracy of the educational materials.",
     },
     {
       id: "intellectual-property",
       title: "Intellectual Property",
-      content: "The platform and its original content (excluding User Generated Content), features, and functionality are and will remain the exclusive property of Gnanadhan and its licensors. The platform is protected by copyright, trademark, and other laws of both the United States and foreign countries.",
+      content: "The platform and its original content (excluding User Generated Content), features, and functionality are and will remain the exclusive property of BackendStack and its licensors. The platform is protected by copyright, trademark, and other laws of both the United States and foreign countries.",
     },
     {
       id: "user-generated-content",
@@ -70,7 +71,7 @@ export default function TermsOfServicePage() {
     {
       id: "limitation-liability",
       title: "Limitation of Liability",
-      content: "In no event shall Gnanadhan, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the platform.",
+      content: "In no event shall BackendStack, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the platform.",
     },
     {
       id: "termination",
@@ -80,7 +81,7 @@ export default function TermsOfServicePage() {
     {
       id: "governing-law",
       title: "Governing Law",
-      content: "These Terms shall be governed and construed in accordance with the laws of the jurisdiction in which Gnanadhan is headquartered, without regard to its conflict of law provisions.",
+      content: "These Terms shall be governed and construed in accordance with the laws of the jurisdiction in which BackendStack is headquartered, without regard to its conflict of law provisions.",
     },
     {
       id: "contact",
@@ -112,10 +113,10 @@ export default function TermsOfServicePage() {
           <div className="prose prose-lg prose-slate dark:prose-invert max-w-none">
             <FadeIn>
               <p className="text-lg text-muted-foreground leading-relaxed mb-12">
-                Welcome to Gnanadhan. These Terms of Service outline the rules and
+                Welcome to BackendStack. These Terms of Service outline the rules and
                 regulations for the use of our educational platform. By accessing
                 this platform, we assume you accept these terms in full. Do not
-                continue to use Gnanadhan if you do not accept all of the terms and
+                continue to use BackendStack if you do not accept all of the terms and
                 conditions stated on this page.
               </p>
             </FadeIn>

@@ -1,0 +1,113 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, Circle, Code2 } from "lucide-react";
+import type { ProblemDetails } from "./catalog";
+import { StudyDrawer } from "@/shared/components/layout/study-navigation";
+import { ProblemDescription } from "./ProblemDescription";
+import { colors, useSolved } from "./progress";
+import type { Exercise } from "./exercises";
+
+const Workbench = dynamic(() => import("./Workbench"), {
+  ssr: false,
+  loading: () => <div className="min-h-96 rounded-2xl bg-[#12212c] dark:bg-muted p-6 text-slate-200" role="status">Loading editor…</div>,
+});
+
+type Props = {
+  problem: ProblemDetails;
+  exercise: Exercise;
+  index: number;
+  links: { id: string; href: string; title: string }[];
+};
+
+const tabs = ["Problem", "Solution"] as const;
+
+export function ProblemPage({ problem, exercise, index, links }: Props) {
+  const [tab, setTab] = useState<typeof tabs[number]>("Problem");
+  const [solved, toggle] = useSolved();
+  const done = solved.includes(problem.id);
+  const previous = links[index - 1];
+  const next = links[index + 1];
+
+  return (
+    <div className="mx-auto max-w-[92rem] px-4 pb-12 pt-20 sm:px-7 lg:pt-24">
+      <nav aria-label="Problem navigation" className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm font-medium">
+        <div className="flex items-center gap-4">
+          <Link className="hidden items-center gap-2 hover:text-primary sm:inline-flex" href={"/practice/" + problem.track}>
+            <ArrowLeft size={17} /> {problem.trackLabel} problems
+          </Link>
+          <StudyDrawer title={problem.trackLabel + " problems"} label="Problem list"
+            href={"/practice/" + problem.track} current={index}
+            items={links.map(link => ({ ...link, completed: solved.includes(link.id) }))} />
+        </div>
+        <div className="flex items-center gap-3">
+          {previous && <Link href={previous.href} aria-label={"Previous problem: " + previous.title}
+            className="rounded-lg border bg-card p-2 hover:border-primary"><ChevronLeft size={16} /></Link>}
+          <span className="tabular-nums text-muted-foreground">{index + 1} of {links.length}</span>
+          {next && <Link href={next.href} aria-label={"Next problem: " + next.title}
+            className="rounded-lg border bg-card p-2 hover:border-primary"><ChevronRight size={16} /></Link>}
+        </div>
+      </nav>
+
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <section className="min-w-0 rounded-2xl border bg-card">
+          <div className="flex items-center gap-5 border-b px-5 sm:px-6" role="group" aria-label="Problem information">
+            {tabs.map(item => (
+              <button key={item} onClick={() => setTab(item)} aria-pressed={tab === item}
+                className={"border-b-2 py-4 text-sm font-semibold " + (tab === item
+                  ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground")}>
+                {item}
+              </button>
+            ))}
+            {tab === "Problem" && (
+              <a href="#problem-hints" className="ml-auto text-sm font-medium text-primary hover:underline">Hints</a>
+            )}
+          </div>
+          <div className="space-y-5 p-5 sm:p-6">
+            <div>
+              <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <span className={"rounded-full px-2.5 py-1 " + colors[problem.difficulty]}>{problem.difficulty}</span>
+                {problem.topics.map(topic => <span key={topic} className="rounded-md bg-muted px-2 py-1">{topic}</span>)}
+              </div>
+              <h1 className="text-2xl font-bold tracking-tight sm:text-[1.7rem]">{problem.title}</h1>
+            </div>
+            <a href="#practice-editor" className="inline-flex items-center gap-2 text-sm font-semibold text-primary lg:hidden">
+              <Code2 size={16} /> Jump to editor
+            </a>
+            <div hidden={tab !== "Problem"}>
+              <ProblemDescription problem={problem} />
+            </div>
+            {tab === "Solution" && (exercise.kind === "sql"
+              ? <pre className="overflow-auto rounded-xl bg-[#12212c] dark:bg-muted p-4 text-sm leading-6 text-white"><code>{problem.solution}</code></pre>
+              : <p className="leading-7">{problem.solution}</p>)}
+            {tab === "Solution" && exercise.kind === "java" && (
+              <pre className="overflow-auto rounded-xl bg-[#12212c] dark:bg-muted p-4 text-sm leading-6 text-white"><code>{exercise.reference}</code></pre>
+            )}
+            <div className="flex flex-wrap gap-x-5 gap-y-3 border-t pt-4 text-sm font-medium text-muted-foreground">
+              <a className="flex items-center gap-1.5 hover:text-primary" href={problem.resource} target="_blank" rel="noreferrer">
+                <BookOpen size={16} /> Study resource <ArrowUpRight size={14} />
+              </a>
+              <a className="flex items-center gap-1 hover:text-primary" href={problem.companyUrl} target="_blank" rel="noreferrer">
+                Inspired by {problem.company} <ArrowUpRight size={14} />
+              </a>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t px-5 py-4 sm:px-6">
+            <button aria-pressed={done} onClick={() => toggle(problem.id)}
+              className={"inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold " +
+                (done ? "border-primary/30 bg-primary/10 text-primary" : "hover:border-primary")}>
+              {done ? <Check size={16} /> : <Circle size={16} />}{done ? "Solved" : "Mark solved"}
+            </button>
+            <Link className="flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+              href={next?.href ?? "/practice"}>{next ? "Next problem" : "All problems"} <ChevronRight size={16} /></Link>
+          </div>
+        </section>
+        <div id="practice-editor" className="min-w-0 scroll-mt-24 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:rounded-2xl">
+          <Workbench key={problem.id} id={problem.id} problemRevision={problem.revision} exercise={exercise} />
+        </div>
+      </div>
+    </div>
+  );
+}

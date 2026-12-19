@@ -5,13 +5,12 @@ import { SectionHeader } from "@/shared/ui/section-header";
 import { Code2, Zap, Sparkles, Database, Cloud, GitBranch, Network, ArrowRight, Coffee, Braces, Atom, Server, Layers } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { getCourses } from "@/data/content/courses/course-catalog";
+import type { CourseTrack } from "@/shared/api/catalog";
 
 // Map icon names to actual icon components
 const iconMap: Record<string, LucideIcon> = { Code2, Zap, Sparkles, Database, Cloud, GitBranch, Network, Coffee, Braces, Atom, Server, Layers, };
 
-export function SkillsCoursesSection() {
-    const courses = getCourses();
+export function SkillsCoursesSection({ courses }: { courses: CourseTrack[] }) {
 
     return (
         <SectionWrapper className="section-padding bg-background relative">
@@ -29,7 +28,7 @@ export function SkillsCoursesSection() {
                     staggerDelay={0.06}
                 >
                     {courses.map((course) => {
-                        const IconComponent = iconMap[course.icon];
+                        const IconComponent = iconMap[course.icon ?? ""] ?? Code2;
 
                         return (
                             <StaggerItem key={course.id}>
@@ -41,11 +40,11 @@ export function SkillsCoursesSection() {
                                             {/* Icon and Header */}
                                             <div className="flex items-start justify-between mb-5">
                                                 <div
-                                                    className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${course.iconBg} shadow-xs transition-transform duration-200 group-hover:scale-105`}
+                                                    className={`inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 shadow-xs transition-transform duration-200 group-hover:scale-105`}
                                                 >
                                                     {IconComponent && (
                                                         <IconComponent
-                                                             className={`w-5 h-5 ${course.iconColor}`}
+                                                             className={`w-5 h-5 text-primary`}
                                                         />
                                                     )}
                                                 </div>
@@ -102,4 +101,3 @@ export function SkillsCoursesSection() {
         </SectionWrapper>
     );
 }
-

@@ -6,10 +6,11 @@ import { Button } from "@/shared/ui/button";
 import { Badge } from "@/shared/ui/badge";
 import { BookOpen, ArrowRight, Clock, User, Tag } from "lucide-react";
 import Link from "next/link";
-import { getAllLessons, getLessonHref } from "@/data/content/courses/lessons";
+import type { Course } from "@/data/content/courses";
 
-export function LearningSection() {
-  const lessons = getAllLessons();
+type LessonCard = Pick<Course, "slug" | "title" | "description" | "category" | "readTime" | "author"> & { courseSlug: string };
+
+export function LearningSection({ lessons }: { lessons: LessonCard[] }) {
 
   return (
     <SectionWrapper id="learn" className="section-padding bg-card/30">
@@ -24,7 +25,7 @@ export function LearningSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {lessons.map((lesson) => (
             <div
-              key={lesson.slug}
+              key={lesson.courseSlug + "/" + lesson.slug}
               className="group relative bg-card rounded-[var(--card-radius-lg)] p-8 border border-border shadow-lg shadow-primary/15 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-1 hover:border-primary/40 transition-all duration-500 flex flex-col h-full"
             >
               <div className="mb-6">
@@ -52,9 +53,9 @@ export function LearningSection() {
                   </div>
                 </div>
 
-                <Link href={getLessonHref(lesson)}>
+                <Link href={"/courses/" + lesson.courseSlug + "/" + lesson.slug}>
                   <Button
-                    className="w-full h-12 rounded-2xl text-[15px] font-bold bg-primary/10 hover:bg-primary text-primary hover:text-white border border-primary/30 hover:border-primary transition-all duration-300"
+                    className="w-full h-12 rounded-2xl text-[15px] font-bold bg-primary/10 hover:bg-primary text-primary hover:text-primary-foreground border border-primary/30 hover:border-primary transition-all duration-300"
                   >
                     Start Learning
                     <ArrowRight className="w-4 h-4 ml-2" />

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Pricing | Gnanadhan",
+  title: "Pricing",
   description:
-    "Simple, transparent pricing for every institution. Start free, scale as you grow.",
+    "Compare current BackendStack subscription plans and access periods.",
 };
 
 export default function PricingLayout({

@@ -29,7 +29,7 @@ const productDetails = [
     title: "For Students",
     subtitle: "Your career launchpad",
     description:
-      "From building your first resume to preparing for your dream career — Gnanadhan equips you with AI-powered tools designed for the modern job market.",
+      "From building your first resume to preparing for your dream career — BackendStack equips you with AI-powered tools designed for the modern job market.",
     icon: GraduationCap,
     gradient: "from-blue-600 to-indigo-600",
     shadow: "shadow-primary/25",

@@ -8,13 +8,17 @@ import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 import {
-  User, Mail, Phone, MapPin, BookOpen, Settings, Bell, Shield,
-  Camera, Award, Calendar, GraduationCap, MessageSquare,
+  User, Mail, Phone, BookOpen, Settings, Bell, Shield,
+  Award, Calendar, GraduationCap, MessageSquare,
   ArrowLeft, Check, X, Eye, EyeOff, Sparkles, ChevronRight,
-  TrendingUp, Clock, Zap, BookOpenCheck
+  TrendingUp, Zap, BookOpenCheck
 } from "lucide-react";
-import * as Icons from "lucide-react";
-import { mockDashboardData } from "@/data/mock/dashboard";
+
+import { isAxiosError } from "axios";
+import { useAuth } from "@/shared/context/AuthContext";
+import { accountRequest, useLearning } from "@/shared/context/LearningContext";
+import { ImportGuestWork } from "@/shared/components/ImportGuestWork";
+import { useProgress } from "@/shared/hooks/useProgress";
 import { profileService } from "@/shared/services/profileService";
 import { useTheme } from "@/shared/context/ThemeContext";
 
@@ -117,6 +121,14 @@ function PrefRow({ icon: Icon, title, desc, enabled, onChange }: {
 
 /* ═══════ MAIN PROFILE PAGE ═══════ */
 export default function ProfilePage() {
+  const { progress, isLoaded } = useProgress();
+  const { store, data } = useLearning();
+  const { user, logout, refreshUser } = useAuth();
+  const [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [avatar, setAvatar] = useState<string>();
+  const courses = new Set(progress.completedLessons.map(key => key.split("/")[0])).size;
+  const stat = (n: number) => isLoaded ? String(n) : "…";
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
   const [activeTab, setActiveTab] = useState("personal");
@@ -144,7 +156,7 @@ export default function ProfilePage() {
   // Password state
   const [passwords, setPasswords] = useState({ current: "", new_: "", confirm: "" });
 
-  const [, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
   React.useEffect(() => {
     const fetchProfile = async () => {
@@ -158,11 +170,12 @@ export default function ProfilePage() {
             phone: data.phone || "",
             bio: data.bio || "",
           });
+          setAvatar(data.avatar_url);
           if (data.preferences) setPrefs(data.preferences);
           if (data.notifications) setNotifs(data.notifications);
         }
-      } catch (error) {
-        console.error("Failed to fetch profile", error);
+      } catch {
+        setNotice("Could not read your profile. Reload before editing.");
       } finally {
         setIsLoading(false);
       }
@@ -170,21 +183,42 @@ export default function ProfilePage() {
     fetchProfile();
   }, []);
 
+  async function changePassword() {
+    if (!store.account || busy) return;
+    setBusy(true);
+    setNotice("");
+    try {
+      await accountRequest(store.account, "/password", "PUT", { current: passwords.current, replacement: passwords.new_ });
+      setPasswords({ current: "", new_: "", confirm: "" });
+      await logout();
+    } catch (error) {
+      setNotice(isAxiosError(error) && error.response?.data?.error || "Password update failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const handleSave = async () => {
-    setIsEditing(false);
+    if (busy || isLoading) return;
+    setBusy(true);
+    setNotice("");
     try {
       await profileService.updateProfile({
-        ...form,
+        ...(activeTab === "personal" ? form : {}),
         preferences: {
           ...prefs,
           darkMode: theme === "dark",
         },
         notifications: notifs
       });
+      setIsEditing(false);
+      if (activeTab === "personal") await refreshUser();
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 2500);
-    } catch (error) {
-      console.error("Failed to update profile", error);
+    } catch {
+      setNotice("Could not save your profile. Please try again.");
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -206,7 +240,7 @@ export default function ProfilePage() {
   return (
     <div className="min-h-screen bg-background text-foreground relative pt-24 pb-16">
       {/* Subtle grid pattern matching brand design system */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,oklch(0.48_0.13_175_/_0.085)_1px,transparent_1px),linear-gradient(to_bottom,oklch(0.48_0.13_175_/_0.085)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,oklch(0.72_0.13_175_/_0.12)_1px,transparent_1px),linear-gradient(to_bottom,oklch(0.72_0.13_175_/_0.12)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_90%_80%_at_50%_20%,#000_70%,transparent_100%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,oklch(0.48_0.13_175_/_0.085)_1px,transparent_1px),linear-gradient(to_bottom,oklch(0.48_0.13_175_/_0.085)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_90%_80%_at_50%_20%,#000_70%,transparent_100%)] pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Top bar: Go Back + Success toast */}
@@ -239,6 +273,7 @@ export default function ProfilePage() {
           </AnimatePresence>
         </motion.div>
 
+        {notice && <p className="mb-4 rounded-lg border p-3" role="alert">{notice}</p>}
         {/* Main Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 relative">
           {/* Left Sidebar */}
@@ -250,7 +285,7 @@ export default function ProfilePage() {
               className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden"
             >
               {/* Green, White, and Blue Banner */}
-              <div className="h-32 w-full bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 dark:from-emerald-700 dark:via-teal-800 dark:to-cyan-900 relative overflow-hidden">
+              <div className="h-32 w-full bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 dark:from-neutral-700 dark:via-neutral-800 dark:to-neutral-900 relative overflow-hidden">
                 {/* Luminous soft white radial shine */}
                 <div 
                   className="absolute inset-0 pointer-events-none"
@@ -270,22 +305,12 @@ export default function ProfilePage() {
                 <div className="relative group -mt-14 mb-4 shrink-0">
                   <div className="size-24 rounded-full ring-4 ring-card shadow-lg bg-card overflow-hidden shrink-0 aspect-square flex items-center justify-center">
                     <Avatar className="size-full aspect-square">
-                      <AvatarImage 
-                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=250&auto=format&fit=crop" 
-                        alt="Gnaneswar" 
-                        className="size-full object-cover rounded-full"
-                      />
+                      {avatar && <AvatarImage src={avatar} alt="Profile" className="size-full rounded-full object-cover" />}
                       <AvatarFallback className="text-2xl bg-primary text-primary-foreground font-bold size-full flex items-center justify-center">
-                        {form.firstName ? form.firstName.charAt(0) : "G"}{form.lastName ? form.lastName.charAt(0) : "N"}
+                        {form.firstName ? form.firstName.charAt(0) : form.email.charAt(0).toUpperCase()}{form.lastName ? form.lastName.charAt(0) : ""}
                       </AvatarFallback>
                     </Avatar>
                   </div>
-                  <button 
-                    aria-label="Upload profile picture"
-                    className="absolute bottom-0 right-0 p-2 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-md transition-transform hover:scale-105 z-10"
-                  >
-                    <Camera className="w-3.5 h-3.5" />
-                  </button>
                 </div>
 
                 <h1 className="text-xl font-bold tracking-tight text-foreground">
@@ -293,12 +318,12 @@ export default function ProfilePage() {
                 </h1>
                 <p className="text-[13px] text-muted-foreground flex items-center justify-center gap-1.5 mt-1 font-medium">
                   <GraduationCap className="w-4 h-4 text-primary" />
-                  Computer Science Student
+                  {user?.role === "admin" || user?.role === "superadmin" ? "Administrator" : "Learner"}
                 </p>
 
                 <div className="flex flex-wrap justify-center gap-2 mt-3.5">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-[12px] font-semibold text-primary">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-500" /> Learner Member
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500" /> BackendStack
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[12px] font-semibold text-emerald-600 dark:text-emerald-400">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> Active
@@ -309,8 +334,7 @@ export default function ProfilePage() {
                   {[
                     { icon: Mail, text: form.email || "No email provided" },
                     { icon: Phone, text: form.phone || "No phone provided" },
-                    { icon: MapPin, text: "Campus Library" },
-                    { icon: Calendar, text: "Joined August 2024" },
+                    ...(data.joined ? [{ icon: Calendar, text: "Joined " + new Date(data.joined).toLocaleDateString(undefined, { month: "long", year: "numeric" }) }] : []),
                   ].map(({ icon: Icon, text }) => (
                     <div key={text} className="flex items-center gap-3 text-muted-foreground">
                       <div className="p-1.5 rounded-lg bg-primary/10 shrink-0">
@@ -330,10 +354,10 @@ export default function ProfilePage() {
               transition={{ duration: 0.4, delay: 0.2 }}
               className="grid grid-cols-2 gap-3"
             >
-              <StatCard value="12" label="Courses Enrolled" icon={BookOpen} accent="text-primary bg-primary/10" />
-              <StatCard value="36" label="Lessons Completed" icon={BookOpenCheck} accent="text-emerald-600 dark:text-emerald-400 bg-emerald-500/10" />
-              <StatCard value="145h" label="Hours Learned" icon={Clock} accent="text-sky-600 dark:text-sky-400 bg-sky-500/10" />
-              <StatCard value="94%" label="Avg. Completion" icon={TrendingUp} accent="text-amber-600 dark:text-amber-400 bg-amber-500/10" />
+              <StatCard value={stat(courses)} label="Courses started" icon={BookOpen} accent="text-primary bg-primary/10" />
+              <StatCard value={stat(progress.completedLessons.length)} label="Lessons Completed" icon={BookOpenCheck} accent="text-emerald-600 dark:text-emerald-400 bg-emerald-500/10" />
+              <StatCard value={stat(progress.xp)} label="XP earned" icon={Zap} accent="text-sky-600 dark:text-sky-400 bg-sky-500/10" />
+              <StatCard value={stat(data.solved.length)} label="Problems solved" icon={TrendingUp} accent="text-amber-600 dark:text-amber-400 bg-amber-500/10" />
             </motion.div>
           </div>
 
@@ -424,10 +448,9 @@ export default function ProfilePage() {
                         <Field label="Email Address">
                           <Input 
                             type="email" 
-                            value={form.email} 
-                            readOnly={!isEditing}
-                            onChange={(e) => setForm({ ...form, email: e.target.value })}
-                            className={inputClass(isEditing)} 
+                            value={form.email}
+                            readOnly
+                            className={inputClass(false)}
                           />
                         </Field>
                         <Field label="Phone Number">
@@ -462,6 +485,7 @@ export default function ProfilePage() {
                 {/* ── Achievements & Badges ── */}
                 {activeTab === "achievements" && (
                   <div className="space-y-6">
+                    <ImportGuestWork />
                     {/* Badges */}
                     <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
                       <div className="p-6 pb-4 border-b border-border">
@@ -471,18 +495,12 @@ export default function ProfilePage() {
                         <p className="text-[13px] text-muted-foreground mt-0.5">Showcase your dedication and curriculum milestones.</p>
                       </div>
                       <div className="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
-                        {mockDashboardData.achievements.map(badge => {
-                          const BadgeIcon = (Icons[badge.icon as keyof typeof Icons] as React.ElementType) || Award;
-                          return (
-                            <div key={badge.id} className="bg-card border border-border rounded-xl p-4 flex flex-col items-center text-center hover:border-primary/40 hover:shadow-xs transition-all group">
-                              <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
-                                <BadgeIcon className="w-5 h-5" />
-                              </div>
-                              <h4 className="font-bold text-foreground text-[13px]">{badge.title}</h4>
-                              <p className="text-[11px] font-medium text-muted-foreground mt-1">{badge.earnedAt}</p>
-                            </div>
-                          );
-                        })}
+                        {progress.badges.length === 0 && <p className="col-span-full text-muted-foreground">No badges earned yet.</p>}
+                        {progress.badges.map(badge => (
+                          <div key={badge} className="rounded-xl border p-4 text-center">
+                            <Award className="mx-auto mb-3 text-primary" />{badge}
+                          </div>
+                        ))}
                       </div>
                     </div>
                   </div>
@@ -563,10 +581,11 @@ export default function ProfilePage() {
                     </div>
                     <div className="px-6 pb-6">
                       <Button
-                        disabled={!passwords.current || !passwords.new_ || passwords.new_ !== passwords.confirm}
+                        onClick={changePassword}
+                        disabled={busy || !passwords.current || !passwords.new_ || passwords.new_ !== passwords.confirm}
                         className="rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground h-10 px-6 text-[13px] font-semibold shadow-xs disabled:opacity-40 disabled:cursor-not-allowed"
                       >
-                        Update Password
+                        Update Password and Sign Out
                       </Button>
                     </div>
                   </div>
@@ -597,6 +616,9 @@ export default function ProfilePage() {
                 )}
               </motion.div>
             </AnimatePresence>
+            {(activeTab === "preferences" || activeTab === "notifications") && (
+              <Button disabled={busy || isLoading} onClick={handleSave} className="mt-5">Save settings</Button>
+            )}
           </div>
         </div>
       </div>

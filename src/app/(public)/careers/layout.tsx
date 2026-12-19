@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Tech Jobs & Off-Campus Drives | Gnanadhan",
+  title: "Tech Jobs & Off-Campus Drives",
   description:
     "Curated tech jobs, internships, and off-campus drives gathered from LinkedIn, Twitter/X, and verified company career portals for students and developers.",
 };

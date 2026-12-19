@@ -5,7 +5,7 @@ export const pythonLesson1: Course = {
   "title": "Introduction to Python",
   "description": "Learn everything you need to know about Introduction to Python in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -36,7 +36,7 @@ export const pythonLesson2: Course = {
   "title": "Setting up the Python Environment",
   "description": "Learn everything you need to know about Setting up the Python Environment in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -67,7 +67,7 @@ export const pythonLesson3: Course = {
   "title": "Your First Python Program",
   "description": "Learn everything you need to know about Your First Python Program in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -98,7 +98,7 @@ export const pythonLesson4: Course = {
   "title": "Understanding Variables and Data Types",
   "description": "Learn everything you need to know about Understanding Variables and Data Types in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -129,7 +129,7 @@ export const pythonLesson5: Course = {
   "title": "Numbers and Math Operations",
   "description": "Learn everything you need to know about Numbers and Math Operations in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -160,7 +160,7 @@ export const pythonLesson6: Course = {
   "title": "Strings and String Formatting",
   "description": "Learn everything you need to know about Strings and String Formatting in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -191,7 +191,7 @@ export const pythonLesson7: Course = {
   "title": "Booleans and Logic",
   "description": "Learn everything you need to know about Booleans and Logic in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -222,7 +222,7 @@ export const pythonLesson8: Course = {
   "title": "Getting User Input",
   "description": "Learn everything you need to know about Getting User Input in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -253,7 +253,7 @@ export const pythonLesson9: Course = {
   "title": "Type Casting in Python",
   "description": "Learn everything you need to know about Type Casting in Python in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -284,7 +284,7 @@ export const pythonLesson10: Course = {
   "title": "Python Operators Explained",
   "description": "Learn everything you need to know about Python Operators Explained in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -315,7 +315,7 @@ export const pythonLesson11: Course = {
   "title": "If...Else Statements",
   "description": "Learn everything you need to know about If...Else Statements in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -346,7 +346,7 @@ export const pythonLesson12: Course = {
   "title": "The Elif Statement",
   "description": "Learn everything you need to know about The Elif Statement in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -377,7 +377,7 @@ export const pythonLesson13: Course = {
   "title": "Nested If Statements",
   "description": "Learn everything you need to know about Nested If Statements in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -408,7 +408,7 @@ export const pythonLesson14: Course = {
   "title": "Understanding the While Loop",
   "description": "Learn everything you need to know about Understanding the While Loop in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -439,7 +439,7 @@ export const pythonLesson15: Course = {
   "title": "Breaking out of While Loops",
   "description": "Learn everything you need to know about Breaking out of While Loops in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -470,7 +470,7 @@ export const pythonLesson16: Course = {
   "title": "The For Loop",
   "description": "Learn everything you need to know about The For Loop in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -501,7 +501,7 @@ export const pythonLesson17: Course = {
   "title": "Iterating over Ranges",
   "description": "Learn everything you need to know about Iterating over Ranges in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -532,7 +532,7 @@ export const pythonLesson18: Course = {
   "title": "Break and Continue in For Loops",
   "description": "Learn everything you need to know about Break and Continue in For Loops in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -563,7 +563,7 @@ export const pythonLesson19: Course = {
   "title": "Nested Loops",
   "description": "Learn everything you need to know about Nested Loops in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -594,7 +594,7 @@ export const pythonLesson20: Course = {
   "title": "List Comprehension Basics",
   "description": "Learn everything you need to know about List Comprehension Basics in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -625,7 +625,7 @@ export const pythonLesson21: Course = {
   "title": "Introduction to Python Lists",
   "description": "Learn everything you need to know about Introduction to Python Lists in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -656,7 +656,7 @@ export const pythonLesson22: Course = {
   "title": "List Methods and Operations",
   "description": "Learn everything you need to know about List Methods and Operations in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -687,7 +687,7 @@ export const pythonLesson23: Course = {
   "title": "Slicing Lists",
   "description": "Learn everything you need to know about Slicing Lists in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -718,7 +718,7 @@ export const pythonLesson24: Course = {
   "title": "Introduction to Tuples",
   "description": "Learn everything you need to know about Introduction to Tuples in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -749,7 +749,7 @@ export const pythonLesson25: Course = {
   "title": "Tuple Packing and Unpacking",
   "description": "Learn everything you need to know about Tuple Packing and Unpacking in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -780,7 +780,7 @@ export const pythonLesson26: Course = {
   "title": "Introduction to Dictionaries",
   "description": "Learn everything you need to know about Introduction to Dictionaries in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -811,7 +811,7 @@ export const pythonLesson27: Course = {
   "title": "Dictionary Methods",
   "description": "Learn everything you need to know about Dictionary Methods in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -842,7 +842,7 @@ export const pythonLesson28: Course = {
   "title": "Iterating over Dictionaries",
   "description": "Learn everything you need to know about Iterating over Dictionaries in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -873,7 +873,7 @@ export const pythonLesson29: Course = {
   "title": "Introduction to Sets",
   "description": "Learn everything you need to know about Introduction to Sets in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -904,7 +904,7 @@ export const pythonLesson30: Course = {
   "title": "Set Operations (Union, Intersection)",
   "description": "Learn everything you need to know about Set Operations (Union, Intersection) in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -935,7 +935,7 @@ export const pythonLesson31: Course = {
   "title": "Defining Your First Function",
   "description": "Learn everything you need to know about Defining Your First Function in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -966,7 +966,7 @@ export const pythonLesson32: Course = {
   "title": "Function Arguments and Parameters",
   "description": "Learn everything you need to know about Function Arguments and Parameters in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -997,7 +997,7 @@ export const pythonLesson33: Course = {
   "title": "Default Parameter Values",
   "description": "Learn everything you need to know about Default Parameter Values in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1028,7 +1028,7 @@ export const pythonLesson34: Course = {
   "title": "Return Values from Functions",
   "description": "Learn everything you need to know about Return Values from Functions in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1059,7 +1059,7 @@ export const pythonLesson35: Course = {
   "title": "Keyword Arguments (*kwargs)",
   "description": "Learn everything you need to know about Keyword Arguments (*kwargs) in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1090,7 +1090,7 @@ export const pythonLesson36: Course = {
   "title": "Arbitrary Arguments (*args)",
   "description": "Learn everything you need to know about Arbitrary Arguments (*args) in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1121,7 +1121,7 @@ export const pythonLesson37: Course = {
   "title": "Variable Scope (Local vs Global)",
   "description": "Learn everything you need to know about Variable Scope (Local vs Global) in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1152,7 +1152,7 @@ export const pythonLesson38: Course = {
   "title": "Lambda Functions",
   "description": "Learn everything you need to know about Lambda Functions in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1183,7 +1183,7 @@ export const pythonLesson39: Course = {
   "title": "Map, Filter, and Reduce",
   "description": "Learn everything you need to know about Map, Filter, and Reduce in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1214,7 +1214,7 @@ export const pythonLesson40: Course = {
   "title": "Docstrings and Function Documentation",
   "description": "Learn everything you need to know about Docstrings and Function Documentation in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1245,7 +1245,7 @@ export const pythonLesson41: Course = {
   "title": "Introduction to Object-Oriented Programming",
   "description": "Learn everything you need to know about Introduction to Object-Oriented Programming in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1276,7 +1276,7 @@ export const pythonLesson42: Course = {
   "title": "Classes and Objects",
   "description": "Learn everything you need to know about Classes and Objects in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1307,7 +1307,7 @@ export const pythonLesson43: Course = {
   "title": "The __init__ Method",
   "description": "Learn everything you need to know about The __init__ Method in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1338,7 +1338,7 @@ export const pythonLesson44: Course = {
   "title": "Instance vs Class Variables",
   "description": "Learn everything you need to know about Instance vs Class Variables in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1369,7 +1369,7 @@ export const pythonLesson45: Course = {
   "title": "Class Methods and Static Methods",
   "description": "Learn everything you need to know about Class Methods and Static Methods in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1400,7 +1400,7 @@ export const pythonLesson46: Course = {
   "title": "Inheritance in Python",
   "description": "Learn everything you need to know about Inheritance in Python in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1431,7 +1431,7 @@ export const pythonLesson47: Course = {
   "title": "Method Overriding",
   "description": "Learn everything you need to know about Method Overriding in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1462,7 +1462,7 @@ export const pythonLesson48: Course = {
   "title": "Polymorphism and Duck Typing",
   "description": "Learn everything you need to know about Polymorphism and Duck Typing in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1493,7 +1493,7 @@ export const pythonLesson49: Course = {
   "title": "Encapsulation and Private Variables",
   "description": "Learn everything you need to know about Encapsulation and Private Variables in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [
@@ -1524,7 +1524,7 @@ export const pythonLesson50: Course = {
   "title": "Magic Methods (Dunder Methods)",
   "description": "Learn everything you need to know about Magic Methods (Dunder Methods) in Python. This comprehensive guide covers syntax, examples, and best practices.",
   "category": "Python Development",
-  "author": "Gnanadhan",
+  "author": "BackendStack",
   "date": "May 9, 2026",
   "readTime": "5 min read",
   "keywords": [

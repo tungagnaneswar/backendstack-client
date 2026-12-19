@@ -1,3 +1,4 @@
+import { siteUrl } from "@/shared/constants/site";
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -5,8 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/admin/", "/login/", "/register/"],
+      disallow: ["/api/", "/admin", "/analytics", "/users", "/content", "/profile", "/dashboard", "/login", "/register"],
     },
-    sitemap: "https://gnanadhan.com/sitemap.xml",
+    sitemap: siteUrl("/sitemap.xml"),
   };
 }

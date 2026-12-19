@@ -16,14 +16,14 @@ export const courses: Course[] = [
     {
         id: "java-programming",
         title: "Java Programming",
-        description: "Master Object-Oriented Programming with Java. Build Scalable Applications and Prepare for Enterprise Development.",
+        description: "Go from a Java class to a tested Spring Boot API with collections, concurrency, JDBC and transactions.",
         icon: "Coffee",
         color: "from-orange-500/10 to-red-500/10",
         iconColor: "text-orange-600",
         iconBg: "bg-orange-100",
         borderColor: "border-orange-100",
         level: "Beginner to Advanced",
-        topics: ["OOP Concepts", "Collections", "Multithreading", "Spring Framework"],
+        topics: ["JVM", "OOP", "Collections", "Streams", "Concurrency", "JDBC", "Spring Boot", "REST", "JUnit"],
         slug: "java",
     },
     {
@@ -55,7 +55,7 @@ export const courses: Course[] = [
     {
         id: "system-design",
         title: "System Design",
-        description: "Learn to Architect Large-Scale Systems. Design Patterns, Scalability, and Best Practices.",
+        description: "Trace requests through load balancers, caches and message queues. Explore the trade-offs of distributed systems.",
         icon: "Network",
         color: "from-indigo-500/10 to-purple-500/10",
         iconColor: "text-indigo-600",
@@ -94,14 +94,14 @@ export const courses: Course[] = [
     {
         id: "databases",
         title: "Databases & SQL",
-        description: "Design and Manage Databases. Learn SQL, NoSQL, Indexing, and Optimization for High-Performance Applications.",
+        description: "Build a book reservation service with PostgreSQL and Java. Learn SQL, data modeling, transactions, indexing and JDBC.",
         icon: "Database",
         color: "from-emerald-500/10 to-teal-500/10",
         iconColor: "text-emerald-600",
         iconBg: "bg-emerald-100",
         borderColor: "border-emerald-100",
         level: "Beginner to Advanced",
-        topics: ["SQL", "MongoDB", "PostgreSQL", "Performance Tuning"],
+        topics: ["PostgreSQL", "SQL joins", "Transactions", "Indexes", "Java JDBC"],
         slug: "databases",
     },
     {

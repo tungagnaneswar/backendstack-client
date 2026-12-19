@@ -2,11 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { 
-    ArrowUpRight, CheckCircle2, Bookmark, Share2, 
-    Check, MapPin, Clock, GraduationCap, Banknote, 
-    ExternalLink, BookOpen, Coffee, Layers, Network, 
-    ShieldCheck, Sparkles, X
+import {
+  ArrowUpRight, CheckCircle2, Bookmark, Share2, Check, MapPin, Clock, GraduationCap, Banknote, BookOpen, Coffee, Layers, Network, ShieldCheck, Sparkles, X
 } from 'lucide-react';
 import { CuratedJob } from '../types';
 
@@ -76,7 +73,7 @@ export function JobDetailPane({ job, isSaved, onToggleSave, onCloseMobile }: Job
                             )}
                         </div>
                         <span className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
-                            Sourced via <strong className="text-foreground">{job.source}</strong> · {job.postedAt}
+                            Sourced via <strong className="text-foreground">{job.source}</strong>
                         </span>
                     </div>
                 </div>
@@ -132,7 +129,7 @@ export function JobDetailPane({ job, isSaved, onToggleSave, onCloseMobile }: Job
                     rel="noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-[14px] shadow-sm transition-all duration-150 hover:-translate-y-0.5 group"
                 >
-                    <span>Apply on Official Portal</span>
+                    <span>Visit career portal</span>
                     <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
 
@@ -204,7 +201,7 @@ export function JobDetailPane({ job, isSaved, onToggleSave, onCloseMobile }: Job
                         <span>Prepare for this role</span>
                     </div>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                        Sharpen your technical fundamentals before your assessment with Gnanadhan&apos;s free curriculum:
+                        Sharpen your technical fundamentals before your assessment with BackendStack&apos;s free curriculum:
                     </p>
                     <div className="flex flex-wrap gap-2 pt-1">
                         {isJavaOrBackend && (
@@ -217,10 +214,10 @@ export function JobDetailPane({ job, isSaved, onToggleSave, onCloseMobile }: Job
                         )}
                         {isDsa && (
                             <Link 
-                                href="/courses/dsa" 
+                                href="/courses"
                                 className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline bg-card px-2.5 py-1 rounded-md border border-border"
                             >
-                                <Layers className="w-3 h-3 text-pink-500" /> DSA Patterns →
+                                <Layers className="w-3 h-3 text-pink-500" /> Browse courses →
                             </Link>
                         )}
                         {isSysDesign && (
@@ -244,7 +241,7 @@ export function JobDetailPane({ job, isSaved, onToggleSave, onCloseMobile }: Job
                 <div className="flex items-start gap-2 text-[11px] text-muted-foreground pt-4 border-t border-border/60">
                     <ShieldCheck className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                     <span>
-                        Verified listing sourced from public announcements. Always confirm deadline and eligibility directly on the company&apos;s official portal before submitting.
+                        Check the official portal for availability, deadlines and eligibility before applying.
                     </span>
                 </div>
             </div>

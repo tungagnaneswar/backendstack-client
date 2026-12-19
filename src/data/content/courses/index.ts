@@ -1,3 +1,4 @@
+import { gettingStarted, modernJava, backendJava } from "./java/backend";
 import { javaOverviewLesson } from "./java/java";
 import { javaBasicsCourses } from "./java/java-basics";
 import { javaOopCourses } from "./java/java-oop";
@@ -28,11 +29,14 @@ export type Course = {
 
 // All lessons across tracks (single registry)
 const lessons: Course[] = [
-  javaOverviewLesson as Course,
+  javaOverviewLesson,
+  ...gettingStarted,
   ...javaBasicsCourses,
   ...javaOopCourses,
   ...javaOopCourses2,
   ...javaAdvancedCourses,
+  ...modernJava,
+  ...backendJava,
   ...systemDesignLessons,
   ...pythonLessons,
   ...databasesCourses,

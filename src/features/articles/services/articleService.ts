@@ -4,16 +4,16 @@ export const articleService = {
     async getAllArticles() {
         try {
             return await api.get("/articles");
-        } catch (error: any) {
-            throw new Error(error.message || "Failed to fetch articles");
+        } catch (error) {
+            throw error instanceof Error ? error : new Error("Failed to fetch articles");
         }
     },
 
     async getArticle(slug: string) {
         try {
             return await api.get(`/articles/${slug}`);
-        } catch (error: any) {
-            throw new Error(error.message || "Failed to fetch article");
+        } catch (error) {
+            throw error instanceof Error ? error : new Error("Failed to fetch article");
         }
     },
 };

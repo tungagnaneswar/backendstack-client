@@ -5,8 +5,8 @@ export const introToReact: Course = {
   title: "Getting Started with React",
   description: "Learn the fundamentals of React, Components, and JSX to build modern interactive user interfaces.",
   category: "React & Frontend",
-  author: "Gnanadhan",
-  date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+  author: "BackendStack",
+  date: "",
   readTime: "6 min read",
   keywords: ["React", "Frontend", "JSX", "Components"],
   sections: [
@@ -43,8 +43,8 @@ export const reactHooks: Course = {
   title: "Mastering React Hooks",
   description: "Understand useState, useEffect, and how to manage state in functional components.",
   category: "React & Frontend",
-  author: "Gnanadhan",
-  date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+  author: "BackendStack",
+  date: "",
   readTime: "8 min read",
   keywords: ["React", "Hooks", "useState", "useEffect"],
   sections: [

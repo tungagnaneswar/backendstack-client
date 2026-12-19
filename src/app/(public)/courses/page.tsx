@@ -1,12 +1,14 @@
-import { CoursesPage } from "@/features/courses/pages/CoursesPage";
 import type { Metadata } from "next";
+import { getCourses } from "@/shared/api/catalog";
+import { CoursesPage } from "@/features/courses/pages/CoursesPage";
 
 export const metadata: Metadata = {
-  title: "Courses | Gnanadhan",
-  description:
-    "Browse structured courses from fundamentals to advanced topics. Learn with clear explanations and hands-on paths.",
+  title: "Courses",
+  alternates: { canonical: "/courses" },
+  description: "Study Java, SQL and system design with free, self-paced lessons.",
 };
 
-export default function Page() {
-  return <CoursesPage />;
+export default async function Page() {
+  const { available: availableTracks } = await getCourses();
+  return <CoursesPage courses={availableTracks} />;
 }

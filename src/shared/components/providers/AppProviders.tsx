@@ -1,18 +1,21 @@
 'use client';
 
 import React from 'react';
+import { LearningProvider } from "@/shared/context/LearningContext";
 import { AuthProvider } from '@/shared/context/AuthContext';
-import { UserProvider } from '@/shared/context/UserContext';
+import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from '@/shared/context/ThemeContext';
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
     return (
-        <ThemeProvider>
-            <AuthProvider>
-                <UserProvider>
-                    {children}
-                </UserProvider>
-            </AuthProvider>
-        </ThemeProvider>
+        <AuthProvider>
+            <LearningProvider>
+                <ThemeProvider>
+                    <MotionConfig reducedMotion="user">
+                        {children}
+                    </MotionConfig>
+                </ThemeProvider>
+            </LearningProvider>
+        </AuthProvider>
     );
 }

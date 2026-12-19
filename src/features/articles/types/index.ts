@@ -73,3 +73,5 @@ export type Article = {
     updateCadence: string;
     sections: ArticleSection[];
 };
+
+export type ArticleSummary = Pick<Article, "slug" | "title" | "excerpt" | "tags" | "coverImage" | "coverTheme" | "highlights" | "readTime">;

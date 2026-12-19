@@ -1,22 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Calendar, Clock, Sparkles } from "lucide-react";
-import { getArticleBySlug, getArticles } from "@/data/content/articles";
+import { getArticle, getArticles } from "@/shared/api/catalog";
 import { ArticleRenderer } from "@/features/articles/components/article-renderer";
 import { ArticleCard } from "@/features/articles/components/ArticleCard";
 import { Badge } from "@/shared/ui/badge";
 import { buttonVariants } from "@/shared/ui/button";
 import { PageHeader } from "@/shared/ui/page-header";
 
-export function ArticlePage({ slug }: { slug: string }) {
-    const article = getArticleBySlug(slug);
-
-    if (!article) {
-        notFound();
-    }
-
-    const related = getArticles().filter((item) => item.slug !== slug).slice(0, 2);
+export async function ArticlePage({ slug }: { slug: string }) {
+    const [article, summaries] = await Promise.all([getArticle(slug), getArticles()]);
+    const related = summaries.filter((item) => item.slug !== slug).slice(0, 2);
 
     return (
         <main className="min-h-screen bg-background text-foreground">

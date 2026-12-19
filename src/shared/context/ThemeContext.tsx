@@ -1,68 +1,47 @@
-'use client';
+"use client";
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
-type Theme = 'dark' | 'light';
+import { useLearning } from "./LearningContext";
 
-interface ThemeContextValue {
-  theme: Theme;
-  toggleTheme: () => void;
-}
-
-const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'dark',
-  toggleTheme: () => {},
+type Theme = "light" | "dark";
+const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void }>({
+  theme: "dark", toggleTheme: () => {},
 });
 
-/**
- * ThemeProvider — manages light/dark mode for the entire application.
- *
- * Priority order (highest → lowest):
- *  1. User's explicit choice (saved in localStorage)
- *  2. System preference (prefers-color-scheme)
- *  3. Default: dark
- */
+function current(): Theme {
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
+function subscribe(notify: () => void) {
+  window.addEventListener("theme-change", notify);
+  return () => window.removeEventListener("theme-change", notify);
+}
+
+function applyTheme(dark: boolean) {
+  document.documentElement.classList.toggle("dark", dark);
+  try {
+    localStorage.setItem("gnanadhan-theme", current());
+  } catch {
+    // The current page can still change themes if browser storage is disabled.
+  }
+  window.dispatchEvent(new Event("theme-change"));
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark');
-  const [mounted, setMounted] = useState(false);
-
+  const theme = useSyncExternalStore(subscribe, current, () => "dark" as const);
+  const { data, store } = useLearning();
   useEffect(() => {
-    // On mount: resolve initial theme
-    const stored = localStorage.getItem('gnanadhan-theme') as Theme | null;
-    if (stored === 'light' || stored === 'dark') {
-      // User has an explicit saved preference
-      setTheme(stored);
-    } else {
-      // No saved preference → check system preference, fallback to dark
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      // Default is dark; only switch to light if system says light
-      // But per product requirement: default is dark regardless of system pref.
-      // System pref is only used on very first ever visit (no localStorage).
-      setTheme(prefersDark ? 'dark' : 'light');
+    if (typeof data.darkMode === "boolean" && data.darkMode !== (current() === "dark")) {
+      applyTheme(data.darkMode);
     }
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('gnanadhan-theme', theme);
-  }, [theme, mounted]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  }, [data.darkMode]);
+  function toggleTheme() {
+    const dark = current() !== "dark";
+    applyTheme(dark);
+    store.theme(dark);
+  }
+  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {

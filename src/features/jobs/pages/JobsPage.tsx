@@ -1,22 +1,20 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { createSavedIdsHook } from "@/shared/hooks/useSavedIds";
+import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { 
-    Sparkles, ArrowRight, Search, Briefcase, MapPin, 
-    GraduationCap, CheckCircle2, ShieldCheck, Clock, 
-    Send, BookOpen, Coffee, Layers, Network, Bookmark,
-    X, Filter
+import {
+  Sparkles, ArrowRight, Search, Briefcase, GraduationCap, ShieldCheck, Clock, BookOpen, Coffee, Layers, Network, Bookmark, X
 } from 'lucide-react';
-import { curatedJobs, curationPillars } from '../data/jobsData';
-import { CuratedJob, JobCategory } from '../types';
+import { CuratedJob } from '../types';
 import { JobCard } from '../components/JobCard';
 import { JobDetailPane } from '../components/JobDetailPane';
-import { SubmitJobLeadModal } from '../components/SubmitJobLeadModal';
 import { Input } from '@/shared/ui/input';
 import { EmptyState } from '@/shared/ui/empty-state';
 
-export function JobsPage() {
+const useSavedJobs = createSavedIdsHook("jobs", "gnanadhan_saved_jobs");
+
+export function JobsPage({ curatedJobs }: { curatedJobs: CuratedJob[] }) {
     const [selectedCategory, setSelectedCategory] = useState<string>('All');
     const [selectedLocation, setSelectedLocation] = useState<string>('All');
     const [selectedBatch, setSelectedBatch] = useState<string>('All');
@@ -24,39 +22,16 @@ export function JobsPage() {
     const [onlySaved, setOnlySaved] = useState<boolean>(false);
 
     // Bookmarked jobs
-    const [savedJobIds, setSavedJobIds] = useState<string[]>([]);
+    const [savedJobIds, toggleSaved] = useSavedJobs();
     
     // Active job for Master-Detail inspection
-    const [selectedJob, setSelectedJob] = useState<CuratedJob | null>(curatedJobs[0] || null);
+    const [selection, setSelectedJob] = useState<CuratedJob | null>(curatedJobs[0] || null);
     const [isMobileDetailOpen, setIsMobileDetailOpen] = useState<boolean>(false);
 
-    const [isSubmitModalOpen, setIsSubmitModalOpen] = useState<boolean>(false);
 
-    // Load saved bookmarks from localStorage
-    useEffect(() => {
-        try {
-            const stored = localStorage.getItem('gnanadhan_saved_jobs');
-            if (stored) {
-                setSavedJobIds(JSON.parse(stored));
-            }
-        } catch {
-            // Ignore storage errors
-        }
-    }, []);
-
-    const handleToggleSave = (jobId: string, e?: React.MouseEvent) => {
-        if (e) e.stopPropagation();
-        setSavedJobIds((prev) => {
-            const next = prev.includes(jobId) 
-                ? prev.filter(id => id !== jobId) 
-                : [...prev, jobId];
-            try {
-                localStorage.setItem('gnanadhan_saved_jobs', JSON.stringify(next));
-            } catch {
-                // Ignore storage errors
-            }
-            return next;
-        });
+    const handleToggleSave = (jobId: string, event?: React.MouseEvent) => {
+        event?.stopPropagation();
+        toggleSaved(jobId);
     };
 
     // Filtering logic
@@ -97,18 +72,9 @@ export function JobsPage() {
 
             return matchesCategory && matchesLocation && matchesBatch && matchesSearch;
         });
-    }, [selectedCategory, selectedLocation, selectedBatch, searchQuery, onlySaved, savedJobIds]);
+    }, [curatedJobs, selectedCategory, selectedLocation, selectedBatch, searchQuery, onlySaved, savedJobIds]);
 
-    // Keep selected job in sync if filter changes
-    useEffect(() => {
-        if (filteredJobs.length > 0) {
-            if (!selectedJob || !filteredJobs.some(j => j.id === selectedJob.id)) {
-                setSelectedJob(filteredJobs[0]);
-            }
-        } else {
-            setSelectedJob(null);
-        }
-    }, [filteredJobs, selectedJob]);
+    const selectedJob = filteredJobs.find(job => job.id === selection?.id) ?? filteredJobs[0] ?? null;
 
     const handleSelectJob = (job: CuratedJob) => {
         setSelectedJob(job);
@@ -137,33 +103,23 @@ export function JobsPage() {
                         <div>
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-[12px] font-semibold text-primary mb-3 shadow-xs">
                                 <Sparkles className="w-3.5 h-3.5 text-primary" />
-                                <span>Curated Tech Hiring · Sourced from LinkedIn & Twitter/X</span>
+                                <span>Career resources</span>
                             </div>
                             <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-foreground tracking-tight leading-tight">
-                                Tech Jobs & Off-Campus Drives
+                                Tech roles and hiring portals
                             </h1>
                             <p className="text-sm text-muted-foreground mt-2 max-w-xl font-normal leading-relaxed">
-                                Direct external links to official company portals. Scouted daily so you never miss an active hiring drive.
+                                Use these role examples to explore employers. Check each company’s career portal for current openings, salary and eligibility.
                             </p>
                         </div>
 
-                        {/* Quick Stats & Submit Button */}
-                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                            <button
-                                onClick={() => setIsSubmitModalOpen(true)}
-                                className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-bold text-[13px] shadow-xs transition-all duration-150 hover:-translate-y-0.5"
-                            >
-                                <Send className="w-4 h-4" />
-                                <span>Submit a Hiring Lead</span>
-                            </button>
-                        </div>
                     </div>
 
                     {/* Trust Highlights Row */}
                     <div className="flex flex-wrap items-center gap-6 text-[12px] text-muted-foreground pt-5 mt-6 border-t border-border/60">
                         <span className="flex items-center gap-1.5 font-medium">
                             <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-                            100% Direct Official Links
+                            Company career links
                         </span>
                         <span className="flex items-center gap-1.5 font-medium">
                             <GraduationCap className="w-4 h-4 text-primary shrink-0" />
@@ -171,7 +127,7 @@ export function JobsPage() {
                         </span>
                         <span className="flex items-center gap-1.5 font-medium">
                             <Clock className="w-4 h-4 text-amber-500 shrink-0" />
-                            Updated Daily
+                            Check availability with the employer
                         </span>
                     </div>
                 </div>
@@ -321,7 +277,7 @@ export function JobsPage() {
                                 <EmptyState
                                     icon={Briefcase}
                                     title="No matching opportunities"
-                                    description="Try clearing your batch or location filters to see all active listings."
+                                    description="Try clearing your batch or location filters to see all roles."
                                 />
                                 <button
                                     onClick={resetFilters}
@@ -369,7 +325,7 @@ export function JobsPage() {
                             Prepare before you apply
                         </h2>
                         <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-                            Clear technical coding assessments and machine-coding rounds with Gnanadhan&apos;s 100% free curriculum.
+                            Clear technical coding assessments and machine-coding rounds with BackendStack&apos;s 100% free curriculum.
                         </p>
                     </div>
 
@@ -394,20 +350,20 @@ export function JobsPage() {
                         </Link>
 
                         <Link
-                            href="/courses/dsa"
+                            href="/courses/databases"
                             className="group p-6 rounded-2xl bg-card border border-border hover:border-primary/40 hover:shadow-md transition-all flex flex-col"
                         >
                             <div className="w-11 h-11 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center mb-4">
                                 <Layers className="w-5 h-5" />
                             </div>
                             <h3 className="text-[16px] font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                                Data Structures & Algorithms
+                                Databases & SQL
                             </h3>
                             <p className="text-[13px] text-muted-foreground leading-relaxed flex-1">
-                                Practice Two Pointers, Sliding Window, Trees, and DP patterns frequently tested in online coding assessments.
+                                Practice joins, aggregation, window functions and database optimization.
                             </p>
                             <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-[12px] font-bold text-primary">
-                                <span>Start DSA Track</span>
+                                <span>Study SQL</span>
                                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                             </div>
                         </Link>
@@ -434,11 +390,6 @@ export function JobsPage() {
                 </div>
             </section>
 
-            {/* ── Submit Modal ──────────────────────────────────────────────── */}
-            <SubmitJobLeadModal
-                isOpen={isSubmitModalOpen}
-                onClose={() => setIsSubmitModalOpen(false)}
-            />
         </main>
     );
 }

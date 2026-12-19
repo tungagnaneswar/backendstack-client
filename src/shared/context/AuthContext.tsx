@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { apiClient } from '../api/client';
 
 export interface User {
@@ -9,15 +9,18 @@ export interface User {
     name: string;
     email: string;
     avatar?: string;
-    role: 'student' | 'admin';
+    role: 'student' | 'admin' | 'superadmin';
 }
+
+interface Credentials { email: string; password: string }
+interface Registration extends Credentials { name: string }
 
 interface AuthContextType {
     user: User | null;
     isAuthenticated: boolean;
     isLoading: boolean;
-    login: (credentials: any) => Promise<void>;
-    registerUser: (userData: any) => Promise<void>;
+    login: (credentials: Credentials) => Promise<void>;
+    registerUser: (userData: Registration) => Promise<void>;
     logout: () => Promise<void>;
     refreshUser: () => Promise<void>;
 }
@@ -28,7 +31,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const router = useRouter();
-    const pathname = usePathname();
 
     // Initial session validation
     useEffect(() => {
@@ -42,7 +44,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 } else {
                     setUser(null);
                 }
-            } catch (err) {
+            } catch {
                 // If it fails (e.g., no valid cookie/token), we silently fail and remain unauthenticated.
                 setUser(null);
             } finally {
@@ -52,7 +54,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         checkAuth();
     }, []);
 
-    const login = async (credentials: any) => {
+    const login = async (credentials: Credentials) => {
         setIsLoading(true);
         try {
             const response = await apiClient.post('/auth/login', credentials);
@@ -63,23 +65,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             }
 
             setUser(userData);
-
-            // Handle redirect rules
-            if (pathname === '/login') {
-                const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
-                const redirectParam = urlParams?.get('redirect');
-                if (redirectParam && redirectParam.startsWith('/')) {
-                    router.push(redirectParam);
-                } else {
-                    router.push(userData.role === 'admin' ? '/admin' : '/dashboard');
-                }
-            }
         } finally {
             setIsLoading(false);
         }
     };
 
-    const registerUser = async (userDataPayload: any) => {
+    const registerUser = async (userDataPayload: Registration) => {
         setIsLoading(true);
         try {
             const response = await apiClient.post('/auth/register', userDataPayload);
@@ -90,10 +81,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             }
 
             setUser(userData);
-
-            if (pathname === '/register') {
-                router.push('/dashboard');
-            }
         } finally {
             setIsLoading(false);
         }
@@ -115,7 +102,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         try {
             const response = await apiClient.get('/auth/me');
             setUser(response.data.data);
-        } catch (err) {
+        } catch {
             setUser(null);
         }
     };

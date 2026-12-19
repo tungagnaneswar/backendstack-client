@@ -3,24 +3,18 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Sparkles, MessageSquare, ShieldCheck, ArrowRight, Search, CheckCircle2, Compass, Zap } from "lucide-react";
-import { getArticles } from "@/data/content/articles";
+import type { ArticleSummary } from "../types";
 import { ArticleCard } from "@/features/articles/components/ArticleCard";
 import { EmptyState } from "@/shared/ui/empty-state";
 import { Input } from "@/shared/ui/input";
 
-export function ArticlesPage() {
-    const allArticles = useMemo(() => getArticles(), []);
+export function ArticlesPage({ allArticles }: { allArticles: ArticleSummary[] }) {
     const [selectedCategory, setSelectedCategory] = useState<string>("All");
     const [searchQuery, setSearchQuery] = useState<string>("");
 
     const filteredArticles = useMemo(() => {
         return allArticles.filter((article) => {
-            const matchesCategory =
-                selectedCategory === "All" ||
-                (selectedCategory === "Claude" && article.slug === "claude-ai") ||
-                (selectedCategory === "ChatGPT" && article.slug === "chatgpt") ||
-                (selectedCategory === "Gemini" && article.slug === "gemini-ai");
-
+            const matchesCategory = selectedCategory === "All" || article.slug === selectedCategory;
             const q = searchQuery.toLowerCase().trim();
             const matchesSearch =
                 !q ||
@@ -45,18 +39,18 @@ export function ArticlesPage() {
                     {/* Platform feature badge */}
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-[13px] font-semibold text-primary mb-6 shadow-xs">
                         <Sparkles className="w-3.5 h-3.5 text-primary" />
-                        <span>Engineering Field-Guides · 100% Free · Tested on Real Code</span>
+                        <span>Developer guides</span>
                     </div>
 
                     <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-foreground tracking-tight leading-[1.12] mb-6">
                         AI assistants,{' '}
                         <span className="gradient-text">
-                            field-tested & explained.
+                            explained.
                         </span>
                     </h1>
 
                     <p className="text-base md:text-lg text-muted-foreground mb-8 leading-relaxed max-w-2xl mx-auto font-normal">
-                        Unbiased, deep technical breakdowns of Claude, ChatGPT, and Gemini. Master each model's internal reasoning, token dynamics, and production workflows.
+                        Explore how Claude, ChatGPT and Gemini can help with coding, writing and technical research.
                     </p>
 
                     {/* CTAs */}
@@ -101,9 +95,10 @@ export function ArticlesPage() {
                         <div className="flex flex-wrap items-center gap-2">
                             {[
                                 { key: "All", label: `All Guides (${allArticles.length})` },
-                                { key: "Claude", label: "Claude (Anthropic)" },
-                                { key: "ChatGPT", label: "ChatGPT (OpenAI)" },
-                                { key: "Gemini", label: "Gemini (Google)" },
+                                ...allArticles.map(article => ({
+                                    key: article.slug,
+                                    label: article.title.split(":")[0],
+                                })),
                             ].map((tab) => (
                                 <button
                                     key={tab.key}
@@ -175,80 +170,24 @@ export function ArticlesPage() {
                     </div>
 
                     <div className="grid gap-5 md:grid-cols-3">
-                        {/* Claude Card */}
-                        <Link
-                            href="/articles/claude-ai"
-                            className="group rounded-2xl border border-border bg-card p-6 shadow-xs hover:border-amber-500/40 hover:shadow-md transition-all duration-200 flex flex-col"
-                        >
-                            <div className="flex items-center justify-between mb-4">
-                                <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 font-black text-sm">
-                                    CL
-                                </div>
-                                <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-0.5 rounded-full">
-                                    Anthropic
+                        {allArticles.map(article => (
+                            <Link
+                                key={article.slug}
+                                href={"/articles/" + article.slug}
+                                className="group rounded-2xl border border-border bg-card p-6 shadow-xs hover:border-primary/40 hover:shadow-md transition-all duration-200 flex flex-col"
+                            >
+                                <span className="text-xs font-semibold text-primary">{article.tags[0]}</span>
+                                <h3 className="mt-3 mb-2 text-base font-bold group-hover:text-primary">
+                                    {article.title.split(":")[0]}
+                                </h3>
+                                <p className="text-sm text-muted-foreground leading-relaxed flex-1">
+                                    {article.highlights.find(item => item.label === "Best at")?.value ?? article.excerpt}
+                                </p>
+                                <span className="mt-5 flex items-center gap-2 text-sm font-semibold">
+                                    Read guide <ArrowRight size={15} />
                                 </span>
-                            </div>
-                            <h3 className="text-[16px] font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                                Deep Reasoning & Architecture
-                            </h3>
-                            <p className="text-[13px] text-muted-foreground leading-relaxed flex-1">
-                                Choose Claude for complex architectural decisions, systematic refactoring, long-form synthesis, and subtle edge cases.
-                            </p>
-                            <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-[12px] font-bold text-primary">
-                                <span>Read Claude Guide</span>
-                                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                            </div>
-                        </Link>
-
-                        {/* ChatGPT Card */}
-                        <Link
-                            href="/articles/chatgpt"
-                            className="group rounded-2xl border border-border bg-card p-6 shadow-xs hover:border-emerald-500/40 hover:shadow-md transition-all duration-200 flex flex-col"
-                        >
-                            <div className="flex items-center justify-between mb-4">
-                                <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-black text-sm">
-                                    GP
-                                </div>
-                                <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
-                                    OpenAI
-                                </span>
-                            </div>
-                            <h3 className="text-[16px] font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                                Rapid Prototyping & Speed
-                            </h3>
-                            <p className="text-[13px] text-muted-foreground leading-relaxed flex-1">
-                                Choose ChatGPT for quick exploratory scripts, algorithm scaffolding, syntax debugging, and broad general knowledge.
-                            </p>
-                            <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-[12px] font-bold text-primary">
-                                <span>Read ChatGPT Guide</span>
-                                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                            </div>
-                        </Link>
-
-                        {/* Gemini Card */}
-                        <Link
-                            href="/articles/gemini-ai"
-                            className="group rounded-2xl border border-border bg-card p-6 shadow-xs hover:border-sky-500/40 hover:shadow-md transition-all duration-200 flex flex-col"
-                        >
-                            <div className="flex items-center justify-between mb-4">
-                                <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 font-black text-sm">
-                                    GM
-                                </div>
-                                <span className="text-[11px] font-bold text-sky-600 dark:text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded-full">
-                                    Google
-                                </span>
-                            </div>
-                            <h3 className="text-[16px] font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                                Massive Context & Multimodal
-                            </h3>
-                            <p className="text-[13px] text-muted-foreground leading-relaxed flex-1">
-                                Choose Gemini when analyzing large repository dumps, full PDF specs, audio/video walkthroughs, or Google Workspace data.
-                            </p>
-                            <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-[12px] font-bold text-primary">
-                                <span>Read Gemini Guide</span>
-                                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                            </div>
-                        </Link>
+                            </Link>
+                        ))}
                     </div>
                 </div>
             </section>

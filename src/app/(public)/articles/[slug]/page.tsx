@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { ArticlePage } from "@/features/articles/pages/ArticlePage";
-import { getArticleBySlug, getArticles } from "@/data/content/articles";
-
-export async function generateStaticParams() {
-  return getArticles().map((article) => ({ slug: article.slug }));
-}
+import { getArticle } from "@/shared/api/catalog";
 
 export async function generateMetadata({
   params,
@@ -12,17 +8,11 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
-
-  if (!article) {
-    return {
-      title: "Article not found | Gnanadhan",
-      description: "The article you are looking for does not exist.",
-    };
-  }
+  const article = await getArticle(slug);
 
   return {
-    title: `${article.title} | Gnanadhan`,
+    title: `${article.title}`,
+    alternates: { canonical: "/articles/" + slug },
     description: article.excerpt,
     keywords: article.tags,
   };

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About | Gnanadhan",
+  title: "About",
   description:
-    "Learn about Gnanadhan's mission to transform education globally through AI-powered technology.",
+    "Learn about our free lessons on Java, SQL and backend system design.",
 };
 
 export default function AboutLayout({

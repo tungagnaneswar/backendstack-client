@@ -1,7 +1,6 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 
-// We use a relative path here so that the browser sends requests to the Next.js frontend (Vercel).
-// Next.js will then proxy the request to the Render backend via the rewrites in next.config.ts.
+// Same origin in both modes. NGINX handles production traffic, Next rewrites handle local development.
 const baseURL = '/api';
 
 export const apiClient = axios.create({
@@ -19,10 +18,10 @@ export const apiClient = axios.create({
 let isRefreshing = false;
 let failedQueue: Array<{
     resolve: (token: string) => void;
-    reject: (error: any) => void;
+    reject: (error: unknown) => void;
 }> = [];
 
-const processQueue = (error: any, token: string | null = null) => {
+const processQueue = (error: unknown, token: string | null = null) => {
     failedQueue.forEach(prom => {
         if (error) {
             prom.reject(error);
@@ -79,8 +78,8 @@ apiClient.interceptors.response.use(
                 
                 // Only redirect if we're running in the browser and currently on a protected route
                 if (typeof window !== 'undefined') {
-                    const protectedPrefixes = ['/dashboard', '/profile', '/quizzes', '/my-courses', '/my-articles', '/admin'];
-                    const isProtected = protectedPrefixes.some(prefix => window.location.pathname.startsWith(prefix));
+                    const protectedPrefixes = ['/dashboard', '/profile', '/quizzes', '/my-articles', '/interview-prep', '/admin', '/analytics', '/users', '/content'];
+                    const isProtected = protectedPrefixes.some(prefix => window.location.pathname === prefix || window.location.pathname.startsWith(prefix + '/'));
                     if (isProtected) {
                         window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
                     }

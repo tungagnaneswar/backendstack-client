@@ -1,3 +1,4 @@
+import { siteUrl } from "@/shared/constants/site";
 import { Metadata } from "next";
 import {
   SectionWrapper,
@@ -18,17 +19,17 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Security | Gnanadhan",
+  title: "Security",
   description: "Learn how we keep your educational data secure.",
   openGraph: {
-    title: "Security | Gnanadhan",
+    title: "Security",
     description: "Learn how we keep your educational data secure.",
-    url: "https://gnanadhan.com/security",
-    siteName: "Gnanadhan",
+    url: siteUrl("/security"),
+    siteName: "BackendStack",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Security | Gnanadhan",
+    title: "Security",
     description: "Learn how we keep your educational data secure.",
   },
 };
@@ -79,7 +80,7 @@ export default function SecurityPage() {
       icon: Shield,
       title: "Security Overview",
       content:
-        "At Gnanadhan, the security of your educational data is our top priority. We employ industry-standard security measures and best practices to protect the confidentiality, integrity, and availability of our platform.",
+        "At BackendStack, the security of your educational data is our top priority. We employ industry-standard security measures and best practices to protect the confidentiality, integrity, and availability of our platform.",
     },
     {
       icon: Lock,
@@ -121,7 +122,7 @@ export default function SecurityPage() {
       icon: HeartHandshake,
       title: "Responsible Disclosure",
       content:
-        "Please send all vulnerability reports to security@gnanadhan.com. We ask that you do not disclose the vulnerability publicly until we have had a reasonable timeframe to address it. We appreciate your efforts in helping keep Gnanadhan secure for all learners.",
+        "Please send all vulnerability reports to security@gnanadhan.com. We ask that you do not disclose the vulnerability publicly until we have had a reasonable timeframe to address it. We appreciate your efforts in helping keep BackendStack secure for all learners.",
     },
   ];
 

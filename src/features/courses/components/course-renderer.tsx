@@ -1,13 +1,11 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { FadeIn } from "@/shared/ui/motion-wrapper";
-import { Badge } from "@/shared/ui/badge";
+import { LessonHeader } from "./lesson-header";
 import { Button } from "@/shared/ui/button";
 import {
-  Clock,
   BookOpen,
   ChevronUp,
   ChevronLeft,
@@ -15,42 +13,16 @@ import {
   Clipboard,
   Check,
   List,
-  User,
-  Calendar,
-  Lightbulb,
-  HelpCircle,
-  Wrench,
-  Globe,
-  Code2,
-  Star,
-  AlertTriangle,
-  MessageSquare,
-  FileText,
   Zap,
   X,
 } from "lucide-react";
-import { getCourseBySlug } from "@/data/content/courses/course-catalog";
 import type { Course } from "@/data/content/courses";
+import { StudyList } from "@/shared/components/layout/study-navigation";
 import { useProgress } from "@/shared/hooks/useProgress";
 
-// Map section titles to icons for visual identification
-const sectionIconMap: Record<string, React.ElementType> = {
-  "Easy Introduction": Lightbulb,
-  "What is it?": HelpCircle,
-  "Why it is important?": Star,
-  "How it works": Wrench,
-  "Real-world example": Globe,
-  "Code example": Code2,
-  "Key advantages": Zap,
-  "Common mistakes": AlertTriangle,
-  "Interview questions": MessageSquare,
-  "Quick summary": FileText,
-  "FAQ": HelpCircle,
-};
-
-function getSectionIcon(title: string): React.ElementType {
-  return sectionIconMap[title] || BookOpen;
-}
+import { getSectionIcon } from "./section-icon";
+import { useReadingProgress } from "@/shared/hooks/useReadingProgress";
+import { useScrollSpy } from "@/shared/hooks/useScrollSpy";
 
 // Simple markdown-to-JSX renderer
 function renderMarkdown(content: string) {
@@ -73,16 +45,16 @@ function renderMarkdown(content: string) {
       }
       i++; // skip closing ```
       elements.push(
-        <div key={key++} className="my-6 group relative">
+        <div key={key++} className="my-6 min-w-0 group relative">
           {lang && (
             <div className="flex items-center justify-between px-4 py-2.5 bg-neutral-800 border border-neutral-700/50 rounded-t-xl">
-              <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">
+              <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
                 {lang}
               </span>
               <CopyButton text={codeLines.join("\n")} />
             </div>
           )}
-          <pre
+          <pre tabIndex={0}
             className={`bg-neutral-900 text-neutral-100 p-5 overflow-x-auto text-[13.5px] leading-relaxed font-mono ${lang
               ? "rounded-b-xl border border-t-0 border-neutral-700/50"
               : "rounded-xl border border-neutral-700/50"
@@ -247,7 +219,7 @@ function renderMarkdown(content: string) {
               key={idx}
               className="flex items-start gap-3 text-[15px] text-neutral-700 dark:text-neutral-300 leading-relaxed"
             >
-              <span className="mt-0.5 w-6 h-6 rounded-full bg-neutral-100 dark:bg-muted flex items-center justify-center shrink-0 text-[12px] font-semibold text-neutral-500 dark:text-muted-foreground">
+              <span className="mt-0.5 w-6 h-6 rounded-full bg-neutral-100 dark:bg-muted flex items-center justify-center shrink-0 text-[12px] font-semibold text-muted-foreground">
                 {idx + 1}
               </span>
               <span>{renderInline(item)}</span>
@@ -371,17 +343,23 @@ function renderInline(text: string): React.ReactNode {
 // Copy button for code blocks
 function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setFailed(false);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setFailed(true);
+    }
   };
 
   return (
     <button
       onClick={handleCopy}
-      className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium text-neutral-400 hover:text-white hover:bg-neutral-700 transition-all duration-200"
+      className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium text-neutral-300 hover:text-white hover:bg-neutral-700 transition-all duration-200"
     >
       {copied ? (
         <>
@@ -391,72 +369,49 @@ function CopyButton({ text }: { text: string }) {
       ) : (
         <>
           <Clipboard className="w-3 h-3" />
-          Copy
+          {failed ? "Select and copy manually" : "Copy"}
         </>
       )}
     </button>
   );
 }
 
-export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: { lesson: Course; courseLessons?: Course[]; courseSlug?: string }) {
-  // Resolve course title for breadcrumb
-  const courseData = courseSlug ? getCourseBySlug(courseSlug) : null;
-  const courseTitle = courseData?.title || courseSlug;
+type CourseRendererProps = {
+  lesson: Course;
+  courseLessons: Pick<Course, "title" | "slug">[];
+  courseSlug: string;
+  courseTitle: string;
+  courseLevel: string;
+};
+
+export function CourseRenderer({ lesson, courseLessons, courseSlug, courseTitle, courseLevel }: CourseRendererProps) {
   const { completeLesson, isLessonCompleted } = useProgress();
-  const [activeSection, setActiveSection] = useState(lesson.sections[0]?.id || "");
   const [showTocMobile, setShowTocMobile] = useState(false);
-  const [showScrollTop, setShowScrollTop] = useState(false);
-  const [readProgress, setReadProgress] = useState(0);
-  const [visitedSections, setVisitedSections] = useState<Set<string>>(new Set());
-  const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
+  const sectionIds = useMemo(() => lesson.sections.map(section => section.id), [lesson.sections]);
+  const { progress: readProgress, showScrollTop, scrollToTop } = useReadingProgress();
+  const { activeSection, visitedSections, completionPercent, scrollToSection: goTo } = useScrollSpy(sectionIds);
+  const scrollToSection = useCallback((id: string) => {
+    setShowTocMobile(false);
+    goTo(id);
+  }, [goTo]);
 
   const isCompleted = isLessonCompleted(courseSlug, lesson.slug);
 
   // Next/Previous lesson navigation
   const currentIndex = useMemo(() => courseLessons.findIndex(a => a.slug === lesson.slug), [courseLessons, lesson.slug]);
-  const prevLesson = currentIndex > 0 ? courseLessons[currentIndex - 1] : null;
-  const nextLesson = currentIndex < courseLessons.length - 1 ? courseLessons[currentIndex + 1] : null;
-
-  const handleScroll = useCallback(() => {
-    const scrollY = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    setReadProgress(Math.min((scrollY / docHeight) * 100, 100));
-    setShowScrollTop(scrollY > 500);
-
-    // Determine active section
-    const offsets = lesson.sections
-      .map((s) => ({
-        id: s.id,
-        top: sectionRefs.current[s.id]?.offsetTop || 0,
-      }))
-      .sort((a, b) => a.top - b.top);
-
-    for (let i = offsets.length - 1; i >= 0; i--) {
-      if (scrollY >= offsets[i].top - 160) {
-        setActiveSection(offsets[i].id);
-        setVisitedSections(prev => new Set([...prev, offsets[i].id]));
-        break;
-      }
-    }
-  }, [lesson.sections]);
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
-
-  const scrollToSection = useCallback((id: string) => {
-    const el = sectionRefs.current[id];
-    if (el) {
-      window.scrollTo({ top: el.offsetTop - 120, behavior: "smooth" });
-      setShowTocMobile(false);
-    }
-  }, []);
+  const courseHref = "/courses/" + courseSlug;
+  const lessonLinks = courseLessons.map(item => ({
+    href: courseHref + "/" + item.slug,
+    title: item.title,
+    completed: isLessonCompleted(courseSlug, item.slug),
+  }));
+  const prevLesson = lessonLinks[currentIndex - 1];
+  const nextLesson = currentIndex >= 0 ? lessonLinks[currentIndex + 1] : undefined;
 
   // Keyboard navigation between sections
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || (e.target instanceof Element && e.target.closest("input, textarea, select, button, a, [contenteditable]"))) return;
       const currentIdx = lesson.sections.findIndex(s => s.id === activeSection);
       if (e.key === "ArrowDown" && currentIdx < lesson.sections.length - 1) {
         e.preventDefault();
@@ -470,107 +425,34 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeSection, lesson.sections, scrollToSection]);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const completionPercent = Math.round((visitedSections.size / lesson.sections.length) * 100);
-
   return (
     <>
-
       {/* Reading progress bar */}
-      <div className="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-transparent">
+      <div className="fixed top-16 lg:top-[72px] left-[var(--rail,0px)] right-0 z-40 h-[3px] bg-transparent">
         <div
-          className="h-full bg-gradient-to-r from-violet-600 via-violet-500 to-indigo-500 transition-all duration-150 ease-out"
+          className="h-full bg-primary"
           style={{ width: `${readProgress}%` }}
         />
       </div>
 
-
-      {/* Hero Section */}
-      <section className="pt-28 pb-12 lg:pt-36 lg:pb-16 bg-white dark:bg-background border-b border-border">
-        <div className="container-page max-w-4xl">
-          <FadeIn>
-            {/* Breadcrumb */}
-            {courseSlug && (
-              <nav className="flex items-center gap-2 text-[13px] text-neutral-400 dark:text-muted-foreground mb-6" aria-label="Breadcrumb">
-                <Link href="/courses" className="hover:text-primary transition-colors">Courses</Link>
-                <ChevronRight className="w-3.5 h-3.5" />
-                <Link href={`/courses/${courseSlug}`} className="hover:text-primary transition-colors">{courseTitle}</Link>
-                <ChevronRight className="w-3.5 h-3.5" />
-                <span className="text-foreground font-medium truncate max-w-[200px]">{lesson.title}</span>
-              </nav>
-            )}
-
-            <div className="flex items-center gap-3 mb-5">
-              <Badge className="bg-primary/10 text-primary border-primary/20 text-[11px] font-semibold px-3 py-1 rounded-full">
-                {lesson.category}
-              </Badge>
-              {currentIndex >= 0 && (
-                <span className="text-[12px] text-muted-foreground font-medium">
-                  Lesson {currentIndex + 1} of {courseLessons.length}
-                </span>
-              )}
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-neutral-900 dark:text-foreground tracking-tight leading-[1.15] mb-5">
-              {lesson.title}
-            </h1>
-
-            <p className="text-[17px] text-neutral-500 dark:text-muted-foreground leading-relaxed max-w-3xl mb-8">
-              {lesson.description}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-5 text-[13px] text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5" />
-                {lesson.author}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5" />
-                {lesson.date}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" />
-                {lesson.readTime}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5" />
-                {lesson.sections.length} sections
-              </span>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
+      <div className="pt-16 lg:pt-[72px]">
+        <LessonHeader
+          lesson={lesson}
+          courseTitle={courseTitle}
+          courseHref={courseHref}
+          courseLevel={courseLevel}
+          lessons={lessonLinks}
+          current={currentIndex}
+        />
+      </div>
 
       {/* Content Area */}
-      <section className="py-12 lg:py-16">
+      <section className="pt-6 pb-12 lg:pt-8 lg:pb-16">
         <div className="container-page">
-          <div className="flex gap-12 relative">
-            {/* Left Sidebar (Course Lessons Desktop) */}
-            <aside className="hidden lg:block w-64 shrink-0">
-              <div className="sticky top-28">
-                <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-widest mb-4">
-                  Course Lessons
-                </p>
-                <nav className="space-y-1 max-h-[calc(100vh-10rem)] overflow-y-auto pr-1">
-                  {courseLessons.map((a, idx) => {
-                    const isActive = a.slug === lesson.slug;
-                    return (
-                      <Link
-                        key={a.slug}
-                        href={`/courses/${courseSlug}/${a.slug}`}
-                        className={`block w-full text-left px-3 py-2 rounded-lg text-[13px] transition-all duration-200 ${isActive
-                          ? "bg-primary/10 text-primary font-semibold"
-                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                          }`}
-                      >
-                        <span className="font-medium mr-1.5">{idx + 1}.</span> {a.title}
-                      </Link>
-                    );
-                  })}
-                </nav>
+          <div className="lesson-columns relative">
+            <aside className="lesson-index hidden xl:block">
+              <div className="sticky top-24 flex max-h-[calc(100dvh-8rem)] flex-col">
+                <StudyList current={currentIndex} items={lessonLinks} label="Course lessons" />
               </div>
             </aside>
 
@@ -578,7 +460,7 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
             <button
               onClick={() => setShowTocMobile(!showTocMobile)}
               className="fixed bottom-20 right-4 z-40 lg:hidden w-12 h-12 rounded-full bg-neutral-900 text-white shadow-xl flex items-center justify-center hover:bg-neutral-800 transition-colors"
-              aria-label="Table of contents"
+              aria-expanded={showTocMobile} aria-label="Table of contents"
             >
               <List className="w-5 h-5" />
             </button>
@@ -605,7 +487,7 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                       <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest">
                         On this page
                       </p>
-                      <button onClick={() => setShowTocMobile(false)} className="p-1 rounded-lg hover:bg-muted transition-colors">
+                      <button aria-label="Close table of contents" onClick={() => setShowTocMobile(false)} className="p-1 rounded-lg hover:bg-muted transition-colors">
                         <X className="w-4 h-4 text-muted-foreground" />
                       </button>
                     </div>
@@ -648,31 +530,22 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
             </AnimatePresence>
 
             {/* Main lesson body */}
-            <main className="flex-1 min-w-0 max-w-3xl">
+            <article className="min-w-0 [overflow-wrap:anywhere] [&_pre]:overflow-x-auto [&_p]:leading-[1.8]">
               {lesson.sections.map((section, idx) => {
                 const SectionIcon = getSectionIcon(section.title);
                 return (
-                  <motion.div
-                    key={section.id}
-                    id={section.id}
-                    ref={(el) => {
-                      sectionRefs.current[section.id] = el;
-                    }}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-60px" }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className={`${idx > 0 ? "mt-16 pt-16 border-t border-border" : ""}`}
+                  <section key={section.id} id={section.id}
+                    className={`${idx > 0 ? "mt-10 pt-10 border-t border-border" : ""}`}
                   >
-                    <div className="flex items-center gap-3 mb-6">
-                      <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary/10 text-primary">
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="flex shrink-0 items-center justify-center w-9 h-9 rounded-xl bg-primary/10 text-primary">
                         <SectionIcon className="w-[18px] h-[18px]" />
                       </span>
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-[12px] font-semibold text-muted-foreground">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <span className="shrink-0 text-[12px] font-semibold text-muted-foreground">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
-                        <h2 className="text-[26px] font-bold text-neutral-900 dark:text-foreground tracking-tight">
+                        <h2 className="text-xl sm:text-[26px] font-bold text-neutral-900 dark:text-foreground tracking-tight">
                           {section.title}
                         </h2>
                       </div>
@@ -681,7 +554,7 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                     <div className="lesson-content">
                       {renderMarkdown(section.content)}
                     </div>
-                  </motion.div>
+                  </section>
                 );
               })}
 
@@ -701,7 +574,7 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                   <p className="text-[16px] text-slate-500 dark:text-muted-foreground max-w-md mx-auto leading-relaxed mb-8">
                     {isCompleted
                       ? "You've already earned 50 XP for this lesson. Great job staying consistent!"
-                      : `Mastered the concepts? Click below to claim your 50 XP and update your Gnan Score.`}
+                      : `Mark this lesson complete to save your progress and earn 50 XP.`}
                   </p>
 
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -711,11 +584,11 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                         className="w-full sm:w-auto px-8 py-6 bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl font-bold text-[15px] shadow-lg shadow-primary/25 transition-all hover:-translate-y-1"
                       >
                         <Zap className="w-4 h-4 mr-2 fill-current" />
-                        Complete Lesson & Claim XP
+                        Mark lesson complete
                       </Button>
                     ) : nextLesson ? (
                       <Link
-                        href={`/courses/${courseSlug}/${nextLesson.slug}`}
+                        href={nextLesson.href}
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground text-[15px] font-bold rounded-2xl hover:bg-primary/90 transition-all duration-300 shadow-md hover:-translate-y-1"
                       >
                         Next Lesson: {nextLesson.title.split('–')[0]}
@@ -723,7 +596,7 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                       </Link>
                     ) : (
                       <Link
-                        href={`/courses/${courseSlug}`}
+                        href={courseHref}
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground text-[15px] font-bold rounded-2xl hover:bg-primary/90 transition-all duration-300 shadow-md hover:-translate-y-1"
                       >
                         Back to course overview
@@ -739,35 +612,35 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                 <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {prevLesson ? (
                     <Link
-                      href={`/courses/${courseSlug}/${prevLesson.slug}`}
+                      href={prevLesson.href}
                       className="group flex items-center gap-3 p-5 rounded-2xl border border-border bg-card hover:border-primary/40 transition-all duration-300"
                     >
                       <ChevronLeft className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
                       <div className="min-w-0">
                         <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">Previous</p>
-                        <p className="text-[14px] font-semibold text-foreground group-hover:text-primary transition-colors truncate">{prevLesson.title}</p>
+                        <p className="text-[14px] font-semibold text-foreground group-hover:text-primary transition-colors">{prevLesson.title}</p>
                       </div>
                     </Link>
-                  ) : <div />}
+                  ) : <div className="hidden sm:block" />}
                   {nextLesson && (
                     <Link
-                      href={`/courses/${courseSlug}/${nextLesson.slug}`}
+                      href={nextLesson.href}
                       className="group flex items-center justify-end gap-3 p-5 rounded-2xl border border-border bg-card hover:border-primary/40 transition-all duration-300 text-right"
                     >
                       <div className="min-w-0">
                         <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">Next</p>
-                        <p className="text-[14px] font-semibold text-foreground group-hover:text-primary transition-colors truncate">{nextLesson.title}</p>
+                        <p className="text-[14px] font-semibold text-foreground group-hover:text-primary transition-colors">{nextLesson.title}</p>
                       </div>
                       <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
                     </Link>
                   )}
                 </div>
               )}
-            </main>
+            </article>
 
             {/* Right Sidebar (TOC & Progress Desktop) */}
-            <aside className="hidden lg:block w-64 shrink-0">
-              <div className="sticky top-28">
+            <aside className="hidden lg:block">
+              <div className="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto [scrollbar-width:thin]">
                 <div className="mb-8">
                   <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-4">
                     On this page
@@ -788,7 +661,7 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
                             }`}
                         >
                           <Icon className={`w-3.5 h-3.5 shrink-0 ${activeSection === section.id ? "text-primary" : ""}`} />
-                          <span className="flex-1 truncate">{section.title}</span>
+                          <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{section.title}</span>
                           {isVisited && activeSection !== section.id && (
                             <Check className="w-3 h-3 text-emerald-500 shrink-0 opacity-70" />
                           )}
@@ -851,4 +724,3 @@ export function CourseRenderer({ lesson, courseLessons = [], courseSlug = "" }: 
     </>
   );
 }
-

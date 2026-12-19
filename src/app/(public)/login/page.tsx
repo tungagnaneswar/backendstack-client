@@ -5,8 +5,11 @@ import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { Separator } from "@/shared/ui/separator";
 import { ArrowRight, Eye, EyeOff, Sparkles, AlertCircle } from "lucide-react";
+import { isAxiosError } from "axios";
+import { Wordmark } from "@/shared/components/layout/wordmark";
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { loginDestination } from "@/shared/lib/redirect";
 import { useAuth } from "@/shared/context/AuthContext";
 import { useRouter } from "next/navigation";
 
@@ -19,13 +22,8 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (isAuthenticated) {
-      const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
-      const redirectUrl = params?.get('redirect');
-      if (redirectUrl && redirectUrl.startsWith('/')) {
-        router.replace(redirectUrl);
-      } else {
-        router.replace(user?.role === 'admin' ? '/admin' : '/dashboard');
-      }
+      const redirect = new URLSearchParams(window.location.search).get("redirect");
+      router.replace(loginDestination(redirect, user?.role));
     }
   }, [isAuthenticated, user, router]);
 
@@ -35,15 +33,16 @@ export default function LoginPage() {
     setError(null);
     
     const formData = new FormData(e.currentTarget);
-    const email = formData.get("email");
-    const password = formData.get("password");
+    const email = String(formData.get("email") ?? "");
+    const password = String(formData.get("password") ?? "");
 
     try {
         await login({ email, password });
-    } catch (err: any) {
+    } catch (error) {
+        const err = isAxiosError<{ error?: string }>(error) ? error : undefined;
         const errorMessage =
-            err.response?.data?.error ||
-            (err.message === "Network Error" || !err.response
+            err?.response?.data?.error ||
+            (!err?.response
                 ? "Unable to connect to server. Please verify your network connection."
                 : "Failed to sign in. Please verify your credentials.");
         setError(errorMessage);
@@ -68,42 +67,24 @@ export default function LoginPage() {
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 mb-8 backdrop-blur-xs">
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
             <span className="text-[12px] font-bold text-white tracking-wider uppercase">
-              Student Learning Platform
+              Java Backend Community
             </span>
           </div>
 
           <Link href="/" className="flex items-center justify-center gap-3 mb-8 group">
-            <div className="w-11 h-11 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
-              <span>G</span>
-            </div>
-            <span className="text-2xl font-bold text-white tracking-tight">
-              Gnana<span className="text-teal-300">dhan</span>
-            </span>
+            <Wordmark inverse />
           </Link>
 
           <h2 className="text-3xl lg:text-4xl font-black text-white tracking-tight mb-5 leading-tight">
-            Built for dedicated{" "}
+            Learn with other{" "}
             <span className="text-teal-300">
-              future engineers.
+              Java developers.
             </span>
           </h2>
           <p className="text-base text-white/75 leading-relaxed mb-10 font-normal">
-            Structured courses, interview preparation, and real progress tracking. Everything you need from fundamentals to production code.
+            Study Java, SQL and system design at your own pace. Review examples and prepare for backend interviews.
           </p>
 
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-6 pt-10 border-t border-white/10">
-            {[
-              { value: "50+", label: "Courses", color: "text-teal-300" },
-              { value: "10K+", label: "Learners", color: "text-emerald-300" },
-              { value: "100%", label: "Free", color: "text-amber-300" },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <p className={`text-2xl font-black ${stat.color}`}>{stat.value}</p>
-                <p className="text-[11px] font-semibold text-white/60 uppercase tracking-widest mt-1">{stat.label}</p>
-              </div>
-            ))}
-          </div>
         </motion.div>
       </div>
 
@@ -120,12 +101,7 @@ export default function LoginPage() {
             href="/"
             className="lg:hidden flex items-center gap-2.5 mb-8 group"
           >
-            <div className="w-9 h-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm shadow-sm">
-              <span>G</span>
-            </div>
-            <span className="font-bold text-xl tracking-tight text-foreground">
-              Gnana<span className="text-primary">dhan</span>
-            </span>
+            <Wordmark />
           </Link>
 
           <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight mb-2">

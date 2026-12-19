@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Solutions | Gnanadhan",
+  title: "Solutions",
   description:
-    "Discover how Gnanadhan solves real problems for campuses, students, and businesses at scale.",
+    "Discover how BackendStack solves real problems for campuses, students, and businesses at scale.",
 };
 
 export default function SolutionsLayout({

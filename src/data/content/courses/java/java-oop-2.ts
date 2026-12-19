@@ -5,8 +5,8 @@ export const polymorphism: Course = {
   title: "Polymorphism",
   description: "Understand Polymorphism in Java. Learn how a single entity can take multiple forms, making your code highly flexible and reusable.",
   category: "Java Programming",
-  author: "Gnanadhan",
-  date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+  author: "BackendStack",
+  date: "",
   readTime: "7 min read",
   keywords: ["Polymorphism", "Java Polymorphism", "Compile time polymorphism", "Runtime polymorphism"],
   sections: [
@@ -118,8 +118,8 @@ export const encapsulation: Course = {
   title: "Encapsulation",
   description: "Learn Encapsulation in Java. Discover how to protect your object's internal state and hide sensitive data from unauthorized access.",
   category: "Java Programming",
-  author: "Gnanadhan",
-  date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+  author: "BackendStack",
+  date: "",
   readTime: "6 min read",
   keywords: ["Encapsulation", "Data Hiding", "Java OOPs", "Getters and Setters"],
   sections: [
@@ -221,8 +221,8 @@ export const abstraction: Course = {
   title: "Abstraction",
   description: "Demystify Abstraction in Java. Learn how hiding complex implementation details makes your code incredibly easy to use.",
   category: "Java Programming",
-  author: "Gnanadhan",
-  date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+  author: "BackendStack",
+  date: "",
   readTime: "7 min read",
   keywords: ["Abstraction", "Abstract class", "Java OOPs", "Hiding complexity"],
   sections: [
@@ -311,8 +311,8 @@ export const stringInJava: Course = {
   title: "String in Java",
   description: "Everything you need to know about Strings in Java. Discover the String Pool, immutability, and essential String methods.",
   category: "Java Programming",
-  author: "Gnanadhan",
-  date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+  author: "BackendStack",
+  date: "",
   readTime: "8 min read",
   keywords: ["Java String", "String Pool", "Immutable string", "String methods"],
   sections: [

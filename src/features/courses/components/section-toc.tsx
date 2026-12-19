@@ -1,8 +1,7 @@
 ﻿"use client";
 
-import { Check, BookOpen } from "lucide-react";
-import { SECTION_ICON_MAP } from "@/shared/constants/content";
-import * as Icons from "lucide-react";
+import { Check } from "lucide-react";
+import { getSectionIcon } from "./section-icon";
 import type { ContentHeading } from "@/shared/types/content";
 
 interface SectionTocProps {
@@ -13,13 +12,6 @@ interface SectionTocProps {
   onSectionClick: (id: string) => void;
 }
 
-function getIcon(text: string): React.ElementType {
-  const iconName = SECTION_ICON_MAP[text];
-  if (iconName && iconName in Icons) {
-    return Icons[iconName as keyof typeof Icons] as React.ElementType;
-  }
-  return BookOpen;
-}
 
 /**
  * Right sidebar â€” section-level table of contents with progress indicator.
@@ -43,7 +35,7 @@ export function SectionToc({
           </p>
           <nav className="space-y-0.5">
             {tocItems.map((heading) => {
-              const Icon = getIcon(heading.text);
+              const Icon = getSectionIcon(heading.text);
               const isVisited = visitedSections.has(heading.id);
               const isActive = activeSection === heading.id;
 

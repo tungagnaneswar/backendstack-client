@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  devIndicators: { position: "bottom-right" },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
@@ -17,7 +18,10 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   async rewrites() {
-    let apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+    // In production proxy mode only NGINX may forward browser requests to Express.
+    if (process.env.BEHIND_NGINX === "true") return [];
+
+    let apiUrl = (process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api").replace(/\/+$/, "");
     if (!apiUrl.endsWith('/api')) {
       apiUrl += '/api';
     }

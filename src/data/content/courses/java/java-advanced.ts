@@ -2,25 +2,25 @@ import type { Course } from "../index";
 
 export const controlConstructors: Course = {
     slug: "control-constructors-in-java",
-    title: "Control Constructors",
+    title: "Constructor techniques",
     description: "Learn how to control object creation in Java using constructors — including copy constructors, constructor chaining, private constructors, and the Singleton pattern.",
     category: "Java Programming",
-    author: "Gnanadhan",
-    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    author: "BackendStack",
+    date: "",
     readTime: "8 min read",
-    keywords: ["Control Constructors", "Constructor chaining", "Copy constructor", "Private constructor", "Singleton pattern", "Java"],
+    keywords: ["Constructor techniques", "Constructor chaining", "Copy constructor", "Private constructor", "Singleton pattern", "Java"],
     sections: [
         {
             id: "easy-intro",
             title: "Easy Introduction",
             content: `Imagine you own a luxury car showroom. You don't just let anyone walk in and build a car however they want. You **control** how each car is assembled — some customers pick a preset model, some customize certain features, and some VIPs get an exact copy of an existing car.
 
-In Java, **Control Constructors** is all about taking charge of how your objects are created. Instead of blindly using \`new\`, you use techniques like constructor chaining, copy constructors, and private constructors to enforce rules, avoid duplication, and even restrict object creation entirely.`
+In Java, constructors control how objects are created. Instead of blindly using \`new\`, you use techniques like constructor chaining, copy constructors, and private constructors to enforce rules, avoid duplication, and even restrict object creation entirely.`
         },
         {
             id: "what-is-it",
             title: "What is it?",
-            content: `Control Constructors refer to advanced constructor techniques that give you fine-grained control over object creation:
+            content: `Constructor techniques refer to advanced constructor techniques that give you fine-grained control over object creation:
 
 1. **Constructor Chaining** — One constructor calls another constructor within the same class using \`this()\`, or calls the parent class constructor using \`super()\`.
 2. **Copy Constructor** — A constructor that creates a new object as a copy of an existing object.
@@ -180,7 +180,7 @@ public class Main {
         {
             id: "quick-summary",
             title: "Quick summary",
-            content: `Control Constructors give you power over how objects are born. Use constructor chaining (\`this()\` / \`super()\`) to avoid duplicate code, copy constructors to clone objects safely, and private constructors to restrict or control object creation (Singleton, Factory patterns).`
+            content: `Constructor techniques give you power over how objects are born. Use constructor chaining (\`this()\` / \`super()\`) to avoid duplicate code, copy constructors to clone objects safely, and private constructors to restrict or control object creation (Singleton, Factory patterns).`
         },
         {
             id: "faq",
@@ -199,8 +199,8 @@ export const multithreading: Course = {
     title: "Multithreading",
     description: "Master Multithreading in Java. Learn how to run multiple tasks simultaneously using Threads, Runnable, synchronization, and thread lifecycle.",
     category: "Java Programming",
-    author: "Gnanadhan",
-    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    author: "BackendStack",
+    date: "",
     readTime: "10 min read",
     keywords: ["Multithreading", "Java threads", "Runnable", "synchronized", "Thread lifecycle", "Concurrency"],
     sections: [
@@ -377,8 +377,8 @@ export const exceptionHandling: Course = {
     title: "Exception Handling",
     description: "Master Exception Handling in Java. Learn try-catch-finally, checked vs unchecked exceptions, custom exceptions, and best practices for writing robust code.",
     category: "Java Programming",
-    author: "Gnanadhan",
-    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    author: "BackendStack",
+    date: "",
     readTime: "9 min read",
     keywords: ["Exception Handling", "try catch", "throws", "Custom Exception", "Checked Unchecked", "Java error handling"],
     sections: [
@@ -558,7 +558,7 @@ class BankAccount {
 Use built-in exceptions when they fit (like \`IllegalArgumentException\`). Create custom exceptions when you need domain-specific error types that carry additional context relevant to your application.
 
 **Can I have a try block without catch?**
-Yes, but only if you have a \`finally\` block. \`try-finally\` (without catch) is valid — the exception will propagate up but the finally block still runs.`
+Yes. A regular try block can use finally without catch. A try-with-resources block can also stand alone. \`try-finally\` (without catch) is valid — the exception will propagate up but the finally block still runs.`
         }
     ]
 };

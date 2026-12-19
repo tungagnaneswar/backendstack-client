@@ -13,7 +13,6 @@ export const curatedJobs: CuratedJob[] = [
         salary: "₹18L – ₹28L CTC",
         source: "Official Career Portal",
         sourceUrl: "https://amazon.jobs",
-        postedAt: "Gathered 4 hours ago",
         tags: ["Java", "DSA", "Distributed Systems", "AWS", "OOP"],
         description: "Amazon is hiring Software Development Engineers to build highly scalable backend services and distributed systems handling millions of orders and requests per minute.",
         requirements: [
@@ -22,7 +21,7 @@ export const curatedJobs: CuratedJob[] = [
             "Understanding of relational databases, concurrency, and RESTful service architecture.",
             "Ability to write clean, maintainable, and well-tested production code.",
         ],
-        verified: true,
+        verified: false,
         featured: true,
     },
     {
@@ -37,7 +36,6 @@ export const curatedJobs: CuratedJob[] = [
         salary: "₹19L – ₹26L CTC",
         source: "LinkedIn",
         sourceUrl: "https://www.linkedin.com/jobs",
-        postedAt: "Gathered 8 hours ago",
         tags: ["Java", "React", "TypeScript", "Microservices", "Cloud"],
         description: "Official Atlassian off-campus hiring drive for 2025 batch graduates. Work on Jira, Confluence, and cloud-native collaborative tools used by millions of software teams.",
         requirements: [
@@ -46,7 +44,7 @@ export const curatedJobs: CuratedJob[] = [
             "Hands-on experience building web projects in Java, Python, or JavaScript/TypeScript.",
             "Passion for building developer tools and clean user experiences.",
         ],
-        verified: true,
+        verified: false,
         featured: true,
     },
     {
@@ -61,7 +59,6 @@ export const curatedJobs: CuratedJob[] = [
         salary: "₹45,000 / month + PPO",
         source: "Twitter/X",
         sourceUrl: "https://x.com",
-        postedAt: "Gathered 1 day ago",
         tags: ["Java", "Go", "PostgreSQL", "Redis", "Fintech APIs"],
         description: "Join Razorpay's payments platform team. Build low-latency financial gateways, transaction routing engines, and webhook delivery infrastructure.",
         requirements: [
@@ -70,7 +67,7 @@ export const curatedJobs: CuratedJob[] = [
             "Familiarity with Java, Go, or Node.js through personal projects or open-source contributions.",
             "Available for a 6-month full-time internship with potential pre-placement offer (PPO).",
         ],
-        verified: true,
+        verified: false,
         featured: true,
     },
     {
@@ -85,7 +82,6 @@ export const curatedJobs: CuratedJob[] = [
         salary: "₹14L – ₹20L CTC",
         source: "LinkedIn",
         sourceUrl: "https://www.linkedin.com/jobs",
-        postedAt: "Gathered 1 day ago",
         tags: ["React", "TypeScript", "Next.js", "Web Performance", "TailwindCSS"],
         description: "Build user-facing experiences for Swiggy food delivery and Instamart. Optimize Core Web Vitals, checkout funnels, and real-time tracking interfaces.",
         requirements: [
@@ -94,7 +90,7 @@ export const curatedJobs: CuratedJob[] = [
             "Experience with RESTful APIs, client-side caching, and error handling.",
             "Strong eye for UI/UX detail and cross-device consistency.",
         ],
-        verified: true,
+        verified: false,
     },
     {
         id: "job-05",
@@ -108,7 +104,6 @@ export const curatedJobs: CuratedJob[] = [
         salary: "₹22L – ₹35L CTC",
         source: "Official Career Portal",
         sourceUrl: "https://careers.cred.club",
-        postedAt: "Gathered 2 days ago",
         tags: ["Java", "Distributed Systems", "Kafka", "PostgreSQL", "System Design"],
         description: "Architect high-throughput, mission-critical financial backend systems handling credit card payments, rewards engines, and merchant settlements.",
         requirements: [
@@ -117,7 +112,7 @@ export const curatedJobs: CuratedJob[] = [
             "Strong database design skills with SQL query optimization and transaction isolation levels.",
             "Passion for building reliable systems with zero tolerance for financial discrepancies.",
         ],
-        verified: true,
+        verified: false,
     },
     {
         id: "job-06",
@@ -131,7 +126,6 @@ export const curatedJobs: CuratedJob[] = [
         salary: "₹10L – ₹16L CTC",
         source: "Official Career Portal",
         sourceUrl: "https://www.oracle.com/careers",
-        postedAt: "Gathered 2 days ago",
         tags: ["Java", "SQL", "Cloud Infrastructure", "Linux", "Algorithms"],
         description: "Oracle Cloud Infrastructure (OCI) team is hiring Graduate Software Developer Trainees. Build next-generation cloud services, storage controllers, and enterprise databases.",
         requirements: [
@@ -140,7 +134,7 @@ export const curatedJobs: CuratedJob[] = [
             "Good knowledge of SQL, Database Management Systems, and Linux operating system commands.",
             "Strong problem-solving attitude and aptitude for cloud technologies.",
         ],
-        verified: true,
+        verified: false,
     },
     {
         id: "job-07",
@@ -154,7 +148,6 @@ export const curatedJobs: CuratedJob[] = [
         salary: "₹16L – ₹24L CTC",
         source: "Twitter/X",
         sourceUrl: "https://x.com",
-        postedAt: "Gathered 3 days ago",
         tags: ["Node.js", "React", "TypeScript", "PostgreSQL", "Redis"],
         description: "Zepto is hiring full-stack engineers to build high-speed delivery dispatch algorithms, rider routing apps, and inventory warehouse management software.",
         requirements: [
@@ -163,7 +156,7 @@ export const curatedJobs: CuratedJob[] = [
             "Experience working in fast-paced startup environments with rapid release cycles.",
             "Strong debugging, unit testing, and problem-solving skills.",
         ],
-        verified: true,
+        verified: false,
     },
     {
         id: "job-08",
@@ -177,7 +170,6 @@ export const curatedJobs: CuratedJob[] = [
         salary: "₹50,000 / month + Accommodation",
         source: "LinkedIn",
         sourceUrl: "https://www.linkedin.com/jobs",
-        postedAt: "Gathered 3 days ago",
         tags: ["Java", "Python", "Data Structures", "APIs", "SQL"],
         description: "Official summer internship drive for pre-final year engineering students. Work on India's largest UPI network processing over 100 million daily transactions.",
         requirements: [
@@ -186,7 +178,7 @@ export const curatedJobs: CuratedJob[] = [
             "Academic or personal projects demonstrating programming competence in Java or Python.",
             "Available for a 2-month summer internship starting May/June.",
         ],
-        verified: true,
+        verified: false,
     },
     {
         id: "job-09",
@@ -200,7 +192,6 @@ export const curatedJobs: CuratedJob[] = [
         salary: "₹4.5L – ₹9.5L CTC (Digital/Ninja Tracks)",
         source: "Official Career Portal",
         sourceUrl: "https://www.tcs.com/careers",
-        postedAt: "Gathered 4 days ago",
         tags: ["Java", "Python", "SQL", "Aptitude", "Foundations"],
         description: "Nationwide off-campus recruitment drive for 2024 and 2025 engineering graduates. Multiple hiring bands (Prime, Digital, and Standard) based on coding assessment scores.",
         requirements: [
@@ -209,7 +200,7 @@ export const curatedJobs: CuratedJob[] = [
             "Aptitude, logical reasoning, and programming assessment in any language.",
             "Open to working at any location across India.",
         ],
-        verified: true,
+        verified: false,
     },
     {
         id: "job-10",
@@ -223,7 +214,6 @@ export const curatedJobs: CuratedJob[] = [
         salary: "₹15L – ₹25L CTC",
         source: "LinkedIn",
         sourceUrl: "https://www.linkedin.com/jobs",
-        postedAt: "Gathered 4 days ago",
         tags: ["Haskell", "PureScript", "Java", "Functional Programming", "DSA"],
         description: "Juspay is hiring engineers who love Functional Programming and mathematical problem-solving to build high-scale, zero-failure checkout architecture for Amazon, Swiggy, and Flipkart.",
         requirements: [
@@ -232,29 +222,6 @@ export const curatedJobs: CuratedJob[] = [
             "Self-taught builders or competitive programmers with demonstrable personal projects.",
             "Freshers with strong algorithmic skills are encouraged to apply.",
         ],
-        verified: true,
-    },
-];
-
-export const curationPillars = [
-    {
-        title: "Direct Official Links",
-        description: "Every listing links directly to the verified company career portal, Greenhouse, Lever, Workday, or original hiring announcement. No third-party survey gates.",
-        icon: "ShieldCheck",
-    },
-    {
-        title: "Scouted Daily from Socials",
-        description: "We monitor hiring leads from tech recruiters, engineering leaders on LinkedIn and Twitter/X, and off-campus career announcements so you see them early.",
-        icon: "Sparkles",
-    },
-    {
-        title: "100% Free for Students",
-        description: "Zero paywalls, zero 'premium job access' fees, and zero referral scams. Gnanadhan is committed to open educational access and open hiring leads.",
-        icon: "CheckCircle2",
-    },
-    {
-        title: "Fresher & Batch Specific",
-        description: "We highlight exact eligible graduating years (e.g. 2024, 2025, 2026 Batch) so you never waste time applying to roles that require 5+ years of experience.",
-        icon: "GraduationCap",
+        verified: false,
     },
 ];

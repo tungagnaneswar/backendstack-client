@@ -49,7 +49,7 @@ export function CourseCompletion({
         <p className="text-[16px] text-slate-500 dark:text-muted-foreground max-w-md mx-auto leading-relaxed mb-8">
           {isCompleted
             ? "You've already earned 50 XP for this lesson. Great job staying consistent!"
-            : "Mastered the concepts? Click below to claim your 50 XP and update your Gnan Score."}
+            : "Mark this lesson complete to save your progress and earn 50 XP."}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -59,7 +59,7 @@ export function CourseCompletion({
               className="w-full sm:w-auto px-8 py-6 bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl font-bold text-[15px] shadow-lg shadow-primary/25 transition-all hover:-translate-y-1"
             >
               <Zap className="w-4 h-4 mr-2 fill-current" />
-              Complete Lesson & Claim XP
+              Mark lesson complete
             </Button>
           ) : nextLesson ? (
             <Link
@@ -83,4 +83,3 @@ export function CourseCompletion({
     </div>
   );
 }
-

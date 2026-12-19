@@ -4,16 +4,16 @@ export const homeService = {
     async getHomeData() {
         try {
             return await api.get("/home/data");
-        } catch (error: any) {
-            throw new Error(error.message || "Failed to fetch home data");
+        } catch (error) {
+            throw error instanceof Error ? error : new Error("Failed to fetch home data");
         }
     },
 
     async getFeaturedCourses() {
         try {
             return await api.get("/home/featured-courses");
-        } catch (error: any) {
-            throw new Error(error.message || "Failed to fetch featured courses");
+        } catch (error) {
+            throw error instanceof Error ? error : new Error("Failed to fetch featured courses");
         }
     },
 };

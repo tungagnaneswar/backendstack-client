@@ -1,37 +1,21 @@
-"use client";
+import { getPlans } from "@/shared/api/catalog";
 
 import { PricingSection } from "@/features/home/components/pricing";
 import { FadeIn, SectionWrapper } from "@/shared/ui/motion-wrapper";
 import { HelpCircle } from "lucide-react";
 
-const faqs = [
-  {
-    q: "Can I try Gnanadhan for free?",
-    a: "Yes! Our Starter plan comes with a 14-day free trial. No credit card required.",
-  },
-  {
-    q: "What payment methods do you accept?",
-    a: "We accept UPI, net banking, credit/debit cards, and bank transfers for annual plans.",
-  },
-  {
-    q: "Can I upgrade or downgrade my plan?",
-    a: "Absolutely. You can change your plan at any time. Changes take effect immediately.",
-  },
-  {
-    q: "Do you offer discounts for government institutions?",
-    a: "Yes, we offer special pricing for government colleges, and universities. Contact our sales team.",
-  },
-  {
-    q: "Is there a setup fee?",
-    a: "No setup fees for Starter and Growth plans. Enterprise plans may include customized onboarding.",
-  },
-  {
-    q: "What's included in the free trial?",
-    a: "Full access to all features in the Starter plan for 14 days, including support.",
-  },
-];
-
-export default function PricingPage() {
+export default async function PricingPage() {
+  const plans = await getPlans();
+  const faqs = [
+    {
+      q: "How long does each plan last?",
+      a: plans.map(plan => plan.display_name + " runs for " + plan.duration_days + " days.").join(" "),
+    },
+    {
+      q: "How can I ask about a plan?",
+      a: "Use the contact link on the plan card and include the plan name in your message.",
+    },
+  ];
   return (
     <>
       <section className="pt-32 pb-4 lg:pt-40 lg:pb-4">
@@ -41,20 +25,19 @@ export default function PricingPage() {
               Pricing
             </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight mb-6">
-              Invest in{" "}
-              <span className="text-muted-foreground">your institution&apos;s future</span>
+              Choose your{" "}
+              <span className="text-muted-foreground">learning plan</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Transparent pricing designed for educational institutions. Start free
-              and scale as your needs grow.
+              Compare access periods, prices and learning resources.
             </p>
           </FadeIn>
         </div>
       </section>
 
-      <PricingSection />
+      <PricingSection plans={plans} />
 
-      {/* FAQ */}
+      {plans.length > 0 && (
       <SectionWrapper className="py-24 lg:py-32 bg-muted/20 border-t border-border">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
@@ -88,7 +71,7 @@ export default function PricingPage() {
           </div>
         </div>
       </SectionWrapper>
+      )}
     </>
   );
 }
-

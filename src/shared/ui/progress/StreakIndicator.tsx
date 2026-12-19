@@ -17,7 +17,7 @@ export function StreakIndicator({ currentStreak, thisWeek }: StreakIndicatorProp
                 </div>
                 <div>
                     <h3 className="text-xl font-black text-foreground leading-tight">{currentStreak} Day Streak</h3>
-                    <p className="text-sm font-medium text-muted-foreground">You're on fire! Keep it up.</p>
+                    <p className="text-sm font-medium text-muted-foreground">You&apos;re on fire! Keep it up.</p>
                 </div>
             </div>
             

@@ -1,0 +1,20 @@
+# BackendStack release checklist
+
+## Before a domain change
+
+- Verify ownership, DNS and HTTPS for the chosen domain. Keep the existing origin until the new site is ready.
+- Set the client's `NEXT_PUBLIC_SITE_URL` to the full HTTPS origin before building. If unset, metadata and the sitemap use `https://gnanadhan.com`.
+- Set `NEXT_PUBLIC_API_URL` to the API server's HTTPS origin, optionally ending in `/api`, without a trailing slash. Next.js forwards browser requests from `/api` to that server.
+- On the server, set `NODE_ENV=production`, `DATABASE_URL`, distinct private `JWT_SECRET` and `JWT_REFRESH_SECRET` values, and `CLIENT_URL` with the allowed client origins separated by commas. Keep secrets out of public variables.
+- Confirm the existing contact addresses and payment details with the owner. Check payment settings in test mode.
+- Plan for users to sign in again. Browser-only progress and bookmarks stay on the old origin when the domain changes.
+
+## Verify in staging
+
+1. In the server project, run `npm test` and `npm run build` to test the routes and generate Prisma Client. This does not apply migrations.
+2. In the client project, run `npm test`, `npm run lint` and `npm run build`. Use `npm start` for a production preview.
+3. Check the homepage, Java course, first program and Spring Boot integration test on mobile and desktop. Try keyboard navigation, lesson progress and saved articles.
+4. Test login, session refresh and logout with staging accounts. Verify that students cannot read support records or edit courses. Verify public feedback still works.
+5. Inspect `/robots.txt`, `/sitemap.xml` and page canonical links for the intended origin. Redirect the old domain only after the new one serves the same paths over HTTPS.
+
+On Windows, a running API can lock `query_engine-windows.dll.node`. If Prisma reports an `EPERM` rename error, run the build in a clean checkout or stop the local API before rebuilding and restart it afterward.

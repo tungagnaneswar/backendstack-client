@@ -1,5 +1,7 @@
-import { Navbar } from "@/shared/components/layout/navbar";
+import { CatalogNavbar } from "@/shared/components/layout/catalog-navbar";
 import { ProtectedRoute } from "@/shared/components/auth/ProtectedRoute";
+
+export const metadata = { robots: { index: false, follow: false } };
 
 export default function StudentLayout({
     children,
@@ -8,12 +10,9 @@ export default function StudentLayout({
 }) {
     return (
         <ProtectedRoute>
-            <div className="min-h-screen flex flex-col">
-                <Navbar />
-                <main className="flex-1">
-                    {children}
-                </main>
-            </div>
+            <CatalogNavbar>
+              <main>{children}</main>
+            </CatalogNavbar>
         </ProtectedRoute>
     );
 }

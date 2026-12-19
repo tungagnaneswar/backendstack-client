@@ -1,7 +1,7 @@
 import type { Article } from "@/features/articles/types";
 
 const author = {
-    name: "Gnanadhan Editorial",
+    name: "BackendStack Editorial",
     role: "AI Research Team",
 };
 

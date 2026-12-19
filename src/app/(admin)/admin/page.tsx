@@ -16,8 +16,6 @@ import {
     Filter,
     ShieldCheck,
     ArrowUpRight,
-    Users,
-    KeyRound,
     LogOut
 } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext';
@@ -49,102 +47,69 @@ interface Stats {
     redeemed: number;
 }
 
+async function safeFetch(path: string, options: RequestInit = {}) {
+    const response = await fetch("/api" + path, {
+        ...options,
+        headers: { "Content-Type": "application/json", ...options.headers },
+        credentials: "same-origin",
+        cache: "no-store",
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Could not complete request.");
+    return result;
+}
+
 export default function AdminPage() {
     const [activeTab, setActiveTab] = useState<'giftcards' | 'feedback'>('giftcards');
     const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'redeemed'>('all');
     const [searchQuery, setSearchQuery] = useState('');
-    
+
     // Data states
     const [giftCards, setGiftCards] = useState<GiftCard[]>([]);
     const [stats, setStats] = useState<Stats>({ total: 0, pending: 0, redeemed: 0 });
     const [feedbackList, setFeedbackList] = useState<FeedbackItem[]>([]);
-    
+
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [copiedId, setCopiedId] = useState<string | null>(null);
     const [updatingId, setUpdatingId] = useState<string | null>(null);
-    const [lastRefreshed, setLastRefreshed] = useState<Date>(new Date());
-    const [adminKey, setAdminKey] = useState<string>('gnanadhan-admin-2026');
-    const [mounted, setMounted] = useState(false);
+    const [lastRefreshed, setLastRefreshed] = useState<Date | null>(null);
+
     const [isLoggingOut, setIsLoggingOut] = useState(false);
 
     const { user, logout } = useAuth();
 
-    useEffect(() => {
-        setMounted(true);
-    }, []);
 
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
-    // Robust fetch helper with fallback to Next.js /api rewrite proxy
-    const safeFetch = useCallback(async (path: string, options: RequestInit = {}) => {
-        const headers: Record<string, string> = {
-            'Content-Type': 'application/json',
-            ...(options.headers as Record<string, string> || {}),
-        };
-        if (adminKey) {
-            headers['x-admin-key'] = adminKey;
-        }
-
-        const fetchOptions: RequestInit = {
-            ...options,
-            headers,
-            credentials: 'include',
-        };
-
-        // Try primary apiUrl first
-        try {
-            const res = await fetch(`${apiUrl}${path}`, fetchOptions);
-            const data = await res.json();
-            if (res.ok && data.success) return data;
-            if (!res.ok && data.error) throw new Error(data.error);
-        } catch (primaryErr) {
-            // If primary failed due to network / CORS, fallback to relative /api proxy
-            try {
-                const fallbackRes = await fetch(`/api${path}`, fetchOptions);
-                const fallbackData = await fallbackRes.json();
-                if (fallbackRes.ok && fallbackData.success) return fallbackData;
-                if (!fallbackRes.ok && fallbackData.error) throw new Error(fallbackData.error);
-            } catch (_) {
-                throw primaryErr;
-            }
-        }
-    }, [apiUrl, adminKey]);
-
-    // Fetch Gift Cards
-    const fetchGiftCards = useCallback(async () => {
-        setLoading(true);
-        setError(null);
-        try {
-            const data = await safeFetch('/support/gift-cards');
-            if (data?.data) {
-                setGiftCards(data.data.giftCards || []);
-                setStats(data.data.stats || { total: 0, pending: 0, redeemed: 0 });
+    const fetchGiftCards = useCallback((signal?: AbortSignal) =>
+        safeFetch('/support/gift-cards', { signal })
+            .then(result => {
+                if (signal?.aborted || !result?.data) return;
+                setGiftCards(result.data.giftCards || []);
+                setStats(result.data.stats || { total: 0, pending: 0, redeemed: 0 });
                 setLastRefreshed(new Date());
-            }
-        } catch (err: unknown) {
-            const msg = err instanceof Error ? err.message : 'Network error loading data.';
-            setError(msg);
-        } finally {
-            setLoading(false);
-        }
-    }, [safeFetch]);
+            })
+            .catch((err: unknown) => {
+                if (!signal?.aborted) setError(err instanceof Error ? err.message : 'Could not load gift cards.');
+            })
+            .finally(() => {
+                if (!signal?.aborted) setLoading(false);
+            }), []);
 
-    // Fetch Feedback
-    const fetchFeedback = useCallback(async () => {
-        try {
-            const data = await safeFetch('/support/feedback');
-            if (data?.data) {
-                setFeedbackList(data.data.feedback || []);
-            }
-        } catch (_) {
-            // Retain existing feedback if error
-        }
-    }, [safeFetch]);
+    const fetchFeedback = useCallback((signal?: AbortSignal) =>
+        safeFetch('/support/feedback', { signal })
+            .then(result => {
+                if (!signal?.aborted && result?.data) setFeedbackList(result.data.feedback || []);
+            })
+            .catch(() => {
+                // Retain existing feedback if refreshing fails.
+            }), []);
 
     useEffect(() => {
-        fetchGiftCards();
-        fetchFeedback();
+        const controller = new AbortController();
+        void fetchGiftCards(controller.signal);
+        void fetchFeedback(controller.signal);
+        return () => controller.abort();
     }, [fetchGiftCards, fetchFeedback]);
 
     // Copy Voucher Code to Clipboard
@@ -218,7 +183,7 @@ export default function AdminPage() {
                 hour: '2-digit',
                 minute: '2-digit',
             });
-        } catch (_) {
+        } catch {
             return dateStr;
         }
     };
@@ -240,7 +205,7 @@ export default function AdminPage() {
                                 </span>
                             </div>
                             <p className="text-xs text-muted-foreground">
-                                Gnanadhan Community Sponsorships & Feedback Hub
+                                BackendStack Sponsorships & Feedback Hub
                             </p>
                         </div>
                     </div>
@@ -261,6 +226,8 @@ export default function AdminPage() {
                         <button
                             type="button"
                             onClick={() => {
+                                setLoading(true);
+                                setError(null);
                                 fetchGiftCards();
                                 fetchFeedback();
                             }}
@@ -271,6 +238,9 @@ export default function AdminPage() {
                             <span>Refresh</span>
                         </button>
 
+                        {["users", "content", "analytics"].map(page => (
+                            <Link key={page} href={"/" + page} className="text-sm font-medium capitalize hover:underline">{page}</Link>
+                        ))}
                         {/* Public Support Link */}
                         <Link
                             href="/support"
@@ -281,7 +251,7 @@ export default function AdminPage() {
                         </Link>
 
                         {/* Logged in Admin Indicator */}
-                        {mounted && user && (
+                        {user && (
                             <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-muted/60 border border-border text-[11px] text-muted-foreground font-medium">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
                                 <span className="truncate max-w-[140px] font-mono text-foreground">{user.email}</span>
@@ -388,7 +358,7 @@ export default function AdminPage() {
 
                     <div className="text-[11px] text-muted-foreground flex items-center gap-2">
                         <span suppressHydrationWarning>
-                            Last updated: {mounted ? lastRefreshed.toLocaleTimeString() : '...'}
+                            Last updated: {lastRefreshed?.toLocaleTimeString() ?? '...'}
                         </span>
                     </div>
                 </div>
@@ -401,7 +371,7 @@ export default function AdminPage() {
                             <span>{error}</span>
                         </div>
                         <button
-                            onClick={fetchGiftCards}
+                            onClick={() => { setLoading(true); setError(null); fetchGiftCards(); }}
                             className="px-2.5 py-1 rounded-md bg-rose-500 text-white font-bold text-[11px]"
                         >
                             Retry
@@ -548,10 +518,10 @@ export default function AdminPage() {
 
                                                         {/* Submitted At */}
                                                         <td className="py-3.5 px-4 text-muted-foreground whitespace-nowrap" suppressHydrationWarning>
-                                                            <div>{mounted ? formatDate(card.created_at) : ''}</div>
+                                                            <div>{formatDate(card.created_at)}</div>
                                                             {card.redeemed_at && (
                                                                 <div className="text-[10px] text-emerald-600 dark:text-emerald-400">
-                                                                    Claimed: {mounted ? formatDate(card.redeemed_at) : ''}
+                                                                    Claimed: {formatDate(card.redeemed_at)}
                                                                 </div>
                                                             )}
                                                         </td>
@@ -609,7 +579,7 @@ export default function AdminPage() {
                                                 <span className="font-semibold text-foreground">
                                                     {item.email || 'Anonymous Learner'}
                                                 </span>
-                                                <span suppressHydrationWarning>{mounted ? formatDate(item.created_at) : ''}</span>
+                                                <span suppressHydrationWarning>{formatDate(item.created_at)}</span>
                                             </div>
                                             <p className="text-xs text-foreground/90 leading-relaxed font-normal whitespace-pre-wrap">
                                                 {item.feedback}

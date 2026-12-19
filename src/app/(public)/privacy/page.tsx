@@ -1,20 +1,21 @@
+import { siteUrl } from "@/shared/constants/site";
 import { Metadata } from "next";
 import { SectionWrapper, FadeIn } from "@/shared/ui/motion-wrapper";
 import { CTASection } from "@/features/home/components/cta";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Gnanadhan",
-  description: "Learn how Gnanadhan collects, uses, and protects your data.",
+  title: "Privacy Policy",
+  description: "Learn how BackendStack collects, uses, and protects your data.",
   openGraph: {
-    title: "Privacy Policy | Gnanadhan",
-    description: "Learn how Gnanadhan collects, uses, and protects your data.",
-    url: "https://gnanadhan.com/privacy",
-    siteName: "Gnanadhan",
+    title: "Privacy Policy",
+    description: "Learn how BackendStack collects, uses, and protects your data.",
+    url: siteUrl("/privacy"),
+    siteName: "BackendStack",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Privacy Policy | Gnanadhan",
-    description: "Learn how Gnanadhan collects, uses, and protects your data.",
+    title: "Privacy Policy",
+    description: "Learn how BackendStack collects, uses, and protects your data.",
   },
 };
 
@@ -107,7 +108,7 @@ export default function PrivacyPolicyPage() {
           <div className="prose prose-lg prose-slate dark:prose-invert max-w-none">
             <FadeIn>
               <p className="text-lg text-muted-foreground leading-relaxed mb-12">
-                At Gnanadhan, we take your privacy seriously. This Privacy Policy
+                At BackendStack, we take your privacy seriously. This Privacy Policy
                 explains how we collect, use, disclose, and safeguard your
                 information when you visit our website or use our educational platform.
                 Please read this privacy policy carefully. If you do not agree with

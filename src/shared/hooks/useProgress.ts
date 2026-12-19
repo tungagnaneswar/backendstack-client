@@ -1,94 +1,65 @@
-import { useState, useEffect } from 'react';
+"use client";
 
-export interface UserProgress {
-  completedLessons: string[]; // Array of lesson slugs
-  xp: number;
-  streak: number;
-  lastActiveDate: string | null;
-  badges: string[];
+import { useSyncExternalStore } from "react";
+import { useLearning } from "../context/LearningContext";
+import { accountProgress, markComplete, readProgress } from "../lib/progress";
+export type { UserProgress } from "../lib/progress";
+
+const key = "gnan_progress";
+const event = "lesson-progress";
+const initial = readProgress(null);
+let cached = initial;
+let raw: string | null = null;
+let memoryOnly = false;
+
+function snapshot() {
+  if (memoryOnly) return cached;
+  try {
+    const value = localStorage.getItem(key);
+    if (value !== raw) {
+      raw = value;
+      cached = readProgress(value);
+    }
+  } catch {
+    memoryOnly = true;
+  }
+  return cached;
 }
 
-const INITIAL_PROGRESS: UserProgress = {
-  completedLessons: [],
-  xp: 0,
-  streak: 0,
-  lastActiveDate: null,
-  badges: [],
-};
+function subscribe(notify: () => void) {
+  window.addEventListener("storage", notify);
+  window.addEventListener(event, notify);
+  return () => {
+    window.removeEventListener("storage", notify);
+    window.removeEventListener(event, notify);
+  };
+}
+
+function completeLesson(course: string, lesson: string) {
+  const previous = snapshot();
+  const next = markComplete(previous, course + "/" + lesson);
+  if (next === previous) return;
+  cached = next;
+  raw = JSON.stringify(next);
+  try {
+    localStorage.setItem(key, raw);
+    memoryOnly = false;
+  } catch {
+    memoryOnly = true;
+  }
+  window.dispatchEvent(new Event(event));
+}
 
 export function useProgress() {
-  const [progress, setProgress] = useState<UserProgress>(INITIAL_PROGRESS);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    const saved = localStorage.getItem('gnan_progress');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      setProgress(parsed);
-      checkStreak(parsed);
-    }
-    setIsLoaded(true);
-  }, []);
-
-  const saveProgress = (newProgress: UserProgress) => {
-    setProgress(newProgress);
-    localStorage.setItem('gnan_progress', JSON.stringify(newProgress));
-  };
-
-  const checkStreak = (current: UserProgress) => {
-    if (!current.lastActiveDate) return;
-
-    const lastDate = new Date(current.lastActiveDate);
-    const today = new Date();
-    
-    // Reset time to midnight for comparison
-    lastDate.setHours(0, 0, 0, 0);
-    today.setHours(0, 0, 0, 0);
-
-    const diffDays = Math.floor((today.getTime() - lastDate.getTime()) / (1000 * 3600 * 24));
-
-    if (diffDays > 1) {
-      // Streak broken
-      saveProgress({ ...current, streak: 0 });
-    }
-  };
-
-  const completeLesson = (courseSlug: string, lessonSlug: string) => {
-    const lessonKey = `${courseSlug}/${lessonSlug}`;
-    if (progress.completedLessons.includes(lessonKey)) return;
-
-    const today = new Date().toISOString();
-    let newStreak = progress.streak;
-
-    if (!progress.lastActiveDate) {
-      newStreak = 1;
-    } else {
-      const lastDate = new Date(progress.lastActiveDate);
-      const todayDate = new Date();
-      lastDate.setHours(0,0,0,0);
-      todayDate.setHours(0,0,0,0);
-      
-      const diff = Math.floor((todayDate.getTime() - lastDate.getTime()) / (1000 * 3600 * 24));
-      if (diff === 1) newStreak += 1;
-      else if (diff > 1) newStreak = 1;
-    }
-
-    const newProgress: UserProgress = {
-      ...progress,
-      completedLessons: [...progress.completedLessons, lessonKey],
-      xp: progress.xp + 50, // 50 XP per lesson
-      streak: newStreak,
-      lastActiveDate: today,
-    };
-
-    saveProgress(newProgress);
-  };
-
+  const { store, data, loaded } = useLearning();
+  const guest = !store.account && !store.checking;
+  const local = useSyncExternalStore(subscribe, guest ? snapshot : () => initial, () => initial);
+  const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
+  const progress = guest ? local : accountProgress(data.lessons, data.badges);
   return {
-    progress,
-    isLoaded,
-    completeLesson,
-    isLessonCompleted: (course: string, lesson: string) => 
-      progress.completedLessons.includes(`${course}/${lesson}`),
+    progress, completeLesson: guest ? completeLesson : store.complete,
+    isLoaded: guest ? hydrated : loaded,
+    isLessonCompleted: (course: string, lesson: string) =>
+      progress.completedLessons.includes(course + "/" + lesson),
   };
 }

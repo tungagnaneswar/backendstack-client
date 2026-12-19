@@ -1,5 +1,6 @@
 "use client";
 
+import { createSavedIdsHook } from "@/shared/hooks/useSavedIds";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -12,16 +13,15 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { developerResources, resourceCategories } from "../data/resourcesData";
 import { DeveloperResource, ResourceCategory } from "../types";
 import { Input } from "@/shared/ui/input";
 import { Badge } from "@/shared/ui/badge";
 import { EmptyState } from "@/shared/ui/empty-state";
 
 const PINNED_STORAGE_KEY = "gnanadhan_pinned_resources";
-const DEFAULT_PINNED = ["github", "dev-java", "shadcn-ui", "vercel"];
+const DEFAULT_PINNED = ["dev-java", "in28minutes-java", "backend-roadmap-whimsical", "github"];
 
-type StackPreset = "Interview Prep" | "Java Full-Stack" | "Next.js & React";
+type StackPreset = "Interview Prep" | "Java Backend" | "Next.js & React";
 
 const STACK_PRESETS: { label: StackPreset; categories: ResourceCategory[] }[] = [
   {
@@ -29,7 +29,7 @@ const STACK_PRESETS: { label: StackPreset; categories: ResourceCategory[] }[] = 
     categories: ["DSA & Roadmaps", "Java & Backend", "SQL & Databases"],
   },
   {
-    label: "Java Full-Stack",
+    label: "Java Backend",
     categories: ["Java & Backend", "SQL & Databases", "APIs & DevTools", "Cloud & Hosting"],
   },
   {
@@ -46,27 +46,15 @@ function getDomain(url: string): string {
   }
 }
 
-export function ResourcesPage() {
-  const [selectedCategory, setSelectedCategory] = useState<ResourceCategory | null>("DSA & Roadmaps");
+const usePinnedResources = createSavedIdsHook("pins", PINNED_STORAGE_KEY, DEFAULT_PINNED);
+
+export function ResourcesPage({ developerResources }: { developerResources: DeveloperResource[] }) {
+  const resourceCategories = [...new Set(developerResources.map(resource => resource.category))];
+  const [selectedCategory, setSelectedCategory] = useState<ResourceCategory | null>(resourceCategories.includes("Java & Backend") ? "Java & Backend" : null);
   const [selectedStack, setSelectedStack] = useState<StackPreset | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [pinnedIds, setPinnedIds] = useState<string[]>(DEFAULT_PINNED);
+  const [pinnedIds, togglePin] = usePinnedResources();
   const searchInputRef = useRef<HTMLInputElement>(null);
-
-  // Load pinned tools from localStorage
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(PINNED_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          setPinnedIds(parsed);
-        }
-      }
-    } catch {
-      // Ignore storage errors
-    }
-  }, []);
 
   // Press "/" to focus search quickly
   useEffect(() => {
@@ -84,23 +72,11 @@ export function ResourcesPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const togglePin = (id: string) => {
-    setPinnedIds((prev) => {
-      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
-      try {
-        localStorage.setItem(PINNED_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore storage errors
-      }
-      return next;
-    });
-  };
-
   const pinnedResources = useMemo(() => {
     return pinnedIds
       .map((id) => developerResources.find((r) => r.id === id))
       .filter((r): r is DeveloperResource => Boolean(r));
-  }, [pinnedIds]);
+  }, [developerResources, pinnedIds]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -108,7 +84,7 @@ export function ResourcesPage() {
       counts[item.category] = (counts[item.category] ?? 0) + 1;
     }
     return counts;
-  }, []);
+  }, [developerResources]);
 
   const filteredResources = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -134,7 +110,7 @@ export function ResourcesPage() {
         item.tags.some((tag) => tag.toLowerCase().includes(q))
       );
     });
-  }, [searchQuery, selectedCategory, selectedStack]);
+  }, [developerResources, searchQuery, selectedCategory, selectedStack]);
 
   const handleSelectStack = (stack: StackPreset) => {
     setSelectedStack(stack);
@@ -155,7 +131,7 @@ export function ResourcesPage() {
               Developer <span className="text-primary">Launchpad</span>
             </h1>
             <p className="max-w-2xl text-sm text-muted-foreground">
-              Curated third-party docs, practice sheets, and cloud tools. Looking for Gnanadhan&apos;s
+              Curated third-party docs, practice sheets, and cloud tools. Looking for BackendStack&apos;s
               own lessons?{" "}
               <Link href="/courses" className="font-semibold text-primary hover:underline">
                 Explore Courses

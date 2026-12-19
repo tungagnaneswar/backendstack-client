@@ -1,12 +1,10 @@
 'use client';
 
+import { siteUrl } from "@/shared/constants/site";
 import { useState } from 'react';
 import Link from 'next/link';
-import { 
-    Heart, Sparkles, Coffee, Share2, 
-    BookOpen, CheckCircle2, ArrowRight, ShieldCheck, 
-    MessageSquare, Send, Check, Copy, ExternalLink,
-    Zap, Users, Laptop, Gift, Loader2, AlertCircle
+import {
+  Heart, Sparkles, Coffee, Share2, CheckCircle2, ArrowRight, MessageSquare, Send, Check, Copy, ExternalLink, Zap, Users, Laptop, Gift, Loader2, AlertCircle
 } from 'lucide-react';
 
 export function SupportPage() {
@@ -25,7 +23,7 @@ export function SupportPage() {
     const [copiedGiftEmail, setCopiedGiftEmail] = useState(false);
 
     const upiId = "gnanadhanhub@gmail.com";
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+    const apiUrl = '/api';
 
     const handleCopyUpi = () => {
         if (typeof window !== 'undefined') {
@@ -124,7 +122,7 @@ export function SupportPage() {
 
                     {/* Headline */}
                     <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-foreground tracking-tight leading-[1.12] mb-6">
-                        Help us keep Gnanadhan{' '}
+                        Help us keep BackendStack{' '}
                         <span className="gradient-text">
                             100% free for everyone.
                         </span>
@@ -164,7 +162,7 @@ export function SupportPage() {
                             Choose how you&apos;d like to contribute
                         </h2>
                         <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-                            Supporting Gnanadhan doesn&apos;t just mean financial sponsorship — spreading the word or contributing technical feedback makes an enormous difference.
+                            Supporting BackendStack doesn&apos;t just mean financial sponsorship — spreading the word or contributing technical feedback makes an enormous difference.
                         </p>
                     </div>
 
@@ -179,13 +177,13 @@ export function SupportPage() {
                                     Spread the Word on Campus & Socials
                                 </h3>
                                 <p className="text-[14px] text-muted-foreground leading-relaxed mb-6 font-normal">
-                                    Share Gnanadhan with your college WhatsApp groups, Discord servers, and LinkedIn network. Every student who finds a free alternative to an expensive bootcamp is a win for the community.
+                                    Share BackendStack with your college WhatsApp groups, Discord servers, and LinkedIn network. Every student who finds a free alternative to an expensive bootcamp is a win for the community.
                                 </p>
                             </div>
                             <div className="pt-4 border-t border-border/60 flex items-center justify-between">
                                 <span className="text-xs font-semibold text-muted-foreground">Impact: Highest Organic Reach</span>
                                 <a
-                                    href="https://www.linkedin.com/sharing/share-offsite/?url=https://gnanadhan.com"
+                                    href={"https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(siteUrl("/"))}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
@@ -312,7 +310,7 @@ export function SupportPage() {
                                                     <span>Gift card code saved securely!</span>
                                                 </div>
                                                 <p className="text-[11px] text-muted-foreground">
-                                                    Thank you so much for powering free computer science education at Gnanadhan!
+                                                    Thank you so much for powering free computer science education at BackendStack!
                                                 </p>
                                                 <button
                                                     type="button"
@@ -367,7 +365,7 @@ export function SupportPage() {
                             </div>
                             <div className="pt-4 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground">
                                 <span>100% voluntary · Zero obligations</span>
-                                <span className="font-semibold text-foreground">Gnanadhan Educational Fund</span>
+                                <span className="font-semibold text-foreground">BackendStack Educational Fund</span>
                             </div>
                         </div>
 
@@ -446,7 +444,7 @@ export function SupportPage() {
                                 </div>
                                 <h4 className="text-lg font-bold text-foreground">Thank you for your feedback!</h4>
                                 <p className="text-xs text-muted-foreground max-w-sm mx-auto leading-relaxed">
-                                    Your message has been received. Thank you for helping us make Gnanadhan better for all learners.
+                                    Your message has been received. Thank you for helping us make BackendStack better for all learners.
                                 </p>
                                 <button
                                     onClick={() => {
@@ -491,7 +489,7 @@ export function SupportPage() {
                                         required
                                         rows={4}
                                         disabled={isSubmittingFeedback}
-                                        placeholder="What course or feature would you like to see? Have an idea to make Gnanadhan even better?"
+                                        placeholder="What course or feature would you like to see? Have an idea to make BackendStack even better?"
                                         value={feedbackText}
                                         onChange={(e) => {
                                             setFeedbackText(e.target.value);

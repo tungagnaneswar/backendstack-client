@@ -148,7 +148,7 @@ function normalizeMeta(
     slug,
     course,
     category: (data.category as string) || "",
-    author: (data.author as string) || "Gnanadhan",
+    author: (data.author as string) || "BackendStack",
     date: (data.date as string) || new Date().toISOString().split("T")[0],
     difficulty: (data.difficulty as ContentMeta["difficulty"]) || "beginner",
     tags: (data.tags as string[]) || [],

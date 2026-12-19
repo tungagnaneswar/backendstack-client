@@ -6,7 +6,6 @@ import {
   Mic, 
   Volume2, 
   VolumeX, 
-  RotateCcw, 
   Sparkles, 
   CheckCircle2, 
   AlertCircle, 
@@ -20,56 +19,12 @@ import {
   Bot,
   Smile,
   SlidersHorizontal,
-  Check
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/shared/ui/button";
 
-interface QuestionItem {
-  id: string;
-  category: string;
-  question: string;
-  expectedKeyPoints: string[];
-  suggestedAnswer: string;
-}
-
-const PRESET_QUESTIONS: QuestionItem[] = [
-  {
-    id: "q-1",
-    category: "Java Core & Concurrency",
-    question: "Can you explain the difference between optimistic and pessimistic locking, and when would you prefer one over the other?",
-    expectedKeyPoints: [
-      "Pessimistic locking locks records upfront to prevent concurrent modifications.",
-      "Optimistic locking allows concurrent reads and checks version numbers before commit.",
-      "Optimistic locking is ideal for read-heavy systems with low contention.",
-      "Pessimistic locking prevents costly conflict rollbacks in high-contention write scenarios."
-    ],
-    suggestedAnswer: "Pessimistic locking assumes conflicts are frequent and acquires a lock upfront, preventing other transactions from accessing the resource. In contrast, optimistic locking assumes conflicts are rare; it allows concurrent reads and only verifies a version number or timestamp at commit time. Optimistic locking is preferred in read-heavy applications with low collision rates, whereas pessimistic locking is better when write conflicts are severe."
-  },
-  {
-    id: "q-2",
-    category: "System Design & Architecture",
-    question: "How would you design a caching strategy for a high-traffic microservices application to prevent cache stampedes?",
-    expectedKeyPoints: [
-      "Use distributed caching like Redis with a multi-tier local in-memory cache.",
-      "Implement probabilistic early expiration (XFetch) or mutex locks for cache misses.",
-      "Use pre-warming and randomized TTL jitter to prevent simultaneous expiry."
-    ],
-    suggestedAnswer: "To prevent cache stampedes in microservices, I use a layered strategy: first, introduce jitter into TTLs so keys don't expire simultaneously. Second, implement a distributed mutex (like Redlock) so only one worker recalculates the cache while others wait or serve slightly stale data. Third, utilize probabilistic early recomputation to refresh hot keys asynchronously before they formally expire."
-  },
-  {
-    id: "q-3",
-    category: "Data Structures & Algorithms",
-    question: "Walk me through how a HashMap handles collisions internally in Java 8 and beyond.",
-    expectedKeyPoints: [
-      "Computes hash code and uses bucket array indexing via bitwise AND.",
-      "Collisions initially use a singly linked list in the bucket.",
-      "Treeifies into a Red-Black Tree once bucket length exceeds TREEIFY_THRESHOLD (8) and table size >= 64.",
-      "Improves worst-case lookup from O(n) to O(log n)."
-    ],
-    suggestedAnswer: "In Java 8+, HashMap calculates hash(key) to find the bucket index. When collisions occur, entries are chained in a linked list. However, if any bucket exceeds 8 entries and the total capacity is at least 64, that bucket is converted from a linked list into a balanced Red-Black tree. This reduces worst-case search complexity from O(n) to O(log n)."
-  }
-];
+import { SavedAnswers } from "./SavedAnswers";
+import type { VoicePrompt } from "@/shared/api/catalog";
 
 function pickBestFriendlyVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
   if (!voices || voices.length === 0) return undefined;
@@ -104,7 +59,7 @@ function pickBestFriendlyVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisV
   return pool[0];
 }
 
-export function VoiceInterviewPrep() {
+export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [isRecording, setIsRecording] = useState(false);
   const [isAiSpeaking, setIsAiSpeaking] = useState(false);
@@ -129,11 +84,21 @@ export function VoiceInterviewPrep() {
     improvements: string[];
   } | null>(null);
 
-  const recognitionRef = useRef<any>(null);
+  type Recognition = {
+    continuous: boolean;
+    interimResults: boolean;
+    lang: string;
+    start(): void;
+    stop(): void;
+    onresult: (event: { results: SpeechRecognitionResultList }) => void;
+    onerror: (event: { error: string }) => void;
+    onend: () => void;
+  };
+  const recognitionRef = useRef<Recognition | null>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
 
-  const currentQ = PRESET_QUESTIONS[currentQuestionIndex];
+  const currentQ = questions[currentQuestionIndex];
 
   // Load and select friendliest voice on mount
   useEffect(() => {
@@ -177,7 +142,6 @@ export function VoiceInterviewPrep() {
   // Timer effect for recording
   useEffect(() => {
     if (isRecording) {
-      setRecordingSeconds(0);
       timerRef.current = setInterval(() => {
         setRecordingSeconds((prev) => prev + 1);
       }, 1000);
@@ -192,15 +156,18 @@ export function VoiceInterviewPrep() {
   // Speech Recognition setup (Web Speech API)
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const SpeechRecognition =
-        (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      const browser = window as Window & {
+        SpeechRecognition?: new () => Recognition;
+        webkitSpeechRecognition?: new () => Recognition;
+      };
+      const SpeechRecognition = browser.SpeechRecognition ?? browser.webkitSpeechRecognition;
       if (SpeechRecognition) {
         const recognition = new SpeechRecognition();
         recognition.continuous = true;
         recognition.interimResults = true;
         recognition.lang = "en-US";
 
-        recognition.onresult = (event: any) => {
+        recognition.onresult = (event) => {
           let fullText = "";
           for (let i = 0; i < event.results.length; i++) {
             fullText += event.results[i][0].transcript + " ";
@@ -208,7 +175,7 @@ export function VoiceInterviewPrep() {
           setTranscript(fullText.trim());
         };
 
-        recognition.onerror = (e: any) => {
+        recognition.onerror = (e) => {
           console.warn("Speech recognition notice:", e.error);
         };
 
@@ -226,23 +193,23 @@ export function VoiceInterviewPrep() {
       if (recognitionRef.current) {
         try {
           recognitionRef.current.stop();
-        } catch (e) {
+        } catch {
           // ignore
         }
       }
       setIsRecording(false);
     } else {
       setFeedback(null);
-      if (!transcript) setTranscript("");
+      setRecordingSeconds(0);
       if (recognitionRef.current) {
         try {
           recognitionRef.current.start();
           setIsRecording(true);
-        } catch (e) {
-          setIsRecording(true);
+        } catch {
+          setIsRecording(false);
         }
       } else {
-        setIsRecording(true);
+        setIsRecording(false);
       }
     }
   };
@@ -411,7 +378,7 @@ export function VoiceInterviewPrep() {
 
         {/* Question Selector Tabs */}
         <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 scrollbar-none">
-          {PRESET_QUESTIONS.map((q, idx) => (
+          {questions.map((q, idx) => (
             <button
               key={q.id}
               onClick={() => {
@@ -582,7 +549,7 @@ export function VoiceInterviewPrep() {
 
                         <div className="p-3 rounded-xl bg-primary/5 border border-primary/15 text-[11px] text-muted-foreground leading-relaxed flex items-start gap-2">
                           <Sparkles className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                          <span>Myth AI automatically selects your browser's most natural, warm human voice for an encouraging interview environment.</span>
+                          <span>Myth AI automatically selects your browser&apos;s most natural, warm human voice for an encouraging interview environment.</span>
                         </div>
                       </motion.div>
                     )}
@@ -594,7 +561,7 @@ export function VoiceInterviewPrep() {
               {/* Question Text */}
               <div className="bg-muted/40 rounded-xl p-4 border border-border/80">
                 <p className="text-lg font-bold text-foreground leading-relaxed">
-                  "{currentQ.question}"
+                  &ldquo;{currentQ.question}&rdquo;
                 </p>
               </div>
 
@@ -717,6 +684,7 @@ export function VoiceInterviewPrep() {
                 />
               </div>
 
+              <SavedAnswers questionId={currentQ.id} answer={transcript} />
               {/* Submit & Action Buttons */}
               <div className="flex flex-wrap items-center justify-end gap-3">
                 <Button

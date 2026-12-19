@@ -12,7 +12,6 @@ import { SectionToc } from "./section-toc";
 import { MobileToc } from "./mobile-toc";
 import { CourseNavigation } from "./course-navigation";
 import { CourseCompletion } from "./course-completion";
-import { getCourseBySlug } from "@/data/content/courses/course-catalog";
 import type { ContentMeta, ContentHeading, LessonListItem } from "@/shared/types/content";
 
 interface CourseLayoutProps {
@@ -26,6 +25,7 @@ interface CourseLayoutProps {
   courseLessons: LessonListItem[];
   /** Course slug for URL construction */
   courseSlug: string;
+  courseTitle: string;
 }
 
 /**
@@ -39,12 +39,9 @@ export function CourseLayout({
   headings,
   courseLessons,
   courseSlug,
+  courseTitle,
 }: CourseLayoutProps) {
   const [showTocMobile, setShowTocMobile] = useState(false);
-
-  // Resolve course title for breadcrumb
-  const courseData = courseSlug ? getCourseBySlug(courseSlug) : null;
-  const courseTitle = courseData?.title || courseSlug;
 
   // Section IDs from h2 headings
   const sectionIds = useMemo(
@@ -133,7 +130,7 @@ export function CourseLayout({
             />
 
             {/* Main content */}
-            <main className="flex-1 min-w-0 max-w-3xl">
+            <article className="flex-1 min-w-0 max-w-[72ch]">
               <div className="lesson-content">{children}</div>
 
               <CourseCompletion
@@ -147,7 +144,7 @@ export function CourseLayout({
                 nextLesson={nextLesson}
                 courseSlug={courseSlug}
               />
-            </main>
+            </article>
 
             {/* Right sidebar — section TOC + progress */}
             <SectionToc
@@ -179,4 +176,3 @@ export function CourseLayout({
     </>
   );
 }
-

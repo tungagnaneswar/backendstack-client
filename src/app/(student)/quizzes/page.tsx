@@ -1,8 +1,9 @@
+import { AccountTable } from "@/shared/components/AccountTable";
+
 export default function QuizzesPage() {
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold">Quizzes</h1>
-      <p className="mt-4">Your quizzes will appear here.</p>
-    </div>
+    <main className="mx-auto max-w-6xl px-5 pb-12 pt-28">
+      <AccountTable title="Quizzes" path="/quizzes" empty="No quizzes have been published yet." />
+    </main>
   );
 }

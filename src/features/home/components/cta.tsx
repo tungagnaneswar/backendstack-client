@@ -27,7 +27,7 @@ export function CTASection() {
           </h2>
 
           <p className="text-base sm:text-lg text-white/85 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-            Join thousands of learners, developers, and engineers mastering Core Java 21, Spring Boot microservices, and JVM internals on Gnanadhan. 100% free with zero paywalls.
+            Join thousands of learners, developers, and engineers mastering Core Java 21, Spring Boot microservices, and JVM internals on BackendStack. 100% free with zero paywalls.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

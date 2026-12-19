@@ -1,9 +1,8 @@
 ﻿"use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { List, X, Check, BookOpen } from "lucide-react";
-import { SECTION_ICON_MAP } from "@/shared/constants/content";
-import * as Icons from "lucide-react";
+import { List, X, Check } from "lucide-react";
+import { getSectionIcon } from "./section-icon";
 import type { ContentHeading } from "@/shared/types/content";
 
 interface MobileTocProps {
@@ -16,13 +15,6 @@ interface MobileTocProps {
   onSectionClick: (id: string) => void;
 }
 
-function getIcon(text: string): React.ElementType {
-  const iconName = SECTION_ICON_MAP[text];
-  if (iconName && iconName in Icons) {
-    return Icons[iconName as keyof typeof Icons] as React.ElementType;
-  }
-  return BookOpen;
-}
 
 /**
  * Mobile table of contents â€” floating button + bottom sheet overlay.
@@ -81,7 +73,7 @@ export function MobileToc({
 
               <nav className="space-y-1">
                 {tocItems.map((heading) => {
-                  const Icon = getIcon(heading.text);
+                  const Icon = getSectionIcon(heading.text);
                   const isVisited = visitedSections.has(heading.id);
                   const isActive = activeSection === heading.id;
 

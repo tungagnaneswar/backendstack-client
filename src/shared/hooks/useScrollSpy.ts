@@ -1,69 +1,49 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 
-interface UseScrollSpyOptions {
-  /** Offset from top of viewport in pixels */
-  offset?: number;
-}
-
-/**
- * Track which section is currently in view and which have been visited.
- */
-export function useScrollSpy(
-  sectionIds: string[],
-  options: UseScrollSpyOptions = {}
-) {
-  const { offset = 160 } = options;
-  const [activeSection, setActiveSection] = useState(sectionIds[0] || "");
-  const [visitedSections, setVisitedSections] = useState<Set<string>>(new Set());
-  const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
-
-  const registerRef = useCallback(
-    (id: string) => (el: HTMLElement | null) => {
-      sectionRefs.current[id] = el;
-    },
-    []
-  );
-
-  const handleScroll = useCallback(() => {
-    const scrollY = window.scrollY;
-
-    const offsets = sectionIds
-      .map((id) => ({
-        id,
-        top: sectionRefs.current[id]?.offsetTop || 0,
-      }))
-      .sort((a, b) => a.top - b.top);
-
-    for (let i = offsets.length - 1; i >= 0; i--) {
-      if (scrollY >= offsets[i].top - offset) {
-        setActiveSection(offsets[i].id);
-        setVisitedSections((prev) => new Set([...prev, offsets[i].id]));
-        break;
-      }
-    }
-  }, [sectionIds, offset]);
+export function useScrollSpy(sectionIds: string[]) {
+  const [activeSection, setActive] = useState(sectionIds[0] ?? "");
+  const [visitedSections, setVisited] = useState<Set<string>>(new Set());
 
   useEffect(() => {
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
+    // Both lesson formats render headings in reading order with stable IDs.
+    const headings = sectionIds.map(id => document.getElementById(id)).filter(el => el !== null);
+    let frame = 0;
+    let current = "";
+    function update() {
+      frame = 0;
+      let visible = headings[0];
+      for (const el of headings) {
+        if (el.getBoundingClientRect().top > 160) break;
+        visible = el;
+      }
+      if (!visible || current === visible.id) return;
+      const id = visible.id;
+      current = id;
+      setActive(id);
+      setVisited(prev => prev.has(id) ? prev : new Set(prev).add(id));
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [sectionIds]);
 
   const scrollToSection = useCallback((id: string) => {
-    const el = sectionRefs.current[id];
-    if (el) {
-      window.scrollTo({ top: el.offsetTop - 120, behavior: "smooth" });
-    }
+    const element = document.getElementById(id);
+    if (element) window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - 116 });
   }, []);
 
   return {
-    activeSection,
-    visitedSections,
-    registerRef,
-    scrollToSection,
-    completionPercent: sectionIds.length
-      ? Math.round((visitedSections.size / sectionIds.length) * 100)
-      : 0,
+    activeSection, visitedSections, scrollToSection,
+    completionPercent: sectionIds.length ? Math.round(visitedSections.size / sectionIds.length * 100) : 0,
   };
 }
