@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
+import { browserKeys } from "../constants/storage";
 import { useLearning } from "./LearningContext";
 
 type Theme = "light" | "dark";
@@ -21,7 +22,7 @@ function subscribe(notify: () => void) {
 function applyTheme(dark: boolean) {
   document.documentElement.classList.toggle("dark", dark);
   try {
-    localStorage.setItem("gnanadhan-theme", current());
+    localStorage.setItem(browserKeys.theme, current());
   } catch {
     // The current page can still change themes if browser storage is disabled.
   }

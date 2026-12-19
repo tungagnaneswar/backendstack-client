@@ -12,7 +12,7 @@ import { JobDetailPane } from '../components/JobDetailPane';
 import { Input } from '@/shared/ui/input';
 import { EmptyState } from '@/shared/ui/empty-state';
 
-const useSavedJobs = createSavedIdsHook("jobs", "gnanadhan_saved_jobs");
+const useSavedJobs = createSavedIdsHook("jobs");
 
 export function JobsPage({ curatedJobs }: { curatedJobs: CuratedJob[] }) {
     const [selectedCategory, setSelectedCategory] = useState<string>('All');

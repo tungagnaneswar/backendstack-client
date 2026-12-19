@@ -1,4 +1,4 @@
-import { siteUrl } from "@/shared/constants/site";
+import { contactEmails, siteUrl } from "@/shared/constants/site";
 import { Metadata } from "next";
 import { SectionWrapper, FadeIn } from "@/shared/ui/motion-wrapper";
 import { CTASection } from "@/features/home/components/cta";
@@ -81,7 +81,7 @@ export default function PrivacyPolicyPage() {
     {
       id: "contact-us",
       title: "Contact Us",
-      content: "If you have any questions about this Privacy Policy, please contact us at privacy@gnanadhan.com.",
+      content: <>If you have any questions about this Privacy Policy, please contact the <a className="font-medium text-primary underline underline-offset-4" href={"mailto:" + contactEmails.privacy}>BackendStack privacy team</a>.</>,
     },
   ];
 

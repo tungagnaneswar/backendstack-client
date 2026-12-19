@@ -1,3 +1,4 @@
+import { browserKeys, legacyKeys } from "@/shared/constants/storage";
 import { siteUrl } from "@/shared/constants/site";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -29,7 +30,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                const stored = localStorage.getItem('gnanadhan-theme');
+                const stored = localStorage.getItem('${browserKeys.theme}') ?? localStorage.getItem('${legacyKeys[browserKeys.theme]}');
                 if (stored === 'light' || (!stored && !matchMedia('(prefers-color-scheme: dark)').matches)) {
                   document.documentElement.classList.remove('dark');
                 } else {

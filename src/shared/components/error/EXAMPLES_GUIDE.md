@@ -70,7 +70,7 @@ import type { Metadata } from "next";
 import { NotFoundPage } from "@/shared/components/error";
 
 export const metadata: Metadata = {
-  title: "Course Not Found - Gnanadhan",
+  title: "Course Not Found - BackendStack",
   description: "The course you're looking for doesn't exist.",
   robots: { index: false },
 };
@@ -100,7 +100,7 @@ export default function CustomNotFound() {
       
       {/* Add custom footer */}
       <footer className="text-center py-4 text-white/50 text-sm bg-black">
-        © 2024 Gnanadhan - All rights reserved
+        © 2024 BackendStack - All rights reserved
       </footer>
     </div>
   );
@@ -466,7 +466,7 @@ export default function CustomErrorPage() {
     <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800">
       {/* Custom header */}
       <header className="py-4 px-8 border-b border-white/10 bg-white/5 backdrop-blur">
-        <h1 className="text-white font-bold text-xl">Gnanadhan</h1>
+        <h1 className="text-white font-bold text-xl">BackendStack</h1>
       </header>
 
       {/* Error content */}
@@ -479,7 +479,7 @@ export default function CustomErrorPage() {
 
       {/* Custom footer */}
       <footer className="py-6 px-8 border-t border-white/10 bg-white/5 backdrop-blur text-center text-white/50 text-sm">
-        <p>© 2024 Gnanadhan. All rights reserved.</p>
+        <p>© 2024 BackendStack. All rights reserved.</p>
       </footer>
     </div>
   );

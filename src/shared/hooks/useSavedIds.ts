@@ -1,9 +1,11 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { browserKeys, readBrowserValue } from "../constants/storage";
 import { useLearning, type List } from "../context/LearningContext";
 
-export function createSavedIdsHook(list: List, key: string, defaults: string[] = []) {
+export function createSavedIdsHook(list: List, defaults: string[] = []) {
+  const key = browserKeys[list];
   let ids = defaults;
   let raw: string | null = null;
   let memoryOnly = false;
@@ -11,7 +13,7 @@ export function createSavedIdsHook(list: List, key: string, defaults: string[] =
   function snapshot() {
     if (memoryOnly) return ids;
     try {
-      const stored = localStorage.getItem(key);
+      const stored = readBrowserValue(key);
       if (raw !== stored) {
         raw = stored;
         const parsed = stored && JSON.parse(stored);

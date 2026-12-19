@@ -1,11 +1,12 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { browserKeys, readBrowserValue } from "../constants/storage";
 import { useLearning } from "../context/LearningContext";
 import { accountProgress, markComplete, readProgress } from "../lib/progress";
 export type { UserProgress } from "../lib/progress";
 
-const key = "gnan_progress";
+const key = browserKeys.progress;
 const event = "lesson-progress";
 const initial = readProgress(null);
 let cached = initial;
@@ -15,7 +16,7 @@ let memoryOnly = false;
 function snapshot() {
   if (memoryOnly) return cached;
   try {
-    const value = localStorage.getItem(key);
+    const value = readBrowserValue(key);
     if (value !== raw) {
       raw = value;
       cached = readProgress(value);

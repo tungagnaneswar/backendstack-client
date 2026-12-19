@@ -1,4 +1,4 @@
-Gnanadhan is not a dashboard product. it's a purly web site product.
+BackendStack is not a dashboard product. it's a purly web site product.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

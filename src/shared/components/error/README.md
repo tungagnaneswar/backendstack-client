@@ -2,7 +2,7 @@
 
 ## Overview
 
-This directory contains reusable error and status page components for the Gnanadhan platform. These components provide a professional, animated user experience with glassmorphic design patterns for 404 errors, under-development features, and general error boundaries.
+This directory contains reusable error and status page components for the BackendStack platform. These components provide a professional, animated user experience with glassmorphic design patterns for 404 errors, under-development features, and general error boundaries.
 
 ## Components
 

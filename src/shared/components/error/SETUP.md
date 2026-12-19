@@ -30,7 +30,7 @@ npm list framer-motion lucide-react next tailwindcss
 
 ### File Structure
 ```
-gnanadhan-client/
+backendstack-client/
 ├── src/
 │   ├── app/
 │   │   ├── not-found.tsx          ← Global 404 handler
@@ -57,7 +57,7 @@ gnanadhan-client/
 ### Step 1: Verify Dependencies
 
 ```bash
-cd gnanadhan-client
+cd backendstack-client
 npm install
 ```
 
@@ -185,7 +185,7 @@ import { NotFoundPage } from "@/shared/components/error";
 export const metadata: Metadata = {
   title: "404 - Page Not Found",
   description:
-    "The page you're looking for doesn't exist. Return to Gnanadhan and explore our AI-powered learning platform.",
+    "The page you're looking for doesn't exist. Return to BackendStack and explore our AI-powered learning platform.",
   robots: {
     index: false,
     follow: false,

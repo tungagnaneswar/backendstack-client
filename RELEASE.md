@@ -4,9 +4,9 @@
 
 - Verify ownership, DNS and HTTPS for the chosen domain. Keep the existing origin until the new site is ready.
 - Set the client's `NEXT_PUBLIC_SITE_URL` to the full HTTPS origin before building. If unset, metadata and the sitemap use `https://gnanadhan.com`.
-- Set `NEXT_PUBLIC_API_URL` to the API server's HTTPS origin, optionally ending in `/api`, without a trailing slash. Next.js forwards browser requests from `/api` to that server.
+- Set `API_URL` to the Express origin for server-side requests. Browsers use `/api` through Next.js rewrites or the same-host NGINX configuration in the server repository.
 - On the server, set `NODE_ENV=production`, `DATABASE_URL`, distinct private `JWT_SECRET` and `JWT_REFRESH_SECRET` values, and `CLIENT_URL` with the allowed client origins separated by commas. Keep secrets out of public variables.
-- Confirm the existing contact addresses and payment details with the owner. Check payment settings in test mode.
+- Verify the mailboxes before setting the public contact email variables in `.env.example`. The support page payment recipient is independent of the contact address. Check payment settings in test mode.
 - Plan for users to sign in again. Browser-only progress and bookmarks stay on the old origin when the domain changes.
 
 ## Verify in staging

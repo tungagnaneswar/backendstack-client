@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { accountRequest, useLearning } from "@/shared/context/LearningContext";
+import { browserKeys, readBrowserValue, type BrowserKey } from "@/shared/constants/storage";
 import { readProgress } from "@/shared/lib/progress";
 
-function ids(key: string): string[] {
-  const value = JSON.parse(localStorage.getItem(key) ?? "[]");
+function ids(key: BrowserKey): string[] {
+  const value = JSON.parse(readBrowserValue(key) ?? "[]");
   return Array.isArray(value) ? value.filter(id => typeof id === "string") : [];
 }
 
@@ -17,10 +18,10 @@ export function ImportGuestWork() {
     if (!store.account || busy) return;
     try {
       const data = {
-        lessons: readProgress(localStorage.getItem("gnan_progress")).completedLessons,
-        jobs: ids("gnanadhan_saved_jobs"),
-        pins: ids("gnanadhan_pinned_resources"),
-        solved: ids("backendstack.practice.solved"),
+        lessons: readProgress(readBrowserValue(browserKeys.progress)).completedLessons,
+        jobs: ids(browserKeys.jobs),
+        pins: ids(browserKeys.pins),
+        solved: ids(browserKeys.solved),
       };
       const count = Object.values(data).reduce((sum, items) => sum + items.length, 0);
       if (!count) return setStatus("No guest work found on this browser.");

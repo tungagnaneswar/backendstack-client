@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { contactEmails } from "@/shared/constants/site";
 import { apiClient } from "@/shared/api/client";
 import { FadeIn } from "@/shared/ui/motion-wrapper";
 import { Button } from "@/shared/ui/button";
@@ -21,8 +22,8 @@ const contactMethods = [
     icon: Mail,
     title: "Email Us",
     description: "For general inquiries and support",
-    value: "gnanadhanhub@gmail.com",
-    action: "mailto:gnanadhanhub@gmail.com",
+    value: "Email BackendStack",
+    action: "mailto:" + contactEmails.general,
     color: "blue",
   },
   {

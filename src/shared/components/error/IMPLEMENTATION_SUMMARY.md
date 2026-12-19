@@ -2,7 +2,7 @@
 
 ## Quick Overview
 
-This document provides a high-level summary of the error handling component implementation for the Gnanadhan platform.
+This document provides a high-level summary of the error handling component implementation for the BackendStack platform.
 
 ---
 
@@ -166,7 +166,7 @@ Error Handling System
 ## File Structure
 
 ```
-gnanadhan-client/
+backendstack-client/
 ├── src/
 │   ├── app/
 │   │   ├── not-found.tsx ..................... Global 404 handler
@@ -449,7 +449,7 @@ npm run build
 
 ---
 
-**Project:** Gnanadhan Error Handling
+**Project:** BackendStack Error Handling
 **Version:** 1.0.0
 **Last Updated:** 2024
 **Status:** ✅ Production Ready

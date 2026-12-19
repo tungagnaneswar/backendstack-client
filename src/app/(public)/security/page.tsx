@@ -1,4 +1,4 @@
-import { siteUrl } from "@/shared/constants/site";
+import { contactEmails, siteUrl } from "@/shared/constants/site";
 import { Metadata } from "next";
 import {
   SectionWrapper,
@@ -122,7 +122,7 @@ export default function SecurityPage() {
       icon: HeartHandshake,
       title: "Responsible Disclosure",
       content:
-        "Please send all vulnerability reports to security@gnanadhan.com. We ask that you do not disclose the vulnerability publicly until we have had a reasonable timeframe to address it. We appreciate your efforts in helping keep BackendStack secure for all learners.",
+        <>Please send all vulnerability reports to the <a className="font-medium text-primary underline underline-offset-4" href={"mailto:" + contactEmails.security}>BackendStack security team</a>. We ask that you do not disclose the vulnerability publicly until we have had a reasonable timeframe to address it. We appreciate your efforts in helping keep BackendStack secure for all learners.</>,
     },
   ];
 

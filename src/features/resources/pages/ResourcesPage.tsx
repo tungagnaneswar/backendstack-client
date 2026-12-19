@@ -18,7 +18,6 @@ import { Input } from "@/shared/ui/input";
 import { Badge } from "@/shared/ui/badge";
 import { EmptyState } from "@/shared/ui/empty-state";
 
-const PINNED_STORAGE_KEY = "gnanadhan_pinned_resources";
 const DEFAULT_PINNED = ["dev-java", "in28minutes-java", "backend-roadmap-whimsical", "github"];
 
 type StackPreset = "Interview Prep" | "Java Backend" | "Next.js & React";
@@ -46,7 +45,7 @@ function getDomain(url: string): string {
   }
 }
 
-const usePinnedResources = createSavedIdsHook("pins", PINNED_STORAGE_KEY, DEFAULT_PINNED);
+const usePinnedResources = createSavedIdsHook("pins", DEFAULT_PINNED);
 
 export function ResourcesPage({ developerResources }: { developerResources: DeveloperResource[] }) {
   const resourceCategories = [...new Set(developerResources.map(resource => resource.category))];
