@@ -264,7 +264,7 @@ export function AccountActions() {
                 {user?.name}
               </p>
               <p className="text-[11px] text-muted-foreground font-medium leading-tight">
-                {user?.role === "admin" || user?.role === "superadmin" ? "Admin" : "Learner"}
+                {user?.role === "superadmin" ? "Superadmin" : user?.role === "admin" ? "Admin" : "Learner"}
               </p>
             </div>
             <ChevronDown className={`w-3.5 h-3.5 text-muted-foreground transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`} />
@@ -301,6 +301,13 @@ export function AccountActions() {
 
                 {/* Actions */}
                 <div className="p-2">
+                  {(user?.role === "admin" || user?.role === "superadmin") && (
+                    <Link href={user.role === "superadmin" ? "/superadmin" : "/admin"}
+                      onClick={() => setDropdownOpen(false)}
+                      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-primary/10">
+                      <LayoutDashboard size={16} />{user.role === "superadmin" ? "Superadmin" : "Admin"} console
+                    </Link>
+                  )}
                   <Link
                     href="/profile"
                     onClick={() => setDropdownOpen(false)}

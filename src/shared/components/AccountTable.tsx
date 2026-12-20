@@ -1,5 +1,6 @@
 "use client";
 
+import { useAuth, type Permission } from "@/shared/context/AuthContext";
 import { useEffect, useState } from "react";
 import { accountRequest, useLearning } from "@/shared/context/LearningContext";
 
@@ -8,6 +9,12 @@ type Props = { path: string; title: string; empty?: string };
 
 export function AccountTable(props: Props) {
   const { store } = useLearning();
+  const { user } = useAuth();
+  const reports: Record<string, Permission> = {
+    "/admin/contact": "support", "/admin/analytics": "analytics", "/admin/content": "content", "/admin/users": "users",
+  };
+  if (props.path.startsWith("/admin/") && user?.role !== "superadmin" &&
+    !user?.permissions?.includes(reports[props.path])) return null;
   return store.account ? <Table key={store.account + props.path} account={store.account} {...props} /> : null;
 }
 

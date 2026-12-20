@@ -4,12 +4,15 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { apiClient } from '../api/client';
 
+export type Permission = 'content' | 'users' | 'analytics' | 'support' | 'billing';
+
 export interface User {
     id: string;
     name: string;
     email: string;
     avatar?: string;
-    role: 'student' | 'admin' | 'superadmin';
+    role: 'user' | 'admin' | 'superadmin';
+    permissions: Permission[];
 }
 
 interface Credentials { email: string; password: string }

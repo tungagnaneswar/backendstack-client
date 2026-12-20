@@ -187,7 +187,7 @@ export default function RegisterPage() {
                 <Input
                   name="password"
                   required
-                  minLength={6}
+                  minLength={8}
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••"
                   className="h-12 rounded-2xl border-border bg-secondary/50 text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 text-[15px] px-5 pr-12 transition-all"

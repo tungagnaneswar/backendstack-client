@@ -1,5 +1,5 @@
 export function loginDestination(redirect: string | null, role?: string) {
-  const fallback = role === "admin" || role === "superadmin" ? "/admin" : "/dashboard";
+  const fallback = role === "superadmin" ? "/superadmin" : role === "admin" ? "/admin" : "/dashboard";
   if (!redirect || !/^\/(?!\/)/.test(redirect) || /[\\\u0000-\u001f]/.test(redirect)) return fallback;
   try {
     const target = new URL(redirect, "https://local.invalid");
