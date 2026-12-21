@@ -50,6 +50,8 @@ export type ArticleSection =
     };
 
 export type Article = {
+    kind?: "incident" | null;
+    lesson?: string;
     slug: string;
     title: string;
     excerpt: string;
@@ -74,4 +76,4 @@ export type Article = {
     sections: ArticleSection[];
 };
 
-export type ArticleSummary = Pick<Article, "slug" | "title" | "excerpt" | "tags" | "coverImage" | "coverTheme" | "highlights" | "readTime">;
+export type ArticleSummary = Pick<Article, "kind" | "slug" | "title" | "excerpt" | "tags" | "coverImage" | "coverTheme" | "highlights" | "readTime">;

@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { Sparkles, MessageSquare, ShieldCheck, ArrowRight, Search, CheckCircle2, Compass, Zap } from "lucide-react";
+import { Activity, MessageSquare, ArrowRight, Search, Compass } from "lucide-react";
 import type { ArticleSummary } from "../types";
 import { ArticleCard } from "@/features/articles/components/ArticleCard";
 import { EmptyState } from "@/shared/ui/empty-state";
@@ -12,19 +12,15 @@ export function ArticlesPage({ allArticles }: { allArticles: ArticleSummary[] })
     const [selectedCategory, setSelectedCategory] = useState<string>("All");
     const [searchQuery, setSearchQuery] = useState<string>("");
 
-    const filteredArticles = useMemo(() => {
-        return allArticles.filter((article) => {
-            const matchesCategory = selectedCategory === "All" || article.slug === selectedCategory;
-            const q = searchQuery.toLowerCase().trim();
-            const matchesSearch =
-                !q ||
-                article.title.toLowerCase().includes(q) ||
-                article.excerpt.toLowerCase().includes(q) ||
-                article.tags.some((t) => t.toLowerCase().includes(q));
-
-            return matchesCategory && matchesSearch;
-        });
-    }, [allArticles, selectedCategory, searchQuery]);
+    const tools = allArticles.filter(article => article.kind !== "incident");
+    const q = searchQuery.toLowerCase().trim();
+    const filteredArticles = allArticles.filter((article) => {
+        const incident = article.kind === "incident";
+        if (selectedCategory === "Incidents" && !incident) return false;
+        if (selectedCategory === "Tools" && incident) return false;
+        return [article.title, article.excerpt, ...article.tags]
+            .some(text => text.toLowerCase().includes(q));
+    });
 
     return (
         <main className="min-h-screen bg-background text-foreground">
@@ -38,19 +34,19 @@ export function ArticlesPage({ allArticles }: { allArticles: ArticleSummary[] })
                 <div className="container-page max-w-4xl mx-auto text-center">
                     {/* Platform feature badge */}
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-[13px] font-semibold text-primary mb-6 shadow-xs">
-                        <Sparkles className="w-3.5 h-3.5 text-primary" />
+                        <Activity className="w-3.5 h-3.5 text-primary" />
                         <span>Developer guides</span>
                     </div>
 
                     <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-foreground tracking-tight leading-[1.12] mb-6">
-                        AI assistants,{' '}
+                        What went{' '}
                         <span className="gradient-text">
-                            explained.
+                            wrong?
                         </span>
                     </h1>
 
                     <p className="text-base md:text-lg text-muted-foreground mb-8 leading-relaxed max-w-2xl mx-auto font-normal">
-                        Explore how Claude, ChatGPT and Gemini can help with coding, writing and technical research.
+                        Investigate a slow API, a lost response or a stuck queue. Read the evidence, choose what to check next and prove your fix in a simulated incident.
                     </p>
 
                     {/* CTAs */}
@@ -61,28 +57,9 @@ export function ArticlesPage({ allArticles }: { allArticles: ArticleSummary[] })
                         >
                             Browse All Guides <ArrowRight className="w-4 h-4" />
                         </button>
-                        <button
-                            onClick={() => document.getElementById('decision-matrix')?.scrollIntoView({ behavior: 'smooth' })}
-                            className="inline-flex items-center gap-2 px-6 py-3 bg-card border border-border hover:border-primary/40 hover:bg-muted text-foreground rounded-xl font-semibold text-[14px] transition-all duration-150"
-                        >
-                            60-Sec Decision Matrix
-                        </button>
-                    </div>
-
-                    {/* Key Highlights */}
-                    <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-[13px] text-muted-foreground pt-6 border-t border-border/60">
-                        <span className="flex items-center gap-2 font-medium">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                            Deep Technical Analysis
-                        </span>
-                        <span className="flex items-center gap-2 font-medium">
-                            <Zap className="w-4 h-4 text-amber-500 shrink-0" />
-                            Production Prompt Patterns
-                        </span>
-                        <span className="flex items-center gap-2 font-medium">
-                            <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
-                            Zero Sponsored Bias
-                        </span>
+                        <Link href="/courses/production/latency" className="rounded-xl border bg-card px-6 py-3 text-sm font-semibold hover:border-primary">
+                            Study API latency
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -90,18 +67,17 @@ export function ArticlesPage({ allArticles }: { allArticles: ArticleSummary[] })
             {/* ── Guides Catalog ────────────────────────────────────────────── */}
             <section id="guides" className="section-padding pt-4! lg:pt-6! pb-14">
                 <div className="container-page">
-                    {/* Controls Bar: Model Category Filter + Search */}
+                    {/* Controls Bar: Category Filter + Search */}
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 pb-5 border-b border-border">
                         <div className="flex flex-wrap items-center gap-2">
                             {[
                                 { key: "All", label: `All Guides (${allArticles.length})` },
-                                ...allArticles.map(article => ({
-                                    key: article.slug,
-                                    label: article.title.split(":")[0],
-                                })),
+                                { key: "Incidents", label: `Debugging cases (${allArticles.length - tools.length})` },
+                                { key: "Tools", label: `Developer tools (${tools.length})` },
                             ].map((tab) => (
                                 <button
                                     key={tab.key}
+                                    aria-pressed={selectedCategory === tab.key}
                                     onClick={() => setSelectedCategory(tab.key)}
                                     className={`px-4 py-2 rounded-xl text-[13px] font-semibold transition-all duration-150 ${
                                         selectedCategory === tab.key
@@ -140,7 +116,7 @@ export function ArticlesPage({ allArticles }: { allArticles: ArticleSummary[] })
                             <EmptyState
                                 icon={MessageSquare}
                                 title="No matching guides found"
-                                description="Try adjusting your search query or reset your model filter."
+                                description="Try adjusting your search query or reset your category filter."
                             />
                             <button
                                 onClick={() => {
@@ -157,20 +133,20 @@ export function ArticlesPage({ allArticles }: { allArticles: ArticleSummary[] })
             </section>
 
             {/* ── Decision Matrix Section ───────────────────────────────────── */}
-            <section id="decision-matrix" className="section-padding bg-muted/20 border-t border-border">
+            {selectedCategory !== "Incidents" && !searchQuery.trim() && tools.length > 0 && <section id="decision-matrix" className="section-padding bg-muted/20 border-t border-border">
                 <div className="container-page max-w-5xl">
                     <div className="text-center max-w-2xl mx-auto mb-10">
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-[11px] font-bold uppercase tracking-wider text-primary mb-3">
                             <Compass className="w-3.5 h-3.5" /> Decision Helper
                         </span>
-                        <h2 className="text-3xl font-extrabold text-foreground tracking-tight">How to choose in 60 seconds</h2>
+                        <h2 className="text-3xl font-extrabold text-foreground tracking-tight">Choosing an AI assistant</h2>
                         <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-                            Unsure which model to open for your current task? Use these field-tested heuristics.
+                            Compare the tasks covered in each guide.
                         </p>
                     </div>
 
                     <div className="grid gap-5 md:grid-cols-3">
-                        {allArticles.map(article => (
+                        {tools.map(article => (
                             <Link
                                 key={article.slug}
                                 href={"/articles/" + article.slug}
@@ -190,7 +166,7 @@ export function ArticlesPage({ allArticles }: { allArticles: ArticleSummary[] })
                         ))}
                     </div>
                 </div>
-            </section>
+            </section>}
         </main>
     );
 }

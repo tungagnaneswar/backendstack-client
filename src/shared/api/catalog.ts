@@ -33,10 +33,10 @@ export type CourseTrack = {
 
 export async function getCourses() {
   const courses = await read<CourseTrack[]>("catalog/courses");
-  const featured = ["java", "databases", "system-design"];
+  const secondary = new Set(["python", "react", "javascript"]);
   const available = courses.filter(course => course.lessons.length);
-  const backend = featured.flatMap(slug => available.filter(course => course.slug === slug));
-  return { courses, backend, available: [...backend, ...available.filter(course => !featured.includes(course.slug))] };
+  const backend = available.filter(course => !secondary.has(course.slug));
+  return { courses, backend, available: [...backend, ...available.filter(course => secondary.has(course.slug))] };
 }
 
 export async function getCourse(slug: string) {

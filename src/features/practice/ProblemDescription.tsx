@@ -1,13 +1,13 @@
 import { ChevronDown, Lightbulb } from "lucide-react";
-import type { Problem } from "./problems";
+import type { ProblemDetails } from "./catalog";
 
-export function ProblemDescription({ problem }: { problem: Problem }) {
+export function ProblemDescription({ problem }: { problem: ProblemDetails }) {
   return (
     <div className="space-y-6">
       <section>
         <h2 className="mb-2 text-base font-semibold">Description</h2>
         <p className="text-[15px] leading-7">{problem.task}</p>
-        <p className="mt-2 text-[15px] leading-7 text-muted-foreground">{problem.description}</p>
+        <p className="mt-2 whitespace-pre-line break-words text-[15px] leading-7 text-muted-foreground">{problem.description}</p>
       </section>
 
       {problem.examples.map((example, index) => (

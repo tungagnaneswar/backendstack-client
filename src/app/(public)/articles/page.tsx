@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Articles",
   alternates: { canonical: "/articles" },
   description:
-    "Readable guides for Claude, Gemini, and ChatGPT with real workflows and prompts.",
+    "Investigate simulated Java backend failures, test a fix, and explore developer tools.",
 };
 
 export default async function ArticlesRoute() {

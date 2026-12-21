@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
     {
       id: "learning-progress-data",
       title: "Learning Progress Data",
-      content: "As you interact with our platform, we automatically collect data about your learning progress. This includes courses viewed, assessment scores, time spent on modules, and interactions with our AI tutor. This data is used to personalize your learning journey and provide actionable insights.",
+      content: "When you sign in, we store your lesson progress, practice drafts and attempts, quiz responses and saved exercises. A lesson that is visible at the five-second check can record one visit per account, lesson and UTC day. Administrators use aggregated reports to identify difficult lessons. Lesson feedback includes the course and lesson names. Guest lesson views do not create these visit records.",
     },
     {
       id: "usage-analytics",

@@ -12,7 +12,10 @@ const TECH_CATEGORIES = [
 ];
 
 export function InterviewPrepReader({ questions }: { questions: Record<string, { q: string; a: string; example: string }[]> }) {
-  const categories = Object.keys(questions).map(id =>
+  const categories = Object.keys(questions).sort((a,b) => {
+    const rank = (key: string) => key === "java" ? 0 : ["node","js","react"].includes(key) ? 2 : 1;
+    return rank(a)-rank(b) || a.localeCompare(b);
+  }).map(id =>
     TECH_CATEGORIES.find(item => item.id === id) ??
     { id, name: id, icon: BookOpen, color: "text-primary", bg: "bg-muted" }
   );
@@ -37,7 +40,7 @@ export function InterviewPrepReader({ questions }: { questions: Record<string, {
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Sidebar */}
           <div className="w-full lg:w-72 flex-shrink-0">
-            <div className="bg-card rounded-2xl border border-border p-4 shadow-sm sticky top-28 text-card-foreground">
+            <div className="bg-card rounded-2xl border border-border p-4 shadow-sm lg:sticky lg:top-28 max-h-80 overflow-y-auto lg:max-h-[calc(100dvh-9rem)] text-card-foreground">
               <h3 className="font-bold text-foreground mb-4 px-2">Technologies</h3>
               <div className="space-y-1">
                 {categories.map((tech) => {
@@ -105,7 +108,7 @@ export function InterviewPrepReader({ questions }: { questions: Record<string, {
                             
                             <div className="mt-5 bg-muted/40 border border-border rounded-xl p-5">
                               <h5 className="font-bold text-foreground mb-2 flex items-center gap-2 text-sm uppercase tracking-wider">
-                                💡 Real World Application
+                                💡 Worked example
                               </h5>
                               <p className="text-muted-foreground text-[14.5px] leading-relaxed">
                                 {item.example.replace("Real World Example: ", "")}

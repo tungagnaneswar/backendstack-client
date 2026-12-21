@@ -10,13 +10,13 @@ import { PageHeader } from "@/shared/ui/page-header";
 
 export async function ArticlePage({ slug }: { slug: string }) {
     const [article, summaries] = await Promise.all([getArticle(slug), getArticles()]);
-    const related = summaries.filter((item) => item.slug !== slug).slice(0, 2);
+    const related = summaries.filter((item) => item.slug !== slug && item.kind === article.kind).slice(0, 2);
 
     return (
         <main className="min-h-screen bg-background text-foreground">
             <PageHeader
                 backLink={{ href: "/articles", label: "Back to articles" }}
-                badge={{ icon: Sparkles, text: "AI Guide" }}
+                badge={{ icon: Sparkles, text: article.kind === "incident" ? "Simulated incident" : "AI guide" }}
                 title={article.title}
                 subtitle={article.excerpt}
                 maxWidth="max-w-2xl"
@@ -61,7 +61,7 @@ export async function ArticlePage({ slug }: { slug: string }) {
                         ))}
                     </div>
                     <p className="text-[15px] text-slate-800 dark:text-neutral-200 leading-[1.75]">
-                        {article.summary}
+                        {article.kind === "incident" ? "Before reading the diagnosis, write down your first hypothesis and one measurement that would rule it out." : article.summary}
                     </p>
                 </div>
             </div>
@@ -70,7 +70,7 @@ export async function ArticlePage({ slug }: { slug: string }) {
             <section className="section-padding pt-8! lg:pt-10!">
                 <div className="container-page">
                     {/* Highlights strip */}
-                    <div className="grid gap-3 sm:grid-cols-3 mb-10">
+                    <div className={article.kind === "incident" ? "grid gap-3 sm:grid-cols-2 mb-10" : "grid gap-3 sm:grid-cols-3 mb-10"}>
                         {article.highlights.map((highlight) => (
                             <div
                                 key={highlight.label}
@@ -127,6 +127,13 @@ export async function ArticlePage({ slug }: { slug: string }) {
                                 </ul>
                             </div>
 
+                            {article.kind === "incident" ? (
+                                <div className="space-y-4 rounded-2xl border bg-card p-5 text-sm">
+                                    <p className="font-semibold">Reproduce the problem</p>
+                                    {article.lesson && <Link className="block underline" href={"/courses/" + article.lesson}>Open the related lesson</Link>}
+                                    <a className="block underline" href="/labs/reservation-lab.zip" download>Download the reservation project</a>
+                                </div>
+                            ) : <>
                             {/* Pricing */}
                             <div className="rounded-2xl border border-border bg-card px-5 py-5 shadow-sm text-card-foreground">
                                 <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">
@@ -194,6 +201,7 @@ export async function ArticlePage({ slug }: { slug: string }) {
                                 </Link>
                             </div>
 
+                            </>}
                         </aside>
                     </div>
                 </div>

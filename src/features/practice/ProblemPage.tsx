@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, Circle, Code2 } from "lucide-react";
 import type { ProblemDetails } from "./catalog";
 import { StudyDrawer } from "@/shared/components/layout/study-navigation";
+import { solutionParts } from "./solution";
 import { ProblemDescription } from "./ProblemDescription";
 import { colors, useSolved } from "./progress";
 import type { Exercise } from "./exercises";
@@ -27,6 +28,7 @@ const tabs = ["Problem", "Solution"] as const;
 export function ProblemPage({ problem, exercise, index, links }: Props) {
   const [tab, setTab] = useState<typeof tabs[number]>("Problem");
   const [solved, toggle] = useSolved();
+  const { explanation, code } = solutionParts(problem.solution, exercise);
   const done = solved.includes(problem.id);
   const previous = links[index - 1];
   const next = links[index + 1];
@@ -79,19 +81,25 @@ export function ProblemPage({ problem, exercise, index, links }: Props) {
             <div hidden={tab !== "Problem"}>
               <ProblemDescription problem={problem} />
             </div>
-            {tab === "Solution" && (exercise.kind === "sql"
-              ? <pre className="overflow-auto rounded-xl bg-[#12212c] dark:bg-muted p-4 text-sm leading-6 text-white"><code>{problem.solution}</code></pre>
-              : <p className="leading-7">{problem.solution}</p>)}
-            {tab === "Solution" && exercise.kind === "java" && (
-              <pre className="overflow-auto rounded-xl bg-[#12212c] dark:bg-muted p-4 text-sm leading-6 text-white"><code>{exercise.reference}</code></pre>
+            {tab === "Solution" && (
+              <>
+                {explanation && <p className="whitespace-pre-line leading-7">{explanation}</p>}
+                {code && (
+                  <pre className="overflow-auto rounded-xl bg-neutral-900 p-4 text-sm leading-6 text-white">
+                    <code>{code}</code>
+                  </pre>
+                )}
+              </>
             )}
             <div className="flex flex-wrap gap-x-5 gap-y-3 border-t pt-4 text-sm font-medium text-muted-foreground">
               <a className="flex items-center gap-1.5 hover:text-primary" href={problem.resource} target="_blank" rel="noreferrer">
                 <BookOpen size={16} /> Study resource <ArrowUpRight size={14} />
               </a>
-              <a className="flex items-center gap-1 hover:text-primary" href={problem.companyUrl} target="_blank" rel="noreferrer">
-                Inspired by {problem.company} <ArrowUpRight size={14} />
-              </a>
+              {problem.companyUrl !== problem.resource && (
+                <a className="flex items-center gap-1 hover:underline" href={problem.companyUrl} target="_blank" rel="noreferrer">
+                  Inspired by {problem.company} <ArrowUpRight size={14} />
+                </a>
+              )}
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t px-5 py-4 sm:px-6">

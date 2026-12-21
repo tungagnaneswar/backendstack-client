@@ -44,7 +44,7 @@ export async function HomePage() {
               Learn Java.<br /><span className={styles.headline}>Build backends.</span>
             </h1>
             <p className="mt-5 max-w-[29rem] text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Write your first Java class, build a Spring Boot API, and connect it to PostgreSQL. Practice each skill as you go.
+              Build a library API with Java, Spring Boot and PostgreSQL. Then find out what happens when two readers reserve the last copy.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3 max-[385px]:flex-col max-[385px]:items-stretch">
               {java ? <StartLearning lessons={java.lessons.map(({ slug }) => ({ slug }))} /> :
@@ -63,14 +63,14 @@ export async function HomePage() {
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 id="path" className="text-3xl font-bold tracking-tight sm:text-4xl">Your backend learning path</h2>
-              <p className="mt-2 text-muted-foreground">{lessonCount} free lessons. Follow the path in order or jump to a topic.</p>
+              <p className="mt-2 text-muted-foreground">{lessonCount} free lessons across {backend.length} modules. Start here or browse the full path.</p>
             </div>
             <Link href="/courses" className="inline-flex items-center gap-2 py-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline">
               View all courses <ArrowRight size={16} aria-hidden />
             </Link>
           </div>
           <ol className="grid gap-5 md:grid-cols-3">
-            {backend.map((course, index) => (
+            {backend.slice(0, 3).map((course, index) => (
               <li key={course.slug}>
                 <CourseCard course={course} step={index + 1} />
               </li>

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import type { Course } from "@/data/content/courses";
 import { StudyList } from "@/shared/components/layout/study-navigation";
+import { LessonFeedback } from "./lesson-feedback";
 import { useProgress } from "@/shared/hooks/useProgress";
 
 import { getSectionIcon } from "./section-icon";
@@ -557,6 +558,8 @@ export function CourseRenderer({ lesson, courseLessons, courseSlug, courseTitle,
                   </section>
                 );
               })}
+
+              <LessonFeedback key={courseSlug + "/" + lesson.slug} course={courseSlug} lesson={lesson.slug} />
 
               {/* End Card */}
               <div className="mt-20 p-10 rounded-[2.5rem] border border-border bg-gradient-to-br from-indigo-50/50 via-white to-white dark:from-card dark:via-card dark:to-card text-center relative overflow-hidden">

@@ -2,8 +2,8 @@ import type { Problem } from "./problems";
 
 export const levels = ["Easy", "Medium", "Hard"] as const;
 export type PracticeTrack = { slug: string; label: string };
-export type ProblemSummary = Pick<Problem, "track" | "id" | "title" | "difficulty" | "company" | "topics" | "resource">;
-export type ProblemDetails = Problem & { revision: number; companyUrl: string; trackLabel: string };
+export type ProblemSummary = Pick<Problem, "track" | "id" | "title" | "difficulty" | "topics" | "resource"> & { company: string };
+export type ProblemDetails = Omit<Problem, "company"> & { company: string; revision: number; companyUrl: string; trackLabel: string };
 
 export function matches(p: ProblemSummary, query: string, difficulty: string, company: string, topic: string) {
   const text = [p.title, p.track, ...p.topics, p.company].join(" ").toLowerCase();
