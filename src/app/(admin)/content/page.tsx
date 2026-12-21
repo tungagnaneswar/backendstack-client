@@ -1,5 +1,5 @@
-import { AccountTable } from "@/shared/components/AccountTable";
+import { ContentLibrary } from "@/features/admin/ContentLibrary";
 
 export default function Page() {
-  return <AccountTable title="Content library" path="/admin/content" />;
+  return <ContentLibrary />;
 }

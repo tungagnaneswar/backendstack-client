@@ -5,6 +5,8 @@ import { accountRequest } from "@/shared/context/LearningContext";
 import { AccountTable } from "@/shared/components/AccountTable";
 import { useAuth, type Permission } from "@/shared/context/AuthContext";
 
+import { collectionNames } from "./navigation";
+
 type Account = {
   id: number;
   name: string | null;
@@ -16,7 +18,8 @@ type Account = {
 };
 type AccessPage = { accounts: Account[]; permissions: Permission[]; more: boolean };
 const labels: Record<Permission, string> = {
-  content: "Manage courses and view content",
+  ...collectionNames,
+  content: "All content collections",
   users: "View learner accounts",
   analytics: "View activity reports",
   support: "Handle gift cards, feedback and contact messages",
@@ -113,18 +116,28 @@ function AccessRow({ actor, account, options, reload }: {
       <label className="flex items-center gap-3">Role
         <select className="rounded-md border bg-background p-2" value={draft.role} onChange={event => {
           const role = event.target.value === "admin" ? "admin" : "user";
-          setDraft({ ...draft, role, permissions: role === "user" ? [] : account.role === "admin" ? account.permissions : options });
+          setDraft({ ...draft, role, permissions: role === "user" ? [] : account.role === "admin" ? account.permissions : [] });
         }}>
           <option value="user">User</option><option value="admin">Admin</option>
         </select>
       </label>
-      {draft.role === "admin" && <div className="grid gap-3 md:grid-cols-2">
-        {options.map(key => <label key={key} className="flex items-center gap-2">
-          <input type="checkbox" checked={draft.permissions.includes(key)} onChange={event =>
-            setDraft({ ...draft, permissions: event.target.checked ? [...draft.permissions,key] : draft.permissions.filter(p => p !== key) })} />
-          {labels[key]}
-        </label>)}
-      </div>}
+      {draft.role === "admin" && <>
+        <p className="font-semibold">Content library</p>
+        <p className="text-muted-foreground">Editors can create, publish, move to Trash and restore items in selected collections.</p>
+        {["content", "other"].map(section => <div key={section} className="grid gap-3 border-t pt-3 md:grid-cols-2">
+          {options.filter(key => (section === "content") === (key === "content" || key in collectionNames)).map(key => {
+            const inherited = key in collectionNames && draft.permissions.includes("content");
+            return <label key={key} className={"flex items-center gap-2 " + (key === "content" ? "md:col-span-2 font-medium" : "")}>
+              <input type="checkbox" checked={inherited || draft.permissions.includes(key)} disabled={inherited}
+                onChange={event => {
+                  const retained = draft.permissions.filter(p => p !== key && !(key === "content" && p in collectionNames));
+                  setDraft({ ...draft, permissions: event.target.checked ? [...retained,key] : retained });
+                }} />
+              {labels[key]}
+            </label>;
+          })}
+        </div>)}
+      </>}
       <label className="flex items-center gap-2 border-t pt-4">
         <input type="checkbox" checked={draft.suspended} onChange={event => setDraft({ ...draft, suspended: event.target.checked })} />
         Suspend sign-in

@@ -4,7 +4,8 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { apiClient } from '../api/client';
 
-export type Permission = 'content' | 'users' | 'analytics' | 'support' | 'billing';
+export type Collection = 'courses' | 'lessons' | 'problems' | 'articles' | 'resources' | 'jobs' | 'interviews' | 'quizzes';
+export type Permission = Collection | 'content' | 'users' | 'analytics' | 'support' | 'billing';
 
 export interface User {
     id: string;

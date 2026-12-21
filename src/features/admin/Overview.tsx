@@ -18,7 +18,7 @@ function eventTitle(action: string) {
     const [,role,state] = action.split(".");
     return state.startsWith("suspended") ? "Account suspended" : role === "admin" ? "Admin access updated" : "User access updated";
   }
-  return { insert: "Created", update: "Updated", delete: "Deleted" }[action] ?? action;
+  return { insert: "Created", update: "Updated", delete: "Deleted", trash: "Moved to Trash", restore: "Restored as draft" }[action] ?? action;
 }
 
 export function Overview() {

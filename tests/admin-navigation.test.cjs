@@ -22,3 +22,12 @@ test("admin sidebar respects each grant and keeps the audit log private", () => 
   assert.deepEqual(adminNavigation({ role: "user", permissions: ["billing"] }), []);
   assert.equal(loginDestination(null, "user"), "/dashboard");
 });
+
+test("collection grants only expose assigned editors", () => {
+  const { permittedCollections } = require("../src/features/admin/navigation.ts");
+  const editor = { role: "admin", permissions: ["quizzes", "resources"] };
+  assert.deepEqual(permittedCollections(editor), ["resources", "quizzes"]);
+  assert.deepEqual(adminNavigation(editor).map(link => link.href), ["/admin", "/content"]);
+  assert.equal(permittedCollections({ role:"admin", permissions:["content"] }).length, 8);
+  assert.deepEqual(permittedCollections({ role:"user", permissions:["content"] }), []);
+});
