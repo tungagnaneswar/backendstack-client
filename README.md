@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BackendStack Client
+
+Next.js web application for the **BackendStack** Java backend learning platform, featuring structured courses, interactive in-browser Java and SQL practice workspaces, quizzes, interview prep, articles, jobs, curated resources, learner dashboards, and a permission-scoped admin/superadmin console.
+
+## Tech Stack
+
+- **Framework & UI**: Next.js 16 (`App Router`), React 19, TypeScript, Tailwind CSS 4, Lucide icons, Recharts
+- **In-Browser Practice Engines**:
+  - **SQL**: `@electric-sql/pglite` (PostgreSQL in WebAssembly)
+  - **Java**: `@live-codes/java-wasm`
+  - **Editors**: CodeMirror (`@codemirror/lang-java`, `@codemirror/lang-sql`)
+- **Content Rendering**: MDX (`next-mdx-remote`, `gray-matter`, `remark-gfm`, `rehype-pretty-code`, `shiki`)
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── (public)/      # Courses, practice, articles, blog, jobs, resources, pricing, login, register, support/legal pages
+│   ├── (student)/     # Authenticated learner pages (dashboard, interview-prep, my-articles, profile, quizzes)
+│   └── (admin)/       # Role- and permission-scoped admin & superadmin console (admin, billing, support, users, content, analytics, superadmin, audit)
+├── data/              # Local MDX courses, articles, and mock/catalog data
+├── features/          # Feature modules (admin, articles, courses, dashboard, home, interview-prep, jobs, payments, practice, profile, resources, support)
+└── shared/            # API client, Auth/Learning contexts, MDX & layout components, UI primitives, redirect helpers
+scripts/
+└── prepare-practice-db.mjs  # Copies SQL & Java WASM assets to public/ before dev/build
+tests/
+├── *.test.cjs         # Node test suite (navigation, practice runners, course/lesson integrity, persistence)
+└── java-wasm.cjs      # Java WASM verification script
+```
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Configure environment variables**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   Copy `.env.example` to `.env.local` (or `.env`) and adjust as needed:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   | Variable | Description | Default |
+   | --- | --- | --- |
+   | `API_URL` | Server-side API destination for `/api/*` rewrites | `http://127.0.0.1:5000/api` |
+   | `BEHIND_NGINX` | Set `true` when deploying behind the same-host NGINX proxy (`next.config.ts` disables Next.js `/api/*` rewrites) | `false` |
+   | `NEXT_PUBLIC_SITE_URL` | Public origin used for canonical URLs, metadata, and sitemap | `http://localhost:3000` |
+   | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional public contact address override | — |
+   | `NEXT_PUBLIC_PRIVACY_EMAIL` | Optional public privacy address override | — |
+   | `NEXT_PUBLIC_LEGAL_EMAIL` | Optional public legal address override | — |
+   | `NEXT_PUBLIC_SECURITY_EMAIL` | Optional public security address override | — |
 
-## Learn More
+   > Browser requests always call same-origin `/api/*`. Ensure [`backendstack-server`](https://github.com/tungagnaneswar/backendstack-server) is running when testing authenticated or backend-backed flows.
 
-To learn more about Next.js, take a look at the following resources:
+3. **Run the development server**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm run dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   `predev` automatically runs `scripts/prepare-practice-db.mjs` to copy the SQL (`public/practice-db`) and Java (`public/practice-java`) WASM runtime files before starting Next.js at `http://localhost:3000`.
 
-## Deploy on Vercel
+## Available Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Prepare WASM practice assets and start Next.js in development mode |
+| `npm run build` | Prepare WASM practice assets and create a production build |
+| `npm run start` | Start the built Next.js production server |
+| `npm run lint` | Run ESLint (`eslint src`) |
+| `npm test` | Run tests (`node --require tsx/cjs --test tests/*.test.cjs`) |
+| `npm run test:java` | Run the Java WASM test script (`node --require tsx/cjs tests/java-wasm.cjs`) |
