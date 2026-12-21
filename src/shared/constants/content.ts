@@ -12,7 +12,6 @@ export const DEFAULT_VERSION = "v1";
 /** Map course slug → display category name */
 export const COURSE_CATEGORIES: Record<string, string> = {
   java: "Java Programming",
-  python: "Python Development",
   "system-design": "System Design",
   databases: "Databases & SQL",
   react: "React & Frontend",

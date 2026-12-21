@@ -5,7 +5,6 @@ import { javaOopCourses } from "./java/java-oop";
 import { javaOopCourses2 } from "./java/java-oop-2";
 import { javaAdvancedCourses } from "./java/java-advanced";
 import { systemDesignLessons } from "./systemdesign/system-design";
-import { pythonLessons } from "./python/python";
 import { databasesCourses } from "./database/databases";
 import { reactLessons } from "./frontend-react/react";
 
@@ -38,7 +37,6 @@ const lessons: Course[] = [
   ...modernJava,
   ...backendJava,
   ...systemDesignLessons,
-  ...pythonLessons,
   ...databasesCourses,
   ...reactLessons,
 ];
@@ -46,7 +44,6 @@ const lessons: Course[] = [
 const courseSlugByCategory: Record<string, string> = {
   "Java Programming": "java",
   "System Design": "system-design",
-  "Python Development": "python",
   "Databases & SQL": "databases",
   "React & Frontend": "react",
 };

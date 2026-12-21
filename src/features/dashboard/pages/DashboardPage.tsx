@@ -11,7 +11,7 @@ import type { CourseTrack as Track } from "@/shared/api/catalog";
 import { courseProgress } from "@/shared/lib/progress";
 
 const courseIcons = {
-  java: Coffee, databases: Database, "system-design": Network, python: Code2,
+  java: Coffee, databases: Database, "system-design": Network,
   javascript: Code2, react: Layers3, dsa: Workflow, devops: Cloud,
 };
 

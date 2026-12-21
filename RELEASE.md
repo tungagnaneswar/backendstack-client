@@ -5,7 +5,7 @@
 - Verify ownership, DNS and HTTPS for the chosen domain. Keep the existing origin until the new site is ready.
 - Set the client's `NEXT_PUBLIC_SITE_URL` to the full HTTPS origin before building. If unset, metadata and the sitemap use `https://gnanadhan.com`.
 - Set `API_URL` to the Express origin for server-side requests. Browsers use `/api` through Next.js rewrites or the same-host NGINX configuration in the server repository.
-- On the server, set `NODE_ENV=production`, `DATABASE_URL`, distinct private `JWT_SECRET` and `JWT_REFRESH_SECRET` values, and `CLIENT_URL` with the allowed client origins separated by commas. Keep secrets out of public variables.
+- On the server, set `NODE_ENV=production`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `AUTH_DB_USER`, `AUTH_DB_PASSWORD`, distinct private `JWT_SECRET` and `JWT_REFRESH_SECRET` values, and `CLIENT_URL` with the allowed client origins separated by commas. Keep secrets out of public variables.
 - Verify the mailboxes before setting the public contact email variables in `.env.example`. The support page payment recipient is independent of the contact address. Check payment settings in test mode.
 - Plan for users to sign in again. Browser-only progress and bookmarks stay on the old origin when the domain changes.
 

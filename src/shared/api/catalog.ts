@@ -33,7 +33,7 @@ export type CourseTrack = {
 
 export async function getCourses() {
   const courses = await read<CourseTrack[]>("catalog/courses");
-  const secondary = new Set(["python", "react", "javascript"]);
+  const secondary = new Set(["react", "javascript"]);
   const available = courses.filter(course => course.lessons.length);
   const backend = available.filter(course => !secondary.has(course.slug));
   return { courses, backend, available: [...backend, ...available.filter(course => secondary.has(course.slug))] };
