@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {
   ArrowRight, BookOpen, CheckCheck, ChevronRight, Clock3, Cloud, Code2,
-  Coffee, Database, Flame, Layers3, Network, Workflow, Zap,
+  Coffee, Database, DatabaseZap, Flame, Layers3, Leaf, Network, Workflow, Zap,
 } from "lucide-react";
 import { useProgress } from "@/shared/hooks/useProgress";
 import { useAuth } from "@/shared/context/AuthContext";
@@ -12,6 +12,7 @@ import { courseProgress } from "@/shared/lib/progress";
 
 const courseIcons = {
   java: Coffee, databases: Database, "system-design": Network,
+  postgresql: DatabaseZap, mongodb: Leaf,
   javascript: Code2, react: Layers3, dsa: Workflow, devops: Cloud,
 };
 

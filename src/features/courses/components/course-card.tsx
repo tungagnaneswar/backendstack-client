@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { ArrowUpRight, Atom, BookOpen, CodeXml, Coffee, Database, Network } from "lucide-react";
+import { ArrowUpRight, Atom, BookOpen, CodeXml, Coffee, Database, DatabaseZap, Leaf, Network } from "lucide-react";
 import type { CourseTrack } from "@/shared/api/catalog";
 
 const artwork = {
   java: { Icon: Coffee, tint: "from-orange-500/15", icon: "from-orange-500 to-rose-600" },
   databases: { Icon: Database, tint: "from-sky-500/15", icon: "from-sky-500 to-blue-700" },
+  postgresql: { Icon: DatabaseZap, tint: "from-blue-500/15", icon: "from-blue-500 to-indigo-700" },
+  mongodb: { Icon: Leaf, tint: "from-emerald-500/15", icon: "from-emerald-500 to-green-700" },
   "system-design": { Icon: Network, tint: "from-violet-500/15", icon: "from-violet-500 to-purple-700" },
   react: { Icon: Atom, tint: "from-cyan-500/15", icon: "from-cyan-500 to-sky-700" },
   other: { Icon: CodeXml, tint: "from-teal-500/15", icon: "from-teal-500 to-emerald-700" },
