@@ -21,7 +21,7 @@
     "@electric-sql/pglite": "^0.6.3",
     "@live-codes/java-wasm": "0.1.0",
     "@tailwindcss/typography": "^0.5.19",
-    "axios": "^1.15.2",
+    "axios": "^1.22.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "codemirror": "^6.0.2",
