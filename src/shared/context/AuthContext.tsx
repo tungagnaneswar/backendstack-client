@@ -4,8 +4,8 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { apiClient } from '../api/client';
 
-export type Collection = 'courses' | 'lessons' | 'problems' | 'articles' | 'resources' | 'jobs' | 'interviews' | 'quizzes';
-export type Permission = Collection | 'content' | 'users' | 'analytics' | 'support' | 'billing';
+export type Collection = 'courses' | 'lessons' | 'problems' | 'articles' | 'resources' | 'interviews' | 'quizzes';
+export type Permission = Collection | 'content' | 'users' | 'analytics' | 'billing';
 
 export interface User {
     id: string;
@@ -14,17 +14,24 @@ export interface User {
     avatar?: string;
     role: 'user' | 'admin' | 'superadmin';
     permissions: Permission[];
+    onboardingCompleted?: boolean;
+    emailVerified?: boolean;
 }
 
 interface Credentials { email: string; password: string }
 interface Registration extends Credentials { name: string }
+export interface RegisterResult {
+    verificationRequired: boolean;
+    email: string;
+    message?: string;
+}
 
 interface AuthContextType {
     user: User | null;
     isAuthenticated: boolean;
     isLoading: boolean;
     login: (credentials: Credentials) => Promise<void>;
-    registerUser: (userData: Registration) => Promise<void>;
+    registerUser: (userData: Registration) => Promise<RegisterResult>;
     logout: () => Promise<void>;
     refreshUser: () => Promise<void>;
 }
@@ -74,17 +81,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
     };
 
-    const registerUser = async (userDataPayload: Registration) => {
+    const registerUser = async (userDataPayload: Registration): Promise<RegisterResult> => {
         setIsLoading(true);
         try {
             const response = await apiClient.post('/auth/register', userDataPayload);
-            const userData = response.data?.data?.user;
-            
+            const payload = response.data?.data;
+
+            if (payload?.verificationRequired) {
+                return {
+                    verificationRequired: true,
+                    email: payload.email || userDataPayload.email,
+                    message: payload.message,
+                };
+            }
+
+            const userData = payload?.user;
             if (!userData) {
                 throw new Error("Invalid response format received from server.");
             }
 
             setUser(userData);
+            return { verificationRequired: false, email: userData.email };
         } finally {
             setIsLoading(false);
         }

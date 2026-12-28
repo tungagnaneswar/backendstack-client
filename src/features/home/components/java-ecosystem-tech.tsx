@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ScrollReveal } from "./motion-primitives";
 import {
   Server,
   Database,
@@ -16,7 +17,8 @@ import {
   Copy,
   Check,
   ArrowRight,
-  Search,
+  Pause,
+  Play,
   Workflow,
   GitBranch,
   Gauge,
@@ -536,30 +538,61 @@ const CATEGORIES: TechCategory[] = [
   "Runtimes & Cloud",
 ];
 
+const AUTO_CYCLE_MS = 4800;
+
+function highlightSnippetLine(line: string) {
+  const trimmed = line.trimStart();
+  if (trimmed.startsWith("//") || trimmed.startsWith("#")) {
+    return <span className="text-slate-400 italic">{line}</span>;
+  }
+  const tokens = line.split(
+    /(@[A-Z]\w*|\b(?:public|class|interface|record|private|static|final|void|var|new|return|switch|case|try|finally|if|else|throws|import|spring|threads|virtual|datasource|hikari)\b|"[^"]*"|\b\d+[a-zA-Z]?\b|\b[A-Z]\w*\b)/g
+  );
+  return tokens.map((token, idx) => {
+    if (idx % 2 === 0 || !token) return token;
+    if (token.startsWith("@")) return <span key={idx} className="text-amber-300">{token}</span>;
+    if (/^"/.test(token)) return <span key={idx} className="text-emerald-300">{token}</span>;
+    if (/^\d/.test(token)) return <span key={idx} className="text-amber-200">{token}</span>;
+    if (/^[A-Z]/.test(token)) return <span key={idx} className="text-teal-200">{token}</span>;
+    return <span key={idx} className="text-sky-300">{token}</span>;
+  });
+}
+
 export function JavaEcosystemTechSection() {
+  const prefersReduced = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState<TechCategory>("All");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [expandedSnippetId, setExpandedSnippetId] = useState<string | null>(null);
+  const [selectedTechId, setSelectedTechId] = useState<string>(SUPPORTIVE_TECHNOLOGIES[0].id);
+  const [autoCycle, setAutoCycle] = useState(true);
+  const [isHovering, setIsHovering] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const filteredTech = useMemo(() => {
-    return SUPPORTIVE_TECHNOLOGIES.filter((tech) => {
-      const matchesCategory =
-        selectedCategory === "All" || tech.category === selectedCategory;
-      const query = searchQuery.trim().toLowerCase();
-      const matchesQuery =
-        !query ||
-        tech.name.toLowerCase().includes(query) ||
-        tech.description.toLowerCase().includes(query) ||
-        tech.keyFeatures.some((f) => f.toLowerCase().includes(query)) ||
-        tech.badge.toLowerCase().includes(query);
+    return SUPPORTIVE_TECHNOLOGIES.filter(
+      (tech) => selectedCategory === "All" || tech.category === selectedCategory
+    );
+  }, [selectedCategory]);
 
-      return matchesCategory && matchesQuery;
-    });
-  }, [selectedCategory, searchQuery]);
+  const activeTech =
+    filteredTech.find((t) => t.id === selectedTechId) ?? filteredTech[0] ?? SUPPORTIVE_TECHNOLOGIES[0];
+  const ActiveIcon = activeTech.icon;
 
-  const toggleSnippet = (id: string) => {
-    setExpandedSnippetId((prev) => (prev === id ? null : id));
+  useEffect(() => {
+    if (!autoCycle || isHovering || prefersReduced || filteredTech.length <= 1) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setSelectedTechId((prev) => {
+        const idx = filteredTech.findIndex((t) => t.id === prev);
+        const nextIdx = idx === -1 ? 0 : (idx + 1) % filteredTech.length;
+        return filteredTech[nextIdx].id;
+      });
+    }, AUTO_CYCLE_MS);
+    return () => window.clearInterval(timer);
+  }, [autoCycle, isHovering, prefersReduced, filteredTech]);
+
+  const handleSelectTech = (id: string) => {
+    setAutoCycle(false);
+    setSelectedTechId(id);
   };
 
   const handleCopyCode = async (id: string, code: string) => {
@@ -573,295 +606,221 @@ export function JavaEcosystemTechSection() {
   };
 
   return (
-    <section className="border-t py-16 lg:py-20" aria-labelledby="reference">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 id="reference" className="text-3xl font-bold tracking-tight sm:text-4xl">Java ecosystem</h2>
-        <p className="mb-8 mt-3 text-muted-foreground">Explore the frameworks, databases and messaging tools behind Java services.</p>
+    <section
+      className="relative overflow-hidden border-t py-16 lg:py-22"
+      aria-labelledby="reference"
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-96 rounded-full bg-primary/7 blur-3xl"
+      />
 
-        {/* Filter Controls: Category Tabs & Search Bar */}
-        <div className="flex flex-col-reverse items-start gap-4 mb-8">
-          {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-2">
+      <ScrollReveal className="relative mx-auto max-w-6xl px-5 sm:px-8">
+        {/* Header + Controls */}
+        <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 id="reference" className="text-3xl font-bold tracking-tight sm:text-4xl">
+                Production Java stack
+              </h2>
+              <button
+                type="button"
+                onClick={() => setAutoCycle((prev) => !prev)}
+                aria-label={autoCycle ? "Pause automatic stack tour" : "Resume automatic stack tour"}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              >
+                {autoCycle ? (
+                  <>
+                    <Pause className="h-3 w-3 text-primary" />
+                    <span>{isHovering ? "Paused on hover" : "Auto-tour"}</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="h-3 w-3 text-primary" />
+                    <span>Resume tour</span>
+                  </>
+                )}
+              </button>
+            </div>
+            <p className="mt-2 text-muted-foreground">
+              Every core framework, database, and JVM runtime behind the curriculum — visible at a glance.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
             {CATEGORIES.map((category) => {
-              const count =
-                category === "All"
-                  ? SUPPORTIVE_TECHNOLOGIES.length
-                  : SUPPORTIVE_TECHNOLOGIES.filter((t) => t.category === category).length;
               const isSelected = selectedCategory === category;
-
               return (
                 <button
                   key={category}
-                  aria-pressed={isSelected} onClick={() => setSelectedCategory(category)}
-                  className={`px-3 py-2 rounded-lg border text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`relative px-3 py-1.5 rounded-lg border text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     isSelected
-                      ? "bg-primary text-primary-foreground border-transparent"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/80"
+                      ? "text-primary-foreground border-transparent"
+                      : "bg-card border-border text-muted-foreground hover:text-foreground hover:bg-muted/70"
                   }`}
                 >
-                  <span>{category}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-md ${
-                      isSelected
-                        ? "bg-white/15 text-inherit"
-                        : "bg-muted text-muted-foreground"
-                    }`}
-                  >
-                    {count}
+                  {isSelected && (
+                    <motion.span
+                      layoutId="stack-category-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-primary"
+                    />
+                  )}
+                  <span className="relative">{category}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* All Visible 2-Column Interactive Grid (No Hidden Inner Scrollbar) */}
+        <div className="grid gap-6 lg:grid-cols-12 items-start">
+          {/* Left Compact Multi-Tile Selector (All Tools Directly Visible) */}
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-2.5">
+            {filteredTech.map((tech) => {
+              const isSelected = tech.id === activeTech.id;
+              const ItemIcon = tech.icon;
+              return (
+                <button
+                  key={tech.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelectTech(tech.id)}
+                  className={`group relative overflow-hidden flex items-center gap-2.5 rounded-xl border p-3 text-left transition-all cursor-pointer ${
+                    isSelected
+                      ? "border-primary/40 bg-primary/[0.06] shadow-xs"
+                      : "border-border bg-card hover:border-foreground/20 hover:bg-muted/40"
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="stack-tech-active"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-xl ring-1 ring-primary/35 pointer-events-none"
+                    />
+                  )}
+
+                  {/* Auto-cycle progress bar along bottom edge of active card */}
+                  {isSelected && autoCycle && !isHovering && !prefersReduced && filteredTech.length > 1 && (
+                    <motion.span
+                      key={`progress-${tech.id}-${selectedCategory}`}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: AUTO_CYCLE_MS / 1000, ease: "linear" }}
+                      className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary"
+                    />
+                  )}
+
+                  <span className={`relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${tech.iconBg}`}>
+                    <ItemIcon className="h-4 w-4" aria-hidden />
                   </span>
+                  <div className="relative min-w-0">
+                    <p className={`text-xs font-bold leading-snug truncate ${isSelected ? "text-primary" : "text-foreground"}`}>
+                      {tech.name}
+                    </p>
+                    <p className="text-[10.5px] text-muted-foreground truncate">{tech.version}</p>
+                  </div>
                 </button>
               );
             })}
           </div>
 
-          {/* Quick Search Input */}
-          <div className="relative w-full sm:max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
-            <input aria-label="Search Java technologies"
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search tech, e.g. Loom, Kafka, ZGC..."
-              className="w-full pl-9 pr-14 py-3 text-sm rounded-xl bg-card border border-border placeholder:text-muted-foreground/70 focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-foreground"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-muted-foreground hover:text-foreground px-1 py-0.5"
+          {/* Right Elevated Showcase Detail + Syntax-Highlighted Code Window */}
+          <div className="lg:col-span-7">
+            <AnimatePresence mode="wait">
+              <motion.article
+                key={activeTech.id}
+                initial={{ opacity: 0, y: 10, scale: 0.99 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.99 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-[0_18px_50px_-24px_rgba(8,32,42,0.22)] space-y-5"
               >
-                Clear
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Supportive Technologies Cards Grid */}
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filteredTech.map((tech) => {
-            const isSnippetOpen = expandedSnippetId === tech.id;
-            const isCopied = copiedId === tech.id;
-
-            return (
-              <article key={tech.id} className="min-w-0">
-                <div className="group rounded-2xl bg-card border border-border hover:border-primary/40 hover:shadow-md transition-all duration-300 p-6 flex flex-col justify-between h-full relative">
-                  <div>
-                    {/* Header: Icon, Tech Name & Spec Badge */}
-                    <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border ${tech.iconBg}`}
-                        >
-                          <tech.icon className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
-                            {tech.name}
-                          </h3>
-                          <span className="text-[11px] font-semibold text-muted-foreground">
-                            {tech.version}
-                          </span>
-                        </div>
-                      </div>
-
-                      <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-md border shrink-0 ${tech.badgeColor}`}
-                      >
-                        {tech.badge}
-                      </span>
-                    </div>
-
-                    {/* Architectural Description */}
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-5 font-normal">
-                      {tech.description}
-                    </p>
-
-                    {/* Key Engineering Features */}
-                    <div className="space-y-2 mb-5 pt-3 border-t border-border/60">
-                      {tech.keyFeatures.map((feature, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-start gap-2 text-[13px] text-foreground"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                          <span>{feature}</span>
-                        </div>
-                      ))}
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${activeTech.iconBg}`}>
+                      <ActiveIcon className="h-5 w-5" aria-hidden />
+                    </span>
+                    <div>
+                      <h3 className="text-xl font-bold tracking-tight text-foreground">{activeTech.name}</h3>
+                      <p className="text-xs font-medium text-muted-foreground">{activeTech.version}</p>
                     </div>
                   </div>
-
-                  <div>
-                    {/* Snippet Toggle Button */}
-                    <div className="pt-2 mb-3">
-                      <button
-                        aria-expanded={isSnippetOpen}
-                        onClick={() => toggleSnippet(tech.id)}
-                        className="inline-flex items-center justify-between w-full px-3 py-2.5 rounded-lg bg-muted/60 hover:bg-muted text-sm font-semibold text-muted-foreground hover:text-foreground border border-border transition-colors cursor-pointer"
-                      >
-                        <span className="flex items-center gap-1.5">
-                          <Terminal className="w-3.5 h-3.5 text-primary" />
-                          <span>
-                            {isSnippetOpen ? "Hide example" : "View example"}
-                          </span>
-                        </span>
-                        <span className="text-[10px] text-muted-foreground uppercase font-mono">
-                          {tech.snippetLanguage}
-                        </span>
-                      </button>
-
-                      {/* Expandable Code / Config Drawer */}
-                      <AnimatePresence>
-                        {isSnippetOpen && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.2 }}
-                            className="overflow-hidden mt-2"
-                          >
-                            <div className="rounded-xl bg-slate-950 dark:bg-slate-900 border border-slate-800 p-3 text-[11px] font-mono relative">
-                              <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800 text-[10px] text-slate-400">
-                                <span>{tech.snippetLabel}</span>
-                                <button
-                                  onClick={() => handleCopyCode(tech.id, tech.snippetCode)}
-                                  className="inline-flex items-center gap-1 hover:text-white transition-colors cursor-pointer"
-                                  title="Copy snippet" aria-label={"Copy " + tech.name + " example"}
-                                >
-                                  {isCopied ? (
-                                    <>
-                                      <Check className="w-3 h-3 text-emerald-400" />
-                                      <span className="text-emerald-400">Copied</span>
-                                    </>
-                                  ) : (
-                                    <>
-                                      <Copy className="w-3 h-3" />
-                                      <span>Copy</span>
-                                    </>
-                                  )}
-                                </button>
-                              </div>
-                              <pre className="text-slate-200 overflow-x-auto leading-relaxed scrollbar-thin">
-                                <code>{tech.snippetCode}</code>
-                              </pre>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-
-                    {/* Footer Course / Article Bridge Link */}
-                    <div className="pt-3 border-t flex flex-col items-start gap-1">
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                        Related lesson
-                      </span>
-                      <Link prefetch={false}
-                        href={tech.courseLink}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-primary/80 transition-colors group/link"
-                      >
-                        <span>{tech.courseLabel}</span>
-                        <ArrowRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {filteredTech.length === 0 && (
-          <div className="text-center py-12 border border-dashed border-border rounded-2xl bg-card">
-            <p className="text-sm font-semibold text-foreground mb-1">
-              No tools match your search
-            </p>
-            <p className="text-xs text-muted-foreground mb-4">
-              Try adjusting your search query or reset the category filter.
-            </p>
-            <button
-              onClick={() => {
-                setSelectedCategory("All");
-                setSearchQuery("");
-              }}
-              className="text-xs font-semibold px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer"
-            >
-              Reset Filters
-            </button>
-          </div>
-        )}
-
-        {/* Clean Architectural Topology Blueprint */}
-        <div className="mt-14 sm:mt-16 rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
-          <div className="max-w-3xl mb-6">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary/10 border border-primary/20 text-primary text-[11px] font-bold uppercase tracking-wider mb-2">
-              <Workflow className="w-3.5 h-3.5" />
-              <span>Production Topology</span>
-            </div>
-            <h4 className="text-lg font-bold text-foreground">
-              How the pieces fit together
-            </h4>
-            <p className="text-xs text-muted-foreground leading-relaxed mt-1">
-              A typical service authenticates a request, runs the application logic and reads or writes data. The exact tools depend on the project.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-3 pt-2">
-            {[
-              {
-                step: "01. Ingress & Auth",
-                tech: "Spring Security 6",
-                desc: "Stateless JWT & OAuth2 RBAC",
-                border: "border-teal-500/30",
-              },
-              {
-                step: "02. Services & I/O",
-                tech: "Spring Boot 3 + Loom",
-                desc: "Virtual Thread Concurrency",
-                border: "border-primary/30",
-              },
-              {
-                step: "03. Event Streaming",
-                tech: "Apache Kafka",
-                desc: "Partitioned Event Log",
-                border: "border-purple-500/30",
-              },
-              {
-                step: "04. Persistence",
-                tech: "Postgres + Redis",
-                desc: "ACID Tables & RLock Caches",
-                border: "border-blue-500/30",
-              },
-              {
-                step: "05. Verification",
-                tech: "Testcontainers",
-                desc: "Zero-Mock Integration Tests",
-                border: "border-emerald-500/30",
-              },
-              {
-                step: "06. Execution",
-                tech: "HotSpot ZGC / GraalVM",
-                desc: "Sub-ms GC or Native AOT",
-                border: "border-amber-500/30",
-              },
-            ].map((node) => (
-              <div
-                key={node.step}
-                className={`p-3.5 rounded-xl bg-card border ${node.border} shadow-2xs flex flex-col justify-between`}
-              >
-                <div>
-                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1">
-                    {node.step}
+                  <span className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border ${activeTech.badgeColor}`}>
+                    {activeTech.badge}
                   </span>
-                  <p className="text-xs font-bold text-foreground leading-tight mb-1">
-                    {node.tech}
-                  </p>
                 </div>
-                <p className="text-[11px] text-muted-foreground leading-snug">
-                  {node.desc}
-                </p>
-              </div>
-            ))}
+
+                <p className="text-sm leading-relaxed text-muted-foreground">{activeTech.description}</p>
+
+                <ul className="space-y-2 border-t border-border/70 pt-4">
+                  {activeTech.keyFeatures.map((feature, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-sm text-foreground">
+                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="rounded-[18px] border border-white/60 bg-linear-to-br from-slate-200/70 via-white/40 to-teal-200/35 p-1 dark:border-white/15 dark:from-white/10 dark:via-white/5 dark:to-teal-400/10">
+                  <div className="overflow-hidden rounded-[14px] bg-[#141923] dark:bg-[#181818] text-slate-100">
+                    <div className="flex items-center justify-between border-b border-white/10 bg-white/3 px-4 py-2.5 text-xs text-slate-300">
+                      <span className="font-mono truncate">{activeTech.snippetLabel}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyCode(activeTech.id, activeTech.snippetCode)}
+                        aria-label={"Copy " + activeTech.name + " example"}
+                        className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium hover:bg-white/10 cursor-pointer shrink-0"
+                      >
+                        {copiedId === activeTech.id ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-400" />
+                            <span className="text-emerald-400">Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    <pre className="overflow-x-auto px-4 py-3.5 font-mono text-xs leading-6 text-slate-200">
+                      <code>
+                        {activeTech.snippetCode.split("\n").map((line, lineIdx) => (
+                          <span key={lineIdx} className="block">
+                            <span className="mr-4 hidden select-none text-slate-500 sm:inline-block" aria-hidden>
+                              {lineIdx + 1}
+                            </span>
+                            {highlightSnippetLine(line)}
+                          </span>
+                        ))}
+                      </code>
+                    </pre>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between border-t border-border/70 pt-4">
+                  <span className="text-xs font-medium text-muted-foreground">Continue in guided curriculum</span>
+                  <Link
+                    prefetch={false}
+                    href={activeTech.courseLink}
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline underline-offset-4"
+                  >
+                    <span>{activeTech.courseLabel}</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                </div>
+              </motion.article>
+            </AnimatePresence>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

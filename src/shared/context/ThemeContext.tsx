@@ -7,7 +7,7 @@ import { useLearning } from "./LearningContext";
 
 type Theme = "light" | "dark";
 const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void }>({
-  theme: "dark", toggleTheme: () => {},
+  theme: "light", toggleTheme: () => {},
 });
 
 function current(): Theme {
@@ -30,7 +30,7 @@ function applyTheme(dark: boolean) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const theme = useSyncExternalStore(subscribe, current, () => "dark" as const);
+  const theme = useSyncExternalStore(subscribe, current, () => "light" as const);
   const { data, store } = useLearning();
   useEffect(() => {
     if (typeof data.darkMode === "boolean" && data.darkMode !== (current() === "dark")) {

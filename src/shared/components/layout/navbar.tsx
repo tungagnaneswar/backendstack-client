@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -77,8 +77,19 @@ function ThemeToggleButton({ className = "" }: { className?: string }) {
   );
 }
 
+function subscribeScroll(onStoreChange: () => void) {
+  window.addEventListener("scroll", onStoreChange, { passive: true });
+  return () => window.removeEventListener("scroll", onStoreChange);
+}
+
 export function Navbar({ tracks = [] }: { tracks?: PracticeTrack[] }) {
   const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isScrolled = useSyncExternalStore(
+    subscribeScroll,
+    () => window.scrollY > 12,
+    () => false
+  );
 
   const { isAuthenticated: isLoggedIn } = useAuth();
   const navLinks = publicLinks(tracks);
@@ -87,10 +98,25 @@ export function Navbar({ tracks = [] }: { tracks?: PracticeTrack[] }) {
   return (
     <header
       data-slot="navbar-header"
-      className="fixed inset-x-0 top-0 z-50 border-b bg-card/95 backdrop-blur-md"
+      className={
+        isHome
+          ? "fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-3.5 pointer-events-none"
+          : "fixed inset-x-0 top-0 z-50 border-b bg-card/95 backdrop-blur-md"
+      }
     >
-      <nav aria-label="Main" className="mx-auto max-w-6xl px-2 sm:px-6">
-        <div className="flex items-center justify-between h-16 lg:h-[72px]">
+      <nav
+        aria-label="Main"
+        className={
+          isHome
+            ? `pointer-events-auto mx-auto max-w-6xl rounded-2xl px-3 sm:px-5 transition-all duration-300 backdrop-blur-xl backdrop-saturate-150 ${
+                isScrolled
+                  ? "bg-white/80 dark:bg-[#1c1c1c]/82 border border-border/80 ring-1 ring-black/[0.05] dark:ring-white/[0.08] shadow-[0_16px_40px_rgba(8,32,42,0.14),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_16px_44px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.14)]"
+                  : "bg-white/60 dark:bg-[#1c1c1c]/60 border border-white/65 dark:border-white/12 ring-1 ring-black/[0.04] dark:ring-white/[0.06] shadow-[0_10px_32px_rgba(8,32,42,0.08),inset_0_1px_0_rgba(255,255,255,0.75)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)]"
+              }`
+            : "mx-auto max-w-6xl px-2 sm:px-6"
+        }
+      >
+        <div className={isHome ? "flex items-center justify-between h-13 sm:h-14" : "flex items-center justify-between h-14 lg:h-16"}>
           <div className="flex items-center gap-1 sm:gap-2">
             <NavigationDrawer key={pathname} tracks={tracks} className="lg:hidden" />
             <Link href="/" className="flex items-center" aria-label="BackendStack home">
@@ -123,8 +149,8 @@ export function Navbar({ tracks = [] }: { tracks?: PracticeTrack[] }) {
                       <ChevronDown className="w-3.5 h-3.5 ml-0.5 group-hover:rotate-180 transition-transform duration-200" />
                     </button>
 
-                    <div className="absolute top-full left-0 pt-1 w-60 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-200 translate-y-2 group-hover:translate-y-0">
-                      <div className="bg-popover rounded-2xl border border-border shadow-xl shadow-primary/20 p-2 overflow-hidden">
+                    <div className="absolute top-full left-0 pt-2 w-60 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-200 translate-y-2 group-hover:translate-y-0">
+                      <div className="bg-popover/95 backdrop-blur-xl rounded-2xl border border-border shadow-xl shadow-primary/20 p-2 overflow-hidden">
                         {link.subLinks.map((sub) => {
                           const SubIcon = sub.icon;
                           const isSubActive = pathname === sub.href;

@@ -40,13 +40,13 @@ export function CTASection() {
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
-            <Link href="/jobs">
+            <Link href="/practice">
               <Button
                 size="lg"
                 variant="outline"
                 className="h-12 px-8 text-[15px] font-semibold rounded-xl bg-transparent border-white/30 text-white hover:bg-white/10 hover:border-white/50 transition-all"
               >
-                Browse Off-Campus Drives
+                Practice Java & DSA
               </Button>
             </Link>
           </div>

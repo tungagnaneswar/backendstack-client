@@ -5,6 +5,7 @@ const baseURL = '/api';
 
 export const apiClient = axios.create({
     baseURL,
+    timeout: 20000,
     withCredentials: true, // Crucial for sending/receiving HttpOnly cookies (refresh token)
     headers: {
         'Content-Type': 'application/json',
@@ -38,8 +39,16 @@ apiClient.interceptors.response.use(
     async (error: AxiosError) => {
         const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean };
 
-        // Do not intercept 401s for login or register endpoints
-        if (originalRequest?.url?.includes('/auth/login') || originalRequest?.url?.includes('/auth/register')) {
+        // Do not intercept 401s for unauthenticated public auth endpoints
+        const publicAuthPaths = [
+            '/auth/login',
+            '/auth/register',
+            '/auth/verify-email',
+            '/auth/resend-verification',
+            '/auth/forgot-password',
+            '/auth/reset-password',
+        ];
+        if (publicAuthPaths.some(path => originalRequest?.url?.includes(path))) {
             return Promise.reject(error);
         }
 
@@ -78,7 +87,7 @@ apiClient.interceptors.response.use(
                 
                 // Only redirect if we're running in the browser and currently on a protected route
                 if (typeof window !== 'undefined') {
-                    const protectedPrefixes = ['/dashboard', '/profile', '/quizzes', '/my-articles', '/interview-prep', '/admin', '/superadmin', '/analytics', '/users', '/content'];
+                    const protectedPrefixes = ['/dashboard', '/profile', '/quizzes', '/interview-prep', '/admin', '/superadmin', '/analytics', '/users', '/content'];
                     const isProtected = protectedPrefixes.some(prefix => window.location.pathname === prefix || window.location.pathname.startsWith(prefix + '/'));
                     if (isProtected) {
                         window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;

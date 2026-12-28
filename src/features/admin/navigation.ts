@@ -1,9 +1,9 @@
 import type { Collection, Permission, User } from "@/shared/context/AuthContext";
-import { BookOpen, ChartColumn, CreditCard, Headset, LayoutDashboard, ScrollText, Users } from "lucide-react";
+import { BookOpen, ChartColumn, CreditCard, LayoutDashboard, ScrollText, Users } from "lucide-react";
 
 export const collectionNames: Record<Collection, string> = {
   resources: "Resources", courses: "Courses", lessons: "Lessons", problems: "Problems",
-  articles: "Articles", jobs: "Jobs", interviews: "Interviews", quizzes: "Quizzes",
+  articles: "Articles", interviews: "Interviews", quizzes: "Quizzes",
 };
 
 export function permittedCollections(user: User) {
@@ -20,7 +20,6 @@ export function adminNavigation(user: User) {
     { href: "/content", label: "Content library", icon: BookOpen, show: permittedCollections(user).length > 0 },
     { href: "/analytics", label: "Analytics", icon: ChartColumn, show: allowed("analytics") },
     { href: "/admin/billing", label: "Billing", icon: CreditCard, show: allowed("billing") },
-    { href: "/admin/support", label: "Support", icon: Headset, show: allowed("support") },
     { href: "/superadmin/audit", label: "Audit log", icon: ScrollText, show: owner },
   ].filter(item => item.show);
 }

@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Copy, FileCode2, Terminal } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Check, Copy, FileCode2, Terminal } from "lucide-react";
 import { useProgress } from "@/shared/hooks/useProgress";
 import { courseProgress } from "@/shared/lib/progress";
+import { OrbParticleCanvas } from "@/features/onboarding/components/OrbParticleCanvas";
+import type { OrbShape } from "@/features/onboarding/types";
 
 const examples = [
   {
@@ -62,6 +65,94 @@ function highlightedLine(line: string) {
   });
 }
 
+const HERO_MODELS: Array<{ label: string; shape: OrbShape; href: string }> = [
+  { label: "Core Java", shape: "javaCup", href: "/courses/java" },
+  { label: "Spring Boot", shape: "springHex", href: "/courses/java/spring-boot-rest-api" },
+  { label: "Kafka", shape: "orbit", href: "/courses/system-design/message-queues-and-microservices" },
+  { label: "Databases", shape: "rings", href: "/courses/databases" },
+  { label: "System Design", shape: "globe", href: "/courses/system-design" },
+];
+
+export function HomeHeroVisual() {
+  const [index, setIndex] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+
+  useEffect(() => {
+    if (!autoPlay) return;
+    const id = setInterval(() => {
+      setIndex((prev) => (prev + 1) % HERO_MODELS.length);
+    }, 4500);
+    return () => clearInterval(id);
+  }, [autoPlay]);
+
+  const current = HERO_MODELS[index] ?? HERO_MODELS[0];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.96, y: 14 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+      className="relative flex flex-col items-center justify-center min-w-0"
+    >
+      <div className="w-full h-[340px] sm:h-[420px] lg:h-[450px]">
+        <OrbParticleCanvas shape={current.shape} appearance="adaptive" />
+      </div>
+
+      <div className="mt-1 inline-flex items-center gap-3 rounded-full border border-border/70 bg-card/80 backdrop-blur-md px-3 py-1.5 shadow-sm">
+        <button
+          type="button"
+          aria-label="Previous 3D model"
+          onClick={() => {
+            setAutoPlay(false);
+            setIndex((prev) => (prev - 1 + HERO_MODELS.length) % HERO_MODELS.length);
+          }}
+          className="w-7 h-7 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+        </button>
+
+        <div className="flex items-center gap-1.5">
+          {HERO_MODELS.map((item, i) => (
+            <button
+              key={item.label}
+              type="button"
+              aria-label={`Show ${item.label}`}
+              onClick={() => {
+                setAutoPlay(false);
+                setIndex(i);
+              }}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                i === index
+                  ? "w-5 bg-primary"
+                  : "w-1.5 bg-foreground/25 hover:bg-foreground/45"
+              }`}
+            />
+          ))}
+        </div>
+
+        <Link
+          href={current.href}
+          className="text-xs font-semibold text-foreground hover:text-primary transition-colors px-1.5"
+        >
+          {current.label}
+        </Link>
+
+        <button
+          type="button"
+          aria-label="Next 3D model"
+          onClick={() => {
+            setAutoPlay(false);
+            setIndex((prev) => (prev + 1) % HERO_MODELS.length);
+          }}
+          className="w-7 h-7 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+        >
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </motion.div>
+  );
+}
+
 export function JavaExamples() {
   const [active, setActive] = useState(0);
   const [status, setStatus] = useState("");
@@ -87,8 +178,15 @@ export function JavaExamples() {
           {examples.map((item, index) => (
             <button key={item.label} type="button" aria-pressed={active === index}
               onClick={() => { setActive(index); setStatus(""); }}
-              className="h-11 border-b-2 border-transparent px-2 text-[13px] font-medium text-neutral-300 hover:text-white focus-visible:outline-offset-[-3px] aria-pressed:border-cyan-300 aria-pressed:text-cyan-200 sm:px-3">
+              className="relative h-11 px-2 text-[13px] font-medium text-neutral-300 hover:text-white focus-visible:outline-offset-[-3px] aria-pressed:text-cyan-200 sm:px-3">
               {item.label}
+              {active === index && (
+                <motion.span
+                  layoutId="java-example-underline"
+                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                  className="absolute inset-x-0 bottom-0 h-0.5 bg-cyan-300"
+                />
+              )}
             </button>
           ))}
           <button aria-label={"Copy " + example.file} title="Copy example" type="button" onClick={copy}
@@ -96,18 +194,28 @@ export function JavaExamples() {
             {status === "Copied" ? <Check size={17} className="text-teal-200" /> : <Copy size={16} />}
           </button>
         </div>
-        <pre tabIndex={0} aria-label={example.file} className="overflow-x-auto whitespace-pre-wrap px-3 py-4 font-mono text-[12px] leading-6 [overflow-wrap:anywhere] sm:min-h-[15.5rem] sm:px-5 sm:text-sm xl:text-[15px]">
-          <code>{example.code.split("\n").map((line, index) => (
-            <span className="block" key={index}>
-              <span className="mr-4 hidden select-none text-neutral-400 min-[430px]:inline-block" aria-hidden>{index + 1}</span>
-              {highlightedLine(line)}
-            </span>
-          ))}</code>
-        </pre>
-        <div className="flex min-h-[4.75rem] items-start gap-3 border-t border-white/10 bg-white/4 px-4 py-4 text-[13px] leading-5 text-neutral-300 sm:px-5 sm:text-sm">
-          <Terminal size={17} className="mt-0.5 shrink-0 text-cyan-200" aria-hidden />
-          <p aria-live="polite"><span className="font-semibold text-cyan-200">{status && status + " "}</span>{example.note}</p>
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={example.label}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.18 }}
+          >
+            <pre tabIndex={0} aria-label={example.file} className="overflow-x-auto whitespace-pre-wrap px-3 py-4 font-mono text-[12px] leading-6 [overflow-wrap:anywhere] sm:min-h-[15.5rem] sm:px-5 sm:text-sm xl:text-[15px]">
+              <code>{example.code.split("\n").map((line, index) => (
+                <span className="block" key={index}>
+                  <span className="mr-4 hidden select-none text-neutral-400 min-[430px]:inline-block" aria-hidden>{index + 1}</span>
+                  {highlightedLine(line)}
+                </span>
+              ))}</code>
+            </pre>
+            <div className="flex min-h-[4.75rem] items-start gap-3 border-t border-white/10 bg-white/4 px-4 py-4 text-[13px] leading-5 text-neutral-300 sm:px-5 sm:text-sm">
+              <Terminal size={17} className="mt-0.5 shrink-0 text-cyan-200" aria-hidden />
+              <p aria-live="polite"><span className="font-semibold text-cyan-200">{status && status + " "}</span>{example.note}</p>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );

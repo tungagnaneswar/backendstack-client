@@ -31,10 +31,10 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    // In production proxy mode only NGINX may forward browser requests to Express.
+    // In production proxy mode only NGINX may forward browser requests to the Java API.
     if (process.env.BEHIND_NGINX === "true") return [];
 
-    let apiUrl = (process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api").replace(/\/+$/, "");
+    let apiUrl = (process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000/api").replace(/\/+$/, "");
     if (!apiUrl.endsWith('/api')) {
       apiUrl += '/api';
     }

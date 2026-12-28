@@ -4,11 +4,11 @@ import { createContext, useContext, useEffect, useMemo, useSyncExternalStore } f
 import { apiClient } from "../api/client";
 import { useAuth } from "./AuthContext";
 
-export type List = "jobs" | "pins" | "solved";
+export type List = "pins" | "solved";
 export type Lesson = { key: string; at: string; xp: number };
 type Data = Record<List, string[]> & { joined: string | null; lessons: Lesson[]; badges: string[]; darkMode: boolean | null };
 type Snapshot = { data: Data; loaded: boolean; pending: boolean; error: string };
-const empty: Data = { joined: null, jobs: [], pins: [], solved: [], lessons: [], badges: [], darkMode: null };
+const empty: Data = { joined: null, pins: [], solved: [], lessons: [], badges: [], darkMode: null };
 
 export async function accountRequest<T>(account: string, path: string, method = "GET", data?: unknown) {
   const response = await apiClient.request<{ data: T }>({

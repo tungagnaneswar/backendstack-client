@@ -12,7 +12,7 @@ import { ContentEditor, type Library, type Item } from "./ContentEditor";
 
 const pageSize = 10;
 const publicPaths: Record<Collection,string> = {
-  resources: "/resources", courses: "/courses", lessons: "/courses", articles: "/articles", jobs: "/jobs",
+  resources: "/resources", courses: "/courses", lessons: "/courses", articles: "/articles",
   interviews: "/interview-prep", quizzes: "/quizzes", problems: "/practice",
 };
 const filters = ["All", "Published", "Drafts", "Trash"] as const;

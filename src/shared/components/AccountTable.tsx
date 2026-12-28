@@ -12,7 +12,7 @@ export function AccountTable(props: Props) {
   const { user } = useAuth();
   const reports: Record<string, Permission> = {
     "/admin/learning": "analytics", "/admin/lessons": "analytics",
-    "/admin/contact": "support", "/admin/analytics": "analytics", "/admin/content": "content", "/admin/users": "users",
+    "/admin/contact": "users", "/admin/analytics": "analytics", "/admin/content": "content", "/admin/users": "users",
   };
   if (props.path.startsWith("/admin/") && user?.role !== "superadmin" &&
     !user?.permissions?.includes(reports[props.path])) return null;

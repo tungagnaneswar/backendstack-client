@@ -1,4 +1,11 @@
-export function loginDestination(redirect: string | null, role?: string) {
+export function loginDestination(
+  redirect: string | null,
+  role?: string,
+  onboardingCompleted?: boolean
+) {
+  if (role === "user" && onboardingCompleted === false) {
+    return "/onboarding";
+  }
   const fallback = role === "superadmin" ? "/superadmin" : role === "admin" ? "/admin" : "/dashboard";
   if (!redirect || !/^\/(?!\/)/.test(redirect) || /[\\\u0000-\u001f]/.test(redirect)) return fallback;
   try {

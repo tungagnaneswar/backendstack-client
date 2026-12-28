@@ -9,8 +9,8 @@ import { AccountActions, Navbar } from "./navbar";
 import { Brand, currentSection, destinations, NavigationDrawer, SideLinks } from "./side-navigation";
 import { Wordmark } from "./wordmark";
 
-const layouts = ["courses", "practice", "articles", "blog", "resources", "jobs", "careers",
-  "dashboard", "interview-prep", "profile", "my-articles", "quizzes"];
+const layouts = ["courses", "practice", "articles", "blog", "resources",
+  "dashboard", "interview-prep", "profile", "quizzes"];
 
 // Keep the reading/editor preference separate so expanding a course list
 // never takes space away from the editor on the next visit.
@@ -78,22 +78,33 @@ export function LearningFrame({ children, tracks }: { children: ReactNode; track
         className="fixed inset-y-0 left-0 z-40 hidden w-[var(--rail)] flex-col border-r bg-card min-[72rem]:flex">
         <div className="border-b"><Brand compact={compact} /></div>
         <SideLinks key={root} compact={compact} tracks={tracks} />
+        <div className="border-t p-3">
+          <button
+            type="button"
+            aria-controls="site-sidebar"
+            aria-expanded={!compact}
+            aria-label={compact ? "Expand sidebar" : "Collapse sidebar"}
+            title={compact ? "Expand sidebar" : "Collapse sidebar"}
+            onClick={toggle}
+            className={
+              "flex h-10 w-full items-center rounded-xl text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground " +
+              (compact ? "justify-center" : "gap-3 px-3")
+            }
+          >
+            <Toggle size={19} aria-hidden />
+            {!compact && <span>Collapse</span>}
+          </button>
+        </div>
       </aside>
       <header data-slot="navbar-header"
         className="fixed inset-x-0 top-0 z-40 border-b bg-card/95 backdrop-blur-md min-[72rem]:left-[var(--rail)]">
-        <div className="flex h-16 items-center justify-between gap-2 px-2 sm:px-5 lg:h-[72px]">
+        <div className="flex h-14 items-center justify-between gap-2 px-2 sm:px-5 lg:h-16">
           <div className="flex min-w-0 items-center gap-1 sm:gap-3">
             <NavigationDrawer key={path} tracks={tracks} className="min-[72rem]:hidden" />
             <Link href="/" aria-label="BackendStack home" className="min-[72rem]:hidden">
               <Wordmark />
             </Link>
-            <button type="button" aria-controls="site-sidebar" aria-expanded={!compact}
-              aria-label={compact ? "Expand sidebar" : "Collapse sidebar"}
-              title={compact ? "Expand sidebar" : "Collapse sidebar"} onClick={toggle}
-              className="hidden size-9 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground min-[72rem]:grid">
-              <Toggle size={19} />
-            </button>
-            <div className="hidden border-l pl-4 min-[72rem]:block">
+            <div className="hidden min-[72rem]:block">
               <Location path={path} tracks={tracks} />
             </div>
           </div>

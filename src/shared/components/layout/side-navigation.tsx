@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import {
-  ArrowUpRight, BookOpen, BookOpenCheck, Boxes, BriefcaseBusiness, ChevronDown,
-  CircleHelp, CodeXml, Coffee, Compass, Database, GraduationCap, House, Layers,
-  LayoutDashboard, Leaf, ListChecks, Menu, MessageSquareText, Mic, Network, Newspaper,
+  ArrowUpRight, BookOpen, Boxes, ChevronDown,
+  CodeXml, Coffee, Compass, Database, GraduationCap, Layers,
+  LayoutDashboard, Leaf, ListChecks, Menu, Mic, Network, Newspaper,
   UserRound, X, type LucideIcon,
 } from "lucide-react";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/shared/ui/sheet";
@@ -20,24 +20,18 @@ const trackIcons: Record<string, LucideIcon> = {
 };
 
 export const destinations = {
-  home: { href: "/", label: "Home", icon: House },
   dashboard: { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   courses: { href: "/courses", label: "Courses", icon: GraduationCap },
   practice: { href: "/practice", label: "Practice", icon: CodeXml },
   interviews: { href: "/interview-prep", label: "Interview prep", icon: Mic },
-  completed: { href: "/my-articles", label: "Completed lessons", icon: BookOpenCheck },
   quizzes: { href: "/quizzes", label: "Quizzes", icon: ListChecks },
   articles: { href: "/articles", label: "Articles", icon: Newspaper },
   resources: { href: "/resources", label: "Resources", icon: Compass },
-  jobs: { href: "/jobs", label: "Jobs", icon: BriefcaseBusiness },
   profile: { href: "/profile", label: "My profile", icon: UserRound },
-  support: { href: "/support", label: "Support", icon: CircleHelp },
-  feedback: { href: "/feedback", label: "Feedback", icon: MessageSquareText },
 } satisfies Record<string, Item>;
 
 export function currentSection(path: string) {
   const root = "/" + path.split("/")[1];
-  if (root === "/careers") return destinations.jobs;
   if (root === "/blog") return destinations.articles;
   return Object.values(destinations).find(item => item.href === root);
 }
@@ -45,7 +39,7 @@ export function currentSection(path: string) {
 export function Brand({ compact = false, close }: { compact?: boolean; close?: () => void }) {
   return (
     <Link href="/" onClick={close} aria-label="BackendStack home"
-      className={"flex h-16 shrink-0 items-center rounded-lg lg:h-[72px] " + (compact ? "justify-center" : "px-5")}>
+      className={"flex h-14 shrink-0 items-center rounded-lg lg:h-16 " + (compact ? "justify-center" : "px-5")}>
       <Wordmark compact={compact} />
     </Link>
   );
@@ -129,10 +123,11 @@ export function SideLinks({ tracks, compact = false, close }: NavProps) {
   return (
     <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col">
       <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-3 py-2 [scrollbar-width:thin] [@media(min-height:54rem)]:space-y-3 [@media(min-height:54rem)]:py-4">
-        <div className="space-y-1">
-          {item(destinations.home)}
-          {user && item(destinations.dashboard)}
-        </div>
+        {user && (
+          <div className="space-y-1">
+            {item(destinations.dashboard)}
+          </div>
+        )}
         {group("Learn", <>
           {item(destinations.courses)}
           {item(destinations.practice, practice)}
@@ -142,21 +137,17 @@ export function SideLinks({ tracks, compact = false, close }: NavProps) {
         {group("Explore", <>
           {item(destinations.articles)}
           {item(destinations.resources)}
-          {item(destinations.jobs)}
         </>)}
         {user && group("Personal", <>
-          {item(destinations.completed)}
           {item(destinations.profile)}
         </>)}
       </div>
-      <div className="mx-3 space-y-0.5 border-t py-2">
-        {item(destinations.support)}
-        {item(destinations.feedback)}
-        {close && !user && (
+      {close && !user && (
+        <div className="mx-3 space-y-0.5 border-t py-2">
           <Link className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-primary px-3 py-3 text-sm font-semibold text-primary-foreground"
             href="/register" onClick={close}>Sign up <ArrowUpRight size={16} /></Link>
-        )}
-      </div>
+        </div>
+      )}
     </nav>
   );
 }

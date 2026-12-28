@@ -7,14 +7,14 @@ test("superadmins land on the overview with all management links", () => {
   assert.equal(loginDestination(null, "superadmin"), "/superadmin");
   const links = adminNavigation({ role: "superadmin", permissions: [] });
   assert.deepEqual(links.map(link => link.href), [
-    "/superadmin", "/users", "/content", "/analytics", "/admin/billing", "/admin/support", "/superadmin/audit",
+    "/superadmin", "/users", "/content", "/analytics", "/admin/billing", "/superadmin/audit",
   ]);
 });
 
 test("admin sidebar respects each grant and keeps the audit log private", () => {
   assert.equal(loginDestination(null, "admin"), "/admin");
   for (const [permission, href] of Object.entries({
-    users: "/users", content: "/content", analytics: "/analytics", support: "/admin/support", billing: "/admin/billing",
+    users: "/users", content: "/content", analytics: "/analytics", billing: "/admin/billing",
   })) {
     const links = adminNavigation({ role: "admin", permissions: [permission] });
     assert.deepEqual(links.map(link => link.href), ["/admin", href]);
@@ -28,6 +28,6 @@ test("collection grants only expose assigned editors", () => {
   const editor = { role: "admin", permissions: ["quizzes", "resources"] };
   assert.deepEqual(permittedCollections(editor), ["resources", "quizzes"]);
   assert.deepEqual(adminNavigation(editor).map(link => link.href), ["/admin", "/content"]);
-  assert.equal(permittedCollections({ role:"admin", permissions:["content"] }).length, 8);
+  assert.equal(permittedCollections({ role:"admin", permissions:["content"] }).length, 7);
   assert.deepEqual(permittedCollections({ role:"user", permissions:["content"] }), []);
 });

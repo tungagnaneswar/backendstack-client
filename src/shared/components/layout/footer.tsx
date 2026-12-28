@@ -16,13 +16,8 @@ const footerLinks = {
     { href: "/articles", label: "Articles" },
     { href: "/resources", label: "Resources" },
   ],
-  Community: [
-    { href: "/support", label: "Support us" },
-    { href: "/feedback", label: "Feedback" },
-  ],
   About: [
     { href: "/about", label: "About" },
-    { href: "/jobs", label: "Careers" },
     { href: "/contact", label: "Contact" },
     { href: "/security", label: "Security" },
   ],

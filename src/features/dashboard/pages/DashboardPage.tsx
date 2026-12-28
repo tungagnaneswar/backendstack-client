@@ -1,14 +1,18 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
-  ArrowRight, BookOpen, CheckCheck, ChevronRight, Clock3, Cloud, Code2,
-  Coffee, Database, DatabaseZap, Flame, Layers3, Leaf, Network, Workflow, Zap,
+  ArrowRight, BookOpen, ChevronRight, Clock3, Cloud, Code2,
+  Coffee, Compass, Database, DatabaseZap, Flame, Layers3, Leaf, Network, SlidersHorizontal, Workflow, Zap,
 } from "lucide-react";
 import { useProgress } from "@/shared/hooks/useProgress";
 import { useAuth } from "@/shared/context/AuthContext";
 import type { CourseTrack as Track } from "@/shared/api/catalog";
 import { courseProgress } from "@/shared/lib/progress";
+import { onboardingService, type OnboardingData } from "@/features/onboarding/services/onboardingService";
+import { getStageOption, getTrackOption } from "@/features/onboarding/types";
 
 const courseIcons = {
   java: Coffee, databases: Database, "system-design": Network,
@@ -46,18 +50,53 @@ function StackArtwork() {
 }
 
 export function DashboardPage({ tracks }: { tracks: Track[] }) {
-  const { user } = useAuth();
+  const router = useRouter();
+  const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const { progress, isLoaded } = useProgress();
+  const [onboarding, setOnboarding] = useState<OnboardingData | null>(null);
+  const needsOnboarding = !authLoading && isAuthenticated && user?.role === "user" && user.onboardingCompleted === false;
+
+  useEffect(() => {
+    if (needsOnboarding) {
+      router.replace("/onboarding");
+    }
+  }, [needsOnboarding, router]);
+
+  useEffect(() => {
+    if (authLoading || !isAuthenticated || needsOnboarding) return;
+    let active = true;
+    onboardingService
+      .getOnboarding()
+      .then((data) => {
+        if (active && data.completed) {
+          setOnboarding(data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [authLoading, isAuthenticated, needsOnboarding]);
+
   const { completedLessons, streak, xp } = progress;
+  const preferredTrack = onboarding?.primaryTrack ?? null;
   const courses = tracks.filter(track => track.lessons.length).map(track => ({
     ...track,
     ...courseProgress(track, completedLessons),
     last: completedLessons.findLastIndex(key => key.startsWith(track.slug + "/")),
-  })).sort((a, b) => b.last - a.last);
+  })).sort((a, b) => {
+    if (b.last !== a.last) return b.last - a.last;
+    if (preferredTrack) {
+      if (a.slug === preferredTrack) return -1;
+      if (b.slug === preferredTrack) return 1;
+    }
+    return 0;
+  });
   const current = courses.find(course => course.count < course.total) ?? courses[0];
   const completed = courses.reduce((sum, course) => sum + course.count, 0);
   const total = courses.reduce((sum, course) => sum + course.total, 0);
 
+  if (needsOnboarding) return <div role="status" className="mx-auto max-w-6xl px-5 pt-28 sm:px-8">Preparing your onboarding setup…</div>;
   if (!isLoaded) return <div role="status" className="mx-auto max-w-6xl px-5 pt-28 sm:px-8">Loading your progress…</div>;
   if (!current) return <div className="mx-auto max-w-6xl px-5 pt-28">No courses available yet.</div>;
 
@@ -65,16 +104,51 @@ export function DashboardPage({ tracks }: { tracks: Track[] }) {
   const queue = current.lessons.filter(lesson => review || !completedLessons.includes(current.slug + "/" + lesson.slug));
   const [lesson, ...upcoming] = queue;
   const percent = Math.round(completed / total * 100);
+  const stageMeta = getStageOption(onboarding?.experienceStage);
+  const trackMeta = getTrackOption(onboarding?.primaryTrack);
 
   return (
     <div className="mx-auto max-w-6xl px-5 pb-16 pt-24 sm:px-8 lg:pt-28">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="break-words text-2xl font-bold tracking-tight sm:text-3xl">
-          {completed ? "Welcome back" : "Welcome"}{user?.name && ", " + user.name.split(" ")[0]}
-        </h1>
-        <Link href="/my-articles" className="flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
-          <CheckCheck size={18} /> Completed lessons <ChevronRight size={15} />
-        </Link>
+        <div>
+          <h1 className="break-words text-2xl font-bold tracking-tight sm:text-3xl">
+            {completed ? "Welcome back" : "Welcome"}{user?.name && ", " + user.name.split(" ")[0]}
+          </h1>
+          {onboarding?.completed && (
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+              {stageMeta && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-0.5 font-medium text-foreground">
+                  <Compass className="size-3 text-primary" /> {stageMeta.label}
+                </span>
+              )}
+              <span className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-0.5 font-medium text-foreground">
+                Focus: {trackMeta.title}
+              </span>
+              {onboarding.dailyGoalMinutes && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-medium text-emerald-700 dark:text-emerald-300">
+                  <Clock3 className="size-3" /> {onboarding.dailyGoalMinutes} min/day goal
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {onboarding?.primaryTrack === "practice" && (
+            <Link
+              href="/practice/java"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+            >
+              Open Practice Lab <ArrowRight className="size-3.5" />
+            </Link>
+          )}
+          <Link
+            href="/onboarding"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-medium text-muted-foreground hover:border-primary/40 hover:text-foreground"
+          >
+            <SlidersHorizontal className="size-3.5" />
+            {onboarding?.completed ? "Adjust setup" : "Personalize"}
+          </Link>
+        </div>
       </header>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(320px,1fr)]">

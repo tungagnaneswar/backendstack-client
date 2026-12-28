@@ -31,10 +31,10 @@ export default function RootLayout({
             __html: `
               try {
                 const stored = localStorage.getItem('${browserKeys.theme}') ?? localStorage.getItem('${legacyKeys[browserKeys.theme]}');
-                if (stored === 'light' || (!stored && !matchMedia('(prefers-color-scheme: dark)').matches)) {
-                  document.documentElement.classList.remove('dark');
-                } else {
+                if (stored === 'dark') {
                   document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
                 }
               } catch (e) {}
             `,

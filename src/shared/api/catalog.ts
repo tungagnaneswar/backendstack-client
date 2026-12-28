@@ -2,15 +2,14 @@ import "server-only";
 import { notFound } from "next/navigation";
 import type { Course } from "@/data/content/courses";
 import type { Article, ArticleSummary } from "@/features/articles/types";
-import type { CuratedJob } from "@/features/jobs/types";
 import type { DeveloperResource } from "@/features/resources/types";
 import type { Exercise } from "@/features/practice/exercises";
 import type { ProblemDetails, ProblemSummary, PracticeTrack } from "@/features/practice/catalog";
 
-const origin = (process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+const origin = (process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000").replace(/\/+$/, "");
 const api = origin.endsWith("/api") ? origin : origin + "/api";
 
-// Fetch from Express at request time. Identical reads in metadata and the page are memoized by Next.
+// Fetch from the Java Spring Boot API at request time. Identical reads in metadata and the page are memoized by Next.
 async function read<T>(path: string): Promise<T> {
   const response = await fetch(api + "/" + path, { cache: "no-store" });
   if (response.status === 404) notFound();
@@ -52,7 +51,6 @@ export const getProblem = (track: string, id: string) =>
   read<{ problem: ProblemDetails; exercise: Exercise }>("catalog/practice/" + segment(track) + "/" + segment(id));
 export const getArticles = () => read<(ArticleSummary & Pick<Article, "author" | "publishedAt">)[]>("catalog/articles");
 export const getArticle = (slug: string) => read<Article>("catalog/articles/" + segment(slug));
-export const getJobs = () => read<CuratedJob[]>("catalog/jobs");
 export const getResources = () => read<DeveloperResource[]>("catalog/resources");
 export const getQuestions = () =>
   read<Record<string, { q: string; a: string; example: string }[]>>("catalog/interview-questions");

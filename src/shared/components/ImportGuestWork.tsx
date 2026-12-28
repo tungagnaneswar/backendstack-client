@@ -19,7 +19,6 @@ export function ImportGuestWork() {
     try {
       const data = {
         lessons: readProgress(readBrowserValue(browserKeys.progress)).completedLessons,
-        jobs: ids(browserKeys.jobs),
         pins: ids(browserKeys.pins),
         solved: ids(browserKeys.solved),
       };
@@ -39,7 +38,7 @@ export function ImportGuestWork() {
   return (
     <section className="space-y-3 rounded-2xl border bg-card p-6 text-sm">
       <h2 className="font-bold">Guest progress</h2>
-      <p>Copy completed lessons, solved problems, saved jobs and pins from this browser. New completions count toward today’s streak. Guest drafts can be imported separately in the editor.</p>
+      <p>Copy completed lessons, solved problems and pins from this browser. New completions count toward today’s streak. Guest drafts can be imported separately in the editor.</p>
       <button className="rounded-lg border px-4 py-2 font-semibold" disabled={busy} onClick={importGuest}>
         {busy ? "Importing…" : "Import my browser progress"}
       </button>

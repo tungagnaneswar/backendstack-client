@@ -2,7 +2,6 @@
 export const browserKeys = {
   theme: "backendstack.theme",
   progress: "backendstack.progress",
-  jobs: "backendstack.jobs.saved",
   pins: "backendstack.resources.pinned",
   solved: "backendstack.practice.solved",
 } as const;
@@ -10,7 +9,6 @@ export const browserKeys = {
 export const legacyKeys = {
   [browserKeys.theme]: "gnanadhan-theme",
   [browserKeys.progress]: "gnan_progress",
-  [browserKeys.jobs]: "gnanadhan_saved_jobs",
   [browserKeys.pins]: "gnanadhan_pinned_resources",
 } as const;
 

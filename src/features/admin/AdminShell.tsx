@@ -25,7 +25,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   function sidebar(small: boolean, mobile = false) {
     return <div className="flex h-full flex-col bg-card">
-      <div className={"flex h-[72px] shrink-0 items-center border-b " + (small ? "justify-center" : "justify-between px-5")}>
+      <div className={"flex h-14 shrink-0 items-center border-b lg:h-16 " + (small ? "justify-center" : "justify-between px-5")}>
         <Link href={home} aria-label="BackendStack overview" onClick={() => setOpen(false)}><Wordmark compact={small} /></Link>
         {mobile && <SheetClose aria-label="Close navigation" className="p-2"><X size={19} /></SheetClose>}
       </div>
@@ -57,7 +57,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <aside id="admin-sidebar" className={"fixed inset-y-0 left-0 hidden border-r lg:block " + (compact ? "w-20" : "w-64")}>
       {sidebar(compact)}
     </aside>
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b bg-card/95 px-3 backdrop-blur sm:px-6 lg:h-[72px]">
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b bg-card/95 px-3 backdrop-blur sm:px-6 lg:h-16">
       <div className="flex min-w-0 items-center gap-2 sm:gap-4">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger aria-label="Open admin navigation" className="rounded-lg p-2 hover:bg-muted lg:hidden"><Menu size={20} /></SheetTrigger>

@@ -1,17 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/ui/avatar";
-import { Button } from "@/shared/ui/button";
+import { Button, buttonVariants } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 import {
   User, Mail, Phone, BookOpen, Settings, Bell, Shield,
   Award, Calendar, GraduationCap, MessageSquare,
   ArrowLeft, Check, X, Eye, EyeOff, Sparkles, ChevronRight,
-  TrendingUp, Zap, BookOpenCheck
+  TrendingUp, Zap, BookOpenCheck, Compass, Clock3, Mic
 } from "lucide-react";
 
 import { isAxiosError } from "axios";
@@ -20,6 +21,8 @@ import { accountRequest, useLearning } from "@/shared/context/LearningContext";
 import { ImportGuestWork } from "@/shared/components/ImportGuestWork";
 import { useProgress } from "@/shared/hooks/useProgress";
 import { profileService } from "@/shared/services/profileService";
+import { onboardingService, type OnboardingData } from "@/features/onboarding/services/onboardingService";
+import { getStageOption, getTrackOption } from "@/features/onboarding/types";
 import { useTheme } from "@/shared/context/ThemeContext";
 
 /* ───── Toggle Switch ───── */
@@ -155,13 +158,17 @@ export default function ProfilePage() {
 
   // Password state
   const [passwords, setPasswords] = useState({ current: "", new_: "", confirm: "" });
+  const [onboarding, setOnboarding] = useState<OnboardingData | null>(null);
 
   const [isLoading, setIsLoading] = useState(true);
 
   React.useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const data = await profileService.getProfile();
+        const [data, onboardingData] = await Promise.all([
+          profileService.getProfile(),
+          onboardingService.getOnboarding().catch(() => null),
+        ]);
         if (data) {
           setForm({
             firstName: data.firstName || "",
@@ -173,6 +180,9 @@ export default function ProfilePage() {
           setAvatar(data.avatar_url);
           if (data.preferences) setPrefs(data.preferences);
           if (data.notifications) setNotifs(data.notifications);
+        }
+        if (onboardingData?.completed) {
+          setOnboarding(onboardingData);
         }
       } catch {
         setNotice("Could not read your profile. Reload before editing.");
@@ -508,40 +518,96 @@ export default function ProfilePage() {
 
                 {/* ── Preferences ── */}
                 {activeTab === "preferences" && (
-                  <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
-                    <div className="p-6 pb-4 border-b border-border">
-                      <h2 className="text-[17px] font-bold text-foreground">Learning Preferences</h2>
-                      <p className="text-[13px] text-muted-foreground mt-0.5">Customize your learning and reading experience.</p>
+                  <div className="space-y-6">
+                    <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
+                      <div className="flex flex-wrap items-center justify-between gap-3 p-6 pb-4 border-b border-border">
+                        <div>
+                          <h2 className="text-[17px] font-bold text-foreground">Onboarding & Focus Plan</h2>
+                          <p className="text-[13px] text-muted-foreground mt-0.5">
+                            Your chosen track, interviewer style, and daily rhythm.
+                          </p>
+                        </div>
+                        <Link
+                          href="/onboarding"
+                          className={buttonVariants({
+                            size: "sm",
+                            variant: "outline",
+                            className:
+                              "rounded-xl border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground h-9 px-4 text-[13px] font-semibold",
+                          })}
+                        >
+                          {onboarding?.completed ? "Customize setup" : "Complete setup"}{" "}
+                          <ChevronRight className="w-3.5 h-3.5 ml-1" />
+                        </Link>
+                      </div>
+                      <div className="p-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div className="rounded-xl border border-border bg-muted/30 p-3.5">
+                          <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                            <Compass className="w-3.5 h-3.5 text-primary" /> Track & Stage
+                          </p>
+                          <p className="mt-1 text-sm font-semibold text-foreground">
+                            {onboarding?.completed ? getTrackOption(onboarding.primaryTrack).title : "Not configured yet"}
+                          </p>
+                          {onboarding?.experienceStage && (
+                            <p className="mt-0.5 text-xs text-muted-foreground">
+                              {getStageOption(onboarding.experienceStage)?.label}
+                            </p>
+                          )}
+                        </div>
+                        <div className="rounded-xl border border-border bg-muted/30 p-3.5">
+                          <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                            <Mic className="w-3.5 h-3.5 text-primary" /> AI Interviewer
+                          </p>
+                          <p className="mt-1 text-sm font-semibold text-foreground">
+                            {onboarding?.preferredPersonalityId ? onboarding.preferredPersonalityId.replace(/_/g, " ") : "Friendly Conversational"}
+                          </p>
+                        </div>
+                        <div className="rounded-xl border border-border bg-muted/30 p-3.5">
+                          <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                            <Clock3 className="w-3.5 h-3.5 text-primary" /> Daily Target
+                          </p>
+                          <p className="mt-1 text-sm font-semibold text-foreground">
+                            {onboarding?.dailyGoalMinutes ? `${onboarding.dailyGoalMinutes} min / day` : "Not set yet"}
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                    <div className="p-6 space-y-3">
-                      <PrefRow 
-                        icon={Settings} 
-                        title="Dark Mode"
-                        desc="Toggle between sleek dark slate and crisp academic light theme."
-                        enabled={theme === "dark"} 
-                        onChange={() => toggleTheme()} 
-                      />
-                      <PrefRow 
-                        icon={BookOpen} 
-                        title="Auto-advance Next Lesson"
-                        desc="Automatically progress to the next lesson when finishing a reading."
-                        enabled={prefs.autoPlay} 
-                        onChange={(v) => setPrefs({ ...prefs, autoPlay: v })} 
-                      />
-                      <PrefRow 
-                        icon={Sparkles} 
-                        title="Show Code Explanations"
-                        desc="Display contextual line-by-line annotations in code snippets."
-                        enabled={prefs.codeExplain} 
-                        onChange={(v) => setPrefs({ ...prefs, codeExplain: v })} 
-                      />
-                      <PrefRow 
-                        icon={Zap} 
-                        title="Compact View"
-                        desc="Display more reading content on screen with condensed vertical margins."
-                        enabled={prefs.compactView} 
-                        onChange={(v) => setPrefs({ ...prefs, compactView: v })} 
-                      />
+
+                    <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
+                      <div className="p-6 pb-4 border-b border-border">
+                        <h2 className="text-[17px] font-bold text-foreground">Learning Preferences</h2>
+                        <p className="text-[13px] text-muted-foreground mt-0.5">Customize your learning and reading experience.</p>
+                      </div>
+                      <div className="p-6 space-y-3">
+                        <PrefRow 
+                          icon={Settings} 
+                          title="Dark Mode"
+                          desc="Toggle between sleek dark slate and crisp academic light theme."
+                          enabled={theme === "dark"} 
+                          onChange={() => toggleTheme()} 
+                        />
+                        <PrefRow 
+                          icon={BookOpen} 
+                          title="Auto-advance Next Lesson"
+                          desc="Automatically progress to the next lesson when finishing a reading."
+                          enabled={prefs.autoPlay} 
+                          onChange={(v) => setPrefs({ ...prefs, autoPlay: v })} 
+                        />
+                        <PrefRow 
+                          icon={Sparkles} 
+                          title="Show Code Explanations"
+                          desc="Display contextual line-by-line annotations in code snippets."
+                          enabled={prefs.codeExplain} 
+                          onChange={(v) => setPrefs({ ...prefs, codeExplain: v })} 
+                        />
+                        <PrefRow 
+                          icon={Zap} 
+                          title="Compact View"
+                          desc="Display more reading content on screen with condensed vertical margins."
+                          enabled={prefs.compactView} 
+                          onChange={(v) => setPrefs({ ...prefs, compactView: v })} 
+                        />
+                      </div>
                     </div>
                   </div>
                 )}

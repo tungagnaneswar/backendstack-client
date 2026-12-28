@@ -8,7 +8,7 @@ import { useAuth, type Permission } from "@/shared/context/AuthContext";
 import { collectionNames } from "./navigation";
 
 type Account = {
-  id: number;
+  id: string;
   name: string | null;
   email: string;
   role: "admin" | "user" | "superadmin";
@@ -22,7 +22,6 @@ const labels: Record<Permission, string> = {
   content: "All content collections",
   users: "View learner accounts",
   analytics: "View activity reports",
-  support: "Handle gift cards, feedback and contact messages",
   billing: "View payments and revenue",
 };
 
@@ -37,7 +36,7 @@ export function AccountAccess() {
 
 function Manager({ actor }: { actor: string }) {
   const [page, setPage] = useState<AccessPage>();
-  const [cursors, setCursors] = useState<number[]>([]);
+  const [cursors, setCursors] = useState<string[]>([]);
   const [revision, setRevision] = useState(0);
   const [failed, setFailed] = useState(false);
   const [notice, setNotice] = useState("");

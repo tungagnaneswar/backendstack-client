@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-top: 4.5rem;
+  padding-top: 5rem;
   border-bottom: 1px solid var(--border);
   background-color: var(--card);
   background-image:
@@ -23,11 +23,27 @@
 
 .waves {
   position: absolute;
-  inset: 4.5rem 0 0 auto;
+  inset: 0 0 0 auto;
   width: 71%;
-  height: calc(100% - 4.5rem);
+  height: 100%;
   z-index: -1;
-  opacity: 0.32;
+  opacity: 0.36;
+  animation: waveDrift 14s ease-in-out infinite alternate;
+}
+
+@keyframes waveDrift {
+  from {
+    transform: translateY(0px) scale(1);
+    opacity: 0.32;
+  }
+  to {
+    transform: translateY(-10px) scale(1.015);
+    opacity: 0.44;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waves { animation: none; }
 }
 
 .headline {
@@ -49,7 +65,7 @@
 
 @media (width < 64rem) {
   .hero {
-    padding-top: 4rem;
+    padding-top: 4.25rem;
     background-position: 0 10rem;
     background-repeat: no-repeat;
   }

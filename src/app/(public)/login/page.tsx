@@ -1,53 +1,89 @@
 "use client";
 
+import { Suspense, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { Separator } from "@/shared/ui/separator";
-import { ArrowRight, Eye, EyeOff, Sparkles, AlertCircle } from "lucide-react";
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Sparkles,
+  AlertCircle,
+  CheckCircle2,
+  RefreshCw,
+} from "lucide-react";
 import { isAxiosError } from "axios";
 import { Wordmark } from "@/shared/components/layout/wordmark";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { loginDestination } from "@/shared/lib/redirect";
 import { useAuth } from "@/shared/context/AuthContext";
-import { useRouter } from "next/navigation";
+import { authService } from "@/shared/services/authService";
 
-export default function LoginPage() {
+function LoginFormContent() {
   const [showPassword, setShowPassword] = useState(false);
   const { login, isAuthenticated, user } = useAuth();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
+  const [resendMessage, setResendMessage] = useState<string | null>(null);
+  const [resending, setResending] = useState(false);
+
+  const verifiedBanner = searchParams.get("verified") === "1";
+  const resetBanner = searchParams.get("reset") === "1";
 
   useEffect(() => {
     if (isAuthenticated) {
-      const redirect = new URLSearchParams(window.location.search).get("redirect");
-      router.replace(loginDestination(redirect, user?.role));
+      const redirect = searchParams.get("redirect");
+      router.replace(loginDestination(redirect, user?.role, user?.onboardingCompleted));
     }
-  }, [isAuthenticated, user, router]);
+  }, [isAuthenticated, user, router, searchParams]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsPending(true);
     setError(null);
-    
+    setUnverifiedEmail(null);
+    setResendMessage(null);
+
     const formData = new FormData(e.currentTarget);
-    const email = String(formData.get("email") ?? "");
+    const email = String(formData.get("email") ?? "").trim();
     const password = String(formData.get("password") ?? "");
 
     try {
-        await login({ email, password });
+      await login({ email, password });
     } catch (error) {
-        const err = isAxiosError<{ error?: string }>(error) ? error : undefined;
-        const errorMessage =
-            err?.response?.data?.error ||
-            (!err?.response
-                ? "Unable to connect to server. Please verify your network connection."
-                : "Failed to sign in. Please verify your credentials.");
-        setError(errorMessage);
+      const err = isAxiosError<{ error?: string; code?: string }>(error) ? error : undefined;
+      if (err?.response?.data?.code === "EMAIL_NOT_VERIFIED" || err?.response?.status === 403) {
+        setUnverifiedEmail(email);
+      }
+      const errorMessage =
+        err?.response?.data?.error ||
+        (!err?.response
+          ? "Unable to connect to server. Please verify your network connection."
+          : "Failed to sign in. Please verify your credentials.");
+      setError(errorMessage);
     } finally {
-        setIsPending(false);
+      setIsPending(false);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    if (!unverifiedEmail || resending) return;
+    setResending(true);
+    setResendMessage(null);
+    try {
+      const res = await authService.resendVerification(unverifiedEmail);
+      setResendMessage(res.message);
+    } catch (error) {
+      const err = isAxiosError<{ error?: string }>(error) ? error : undefined;
+      setResendMessage(err?.response?.data?.error || "Unable to resend verification link right now.");
+    } finally {
+      setResending(false);
     }
   };
 
@@ -55,7 +91,6 @@ export default function LoginPage() {
     <div className="min-h-screen flex bg-background">
       {/* Left: Branding Panel */}
       <div className="hidden lg:flex lg:w-1/2 bg-teal-950 dark:bg-card/95 border-r border-border relative overflow-hidden items-center justify-center p-16">
-        {/* Background decoration */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] pointer-events-none" />
 
         <motion.div
@@ -84,7 +119,6 @@ export default function LoginPage() {
           <p className="text-base text-white/75 leading-relaxed mb-10 font-normal">
             Study Java, SQL and system design at your own pace. Review examples and prepare for backend interviews.
           </p>
-
         </motion.div>
       </div>
 
@@ -96,20 +130,27 @@ export default function LoginPage() {
           transition={{ duration: 0.4 }}
           className="w-full max-w-[400px]"
         >
-          {/* Mobile logo */}
-          <Link
-            href="/"
-            className="lg:hidden flex items-center gap-2.5 mb-8 group"
-          >
+          <Link href="/" className="lg:hidden flex items-center gap-2.5 mb-8 group">
             <Wordmark />
           </Link>
 
           <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight mb-2">
             Welcome back
           </h1>
-          <p className="text-[15px] text-muted-foreground mb-10 font-medium">
+          <p className="text-[15px] text-muted-foreground mb-8 font-medium">
             Sign in to your account to continue your journey.
           </p>
+
+          {(verifiedBanner || resetBanner) && !error && (
+            <div role="status" className="mb-6 p-3.5 bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 rounded-2xl text-sm font-medium flex items-center gap-2.5">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>
+                {verifiedBanner
+                  ? "Email verified! Sign in to continue."
+                  : "Password updated! Sign in with your new password."}
+              </span>
+            </div>
+          )}
 
           {/* Social Login */}
           <div className="grid grid-cols-2 gap-4 mb-8">
@@ -147,9 +188,27 @@ export default function LoginPage() {
           {/* Email/Password Form */}
           <form className="space-y-5" onSubmit={handleSubmit}>
             {error && (
-              <div className="p-4 bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 rounded-2xl text-[14px] font-semibold flex items-center gap-2.5">
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-500" />
-                <span>{error}</span>
+              <div className="p-4 bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 rounded-2xl text-[14px] font-semibold space-y-2.5">
+                <div className="flex items-center gap-2.5">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-rose-500" />
+                  <span>{error}</span>
+                </div>
+                {unverifiedEmail && (
+                  <div className="pt-1 flex flex-col gap-1.5">
+                    <button
+                      type="button"
+                      disabled={resending}
+                      onClick={handleResendVerification}
+                      className="inline-flex items-center gap-1.5 self-start text-xs font-bold text-primary hover:underline"
+                    >
+                      <RefreshCw className={`size-3.5 ${resending ? "animate-spin" : ""}`} />
+                      {resending ? "Sending verification link..." : "Resend verification email"}
+                    </button>
+                    {resendMessage && (
+                      <p className="text-xs font-medium text-foreground">{resendMessage}</p>
+                    )}
+                  </div>
+                )}
               </div>
             )}
             <div className="space-y-2">
@@ -170,10 +229,10 @@ export default function LoginPage() {
                   Password
                 </label>
                 <Link
-                  href="#"
+                  href="/forgot-password"
                   className="text-[12px] font-bold text-primary hover:text-primary/80 transition-colors"
                 >
-                  Forgot?
+                  Forgot password?
                 </Link>
               </div>
               <div className="relative">
@@ -220,5 +279,13 @@ export default function LoginPage() {
         </motion.div>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-background text-muted-foreground text-sm">Loading...</div>}>
+      <LoginFormContent />
+    </Suspense>
   );
 }
