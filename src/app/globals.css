@@ -532,6 +532,11 @@
   [data-slot="navbar-header"] a[aria-label="BackendStack home"] span span { font-size: 1.06rem; }
 }
 @media (max-width: 22rem) {
+  [data-slot="navbar-header"] a[aria-label="BackendStack home"] img { width: 1.625rem; }
+  [data-slot="navbar-header"] a[aria-label="BackendStack home"] > span { gap: .35rem; }
+  [data-slot="navbar-header"] a[aria-label="BackendStack home"] span span { font-size: .9rem; }
+}
+@media (max-width: 19.75rem) {
   [data-slot="navbar-header"] a[aria-label="BackendStack home"] span span { display: none; }
 }
 

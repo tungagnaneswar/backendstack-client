@@ -18,7 +18,6 @@ import {
   RotateCcw,
   Send,
   Settings2,
-  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   User,
@@ -27,6 +26,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@/shared/context/AuthContext";
+import { startingQuestionIndex } from "@/features/onboarding/types";
 import { onboardingService } from "@/features/onboarding/services/onboardingService";
 import { Button } from "@/shared/ui/button";
 import type { VoicePrompt } from "@/shared/api/catalog";
@@ -157,6 +157,7 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
   const [showReferenceAnswer, setShowReferenceAnswer] = useState(false);
 
   // Refs
+  const userPickedQuestionRef = useRef(false);
   const userPickedPersonalityRef = useRef(false);
   const onboardingPersonalityRef = useRef<string | null>(null);
   const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
@@ -192,6 +193,9 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
   }, [handsFreeEndOfTurn]);
 
   const { isAuthenticated } = useAuth();
+  const [loadingPreferences, setLoadingPreferences] = useState(isAuthenticated);
+  const [loadingCatalog, setLoadingCatalog] = useState(true);
+  const loadingSetup = loadingPreferences || (loadingCatalog && selectedPersonality.id !== selectedPersonalityId);
 
   useEffect(() => {
     let active = true;
@@ -221,25 +225,29 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
           setSelectedPersonalityId(catalog.defaultPersonalityId);
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => { if (active) setLoadingCatalog(false); });
 
     if (isAuthenticated) {
       onboardingService
         .getOnboarding()
         .then((data) => {
-          if (!active || !data.completed || !data.preferredPersonalityId || userPickedPersonalityRef.current) {
-            return;
+          if (!active || !data.completed) return;
+          if (!userPickedQuestionRef.current) {
+            setCurrentQuestionIndex(startingQuestionIndex(data.primaryTrack, questions));
           }
+          if (!data.preferredPersonalityId || userPickedPersonalityRef.current) return;
           onboardingPersonalityRef.current = data.preferredPersonalityId;
           setSelectedPersonalityId(data.preferredPersonalityId);
         })
-        .catch(() => {});
+        .catch(() => {})
+        .finally(() => { if (active) setLoadingPreferences(false); });
     }
 
     return () => {
       active = false;
     };
-  }, [isAuthenticated]);
+  }, [isAuthenticated, questions]);
 
   useEffect(() => {
     if (!isSpeechSynthesisSupported()) return;
@@ -723,6 +731,8 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
    * on the server (plus PostgreSQL when authenticated) before any turns begin.
    */
   const handleStartSession = async () => {
+    userPickedQuestionRef.current = true;
+    userPickedPersonalityRef.current = true;
     stopBrowserSpeech();
     setPreviewingId(null);
     setStatusError(null);
@@ -793,6 +803,7 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
   }, [isLiveCall, isRecording, stopLiveCall, stopSpeechCapture]);
 
   const switchQuestion = (idx: number) => {
+    userPickedQuestionRef.current = true;
     void resetToPersonalityLobby().then(() => {
       setCurrentQuestionIndex(idx);
     });
@@ -1145,9 +1156,6 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
                   <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
                     {currentQ.category}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                    <ShieldCheck className="w-3.5 h-3.5" /> Objective scoring guaranteed
-                  </span>
                 </div>
 
                 <h2 className="text-base sm:text-lg font-bold text-foreground leading-snug">
@@ -1222,12 +1230,12 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
                 </p>
                 <Button
                   type="button"
-                  disabled={isStartingSession}
+                  disabled={isStartingSession || loadingSetup}
                   onClick={() => void handleStartSession()}
                   className="h-10 px-5 rounded-xl text-xs font-bold bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm shrink-0"
                 >
                   <Play className="w-3.5 h-3.5 mr-1.5 fill-current" />
-                  {isStartingSession ? "Starting..." : "Start Interview"}
+                  {loadingSetup ? "Loading preferences..." : isStartingSession ? "Starting..." : "Start Interview"}
                 </Button>
               </div>
             </div>

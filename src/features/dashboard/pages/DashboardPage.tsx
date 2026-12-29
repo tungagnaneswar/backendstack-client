@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ArrowRight, BookOpen, ChevronRight, Clock3, Cloud, Code2,
   Coffee, Compass, Database, DatabaseZap, Flame, Layers3, Leaf, Network, SlidersHorizontal, Workflow, Zap,
@@ -50,20 +49,12 @@ function StackArtwork() {
 }
 
 export function DashboardPage({ tracks }: { tracks: Track[] }) {
-  const router = useRouter();
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const { progress, isLoaded } = useProgress();
   const [onboarding, setOnboarding] = useState<OnboardingData | null>(null);
-  const needsOnboarding = !authLoading && isAuthenticated && user?.role === "user" && user.onboardingCompleted === false;
 
   useEffect(() => {
-    if (needsOnboarding) {
-      router.replace("/onboarding");
-    }
-  }, [needsOnboarding, router]);
-
-  useEffect(() => {
-    if (authLoading || !isAuthenticated || needsOnboarding) return;
+    if (authLoading || !isAuthenticated) return;
     let active = true;
     onboardingService
       .getOnboarding()
@@ -76,7 +67,7 @@ export function DashboardPage({ tracks }: { tracks: Track[] }) {
     return () => {
       active = false;
     };
-  }, [authLoading, isAuthenticated, needsOnboarding]);
+  }, [authLoading, isAuthenticated]);
 
   const { completedLessons, streak, xp } = progress;
   const preferredTrack = onboarding?.primaryTrack ?? null;
@@ -96,7 +87,6 @@ export function DashboardPage({ tracks }: { tracks: Track[] }) {
   const completed = courses.reduce((sum, course) => sum + course.count, 0);
   const total = courses.reduce((sum, course) => sum + course.total, 0);
 
-  if (needsOnboarding) return <div role="status" className="mx-auto max-w-6xl px-5 pt-28 sm:px-8">Preparing your onboarding setup…</div>;
   if (!isLoaded) return <div role="status" className="mx-auto max-w-6xl px-5 pt-28 sm:px-8">Loading your progress…</div>;
   if (!current) return <div className="mx-auto max-w-6xl px-5 pt-28">No courses available yet.</div>;
 

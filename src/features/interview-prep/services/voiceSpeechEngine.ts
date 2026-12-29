@@ -78,6 +78,7 @@ export function speakWithPersonality(
     voiceNameOverride?: string;
     onStart?: () => void;
     onEnd?: () => void;
+    onError?: () => void;
   }
 ): void {
   if (!isSpeechSynthesisSupported()) {
@@ -101,7 +102,10 @@ export function speakWithPersonality(
 
   utterance.onstart = () => options?.onStart?.();
   utterance.onend = () => options?.onEnd?.();
-  utterance.onerror = () => options?.onEnd?.();
+  utterance.onerror = (event) => {
+    if (event.error !== "canceled" && event.error !== "interrupted") options?.onError?.();
+    options?.onEnd?.();
+  };
 
   window.speechSynthesis.speak(utterance);
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { LearnerSetupGate } from '@/shared/components/auth/LearnerSetupGate';
 import { LearningProvider } from "@/shared/context/LearningContext";
 import { AuthProvider } from '@/shared/context/AuthContext';
 import { MotionConfig } from "framer-motion";
@@ -12,7 +13,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
             <LearningProvider>
                 <ThemeProvider>
                     <MotionConfig reducedMotion="user">
-                        {children}
+                        <LearnerSetupGate>{children}</LearnerSetupGate>
                     </MotionConfig>
                 </ThemeProvider>
             </LearningProvider>

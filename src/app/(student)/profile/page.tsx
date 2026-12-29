@@ -1,5 +1,6 @@
 "use client";
 
+import { passwordHint, passwordIssue } from "@/features/auth/validation";
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -195,6 +196,8 @@ export default function ProfilePage() {
 
   async function changePassword() {
     if (!store.account || busy) return;
+    const issue = passwordIssue(passwords.new_);
+    if (issue) { setNotice(issue); return; }
     setBusy(true);
     setNotice("");
     try {
@@ -617,7 +620,7 @@ export default function ProfilePage() {
                   <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
                     <div className="p-6 pb-4 border-b border-border">
                       <h2 className="text-[17px] font-bold text-foreground">Security Settings</h2>
-                      <p className="text-[13px] text-muted-foreground mt-0.5">Manage your password and student credentials.</p>
+                      <p className="text-[13px] text-muted-foreground mt-0.5">{passwordHint}</p>
                     </div>
                     <div className="p-6 space-y-5">
                       {(["current", "new_", "confirm"] as const).map((key) => (
@@ -626,6 +629,7 @@ export default function ProfilePage() {
                             <Input
                               type={showPassword[key] ? "text" : "password"}
                               placeholder="••••••••"
+                              autoComplete={key === "current" ? "current-password" : "new-password"}
                               value={passwords[key]}
                               onChange={(e) => setPasswords({ ...passwords, [key]: e.target.value })}
                               className="h-11 rounded-xl border-border bg-muted/30 text-foreground text-[14px] pr-10 focus:border-primary focus:ring-primary/20"

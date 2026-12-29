@@ -33,6 +33,7 @@ interface AuthContextType {
     login: (credentials: Credentials) => Promise<void>;
     registerUser: (userData: Registration) => Promise<RegisterResult>;
     logout: () => Promise<void>;
+    markOnboardingComplete: (accountId: string) => void;
     refreshUser: () => Promise<void>;
 }
 
@@ -128,7 +129,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
     };
 
+    const markOnboardingComplete = (accountId: string) => {
+        setUser(current => current?.id === accountId ? { ...current, onboardingCompleted: true } : current);
+    };
+
     const value = {
+        markOnboardingComplete,
         user,
         isAuthenticated: !!user,
         isLoading,

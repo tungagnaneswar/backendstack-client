@@ -1,0 +1,60 @@
+.brand {
+  --background: #fffdf6;
+  --card: #fffef9;
+  --foreground: #192721;
+  --card-foreground: var(--foreground);
+  --primary: #08634c;
+  --primary-foreground: #fffef9;
+  --ring: var(--primary);
+  --muted-foreground: #4c5953;
+  --muted: #f4f2e8;
+  --border: #dcded1;
+  --ink: #16251e;
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+  font-family: "DM Sans Variable", "Segoe UI", sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+:global(.dark) .brand {
+  --background: #13201c;
+  --card: #192a24;
+  --foreground: #fff9e9;
+  --primary: #8adeb8;
+  --primary-foreground: #10261c;
+  --muted-foreground: #c4cec7;
+  --muted: #20332c;
+  --border: #3c5047;
+}
+
+.navigation, :global(.dark) .navigation {
+  --background: #10382f;
+  --foreground: #fffbed;
+  --muted-foreground: #c3d9cf;
+  --primary: #94efc3;
+  --primary-foreground: #0a332a;
+  --border: #ffffff2b;
+  --muted: #ffffff12;
+  --gold: #ffca65;
+  --ink: #082a23;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: "DM Sans Variable", "Segoe UI", sans-serif;
+}
+:global(.dark) .navigation { --background: #0b2a24; }
+.navigation [aria-label="BackendStack home"] img {
+  border-radius: 29%;
+  box-shadow: 0 0 0 1px #96edc459;
+  transform: rotate(-6deg);
+  transition: transform .2s;
+}
+.navigation [aria-label="BackendStack home"]:hover img { transform: rotate(0); }
+.navigation [aria-label="BackendStack home"] span span span {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-style: italic;
+  font-weight: 610;
+  letter-spacing: -.055em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .navigation [aria-label="BackendStack home"] img { transition: none; }
+}

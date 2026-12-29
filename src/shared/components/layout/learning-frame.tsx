@@ -6,7 +6,10 @@ import Link from "next/link";
 import { ChevronRight, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import type { PracticeTrack } from "@/features/practice/catalog";
 import { AccountActions, Navbar } from "./navbar";
-import { Brand, currentSection, destinations, NavigationDrawer, SideLinks } from "./side-navigation";
+import { currentSection, destinations } from "./navigation";
+import { Brand, NavigationDrawer, SideLinks } from "./side-navigation";
+import brand from "./brand.module.css";
+import sidebar from "./sidebar.module.css";
 import { Wordmark } from "./wordmark";
 
 const layouts = ["courses", "practice", "articles", "blog", "resources",
@@ -75,10 +78,11 @@ export function LearningFrame({ children, tracks }: { children: ReactNode; track
   return (
     <div className={"learning-frame min-h-screen " + (compact ? "rail-compact" : "rail-open")}>
       <aside id="site-sidebar" aria-label="Site sidebar"
-        className="fixed inset-y-0 left-0 z-40 hidden w-[var(--rail)] flex-col border-r bg-card min-[72rem]:flex">
+        data-compact={compact}
+        className={brand.brand + " " + brand.navigation + " " + sidebar.rail + " fixed inset-y-0 left-0 z-40 hidden w-[var(--rail)] flex-col border-r min-[72rem]:flex"}>
         <div className="border-b"><Brand compact={compact} /></div>
         <SideLinks key={root} compact={compact} tracks={tracks} />
-        <div className="border-t p-3">
+        <div className={sidebar.footer}>
           <button
             type="button"
             aria-controls="site-sidebar"
@@ -92,12 +96,12 @@ export function LearningFrame({ children, tracks }: { children: ReactNode; track
             }
           >
             <Toggle size={19} aria-hidden />
-            {!compact && <span>Collapse</span>}
+            {!compact && <span>Collapse sidebar</span>}
           </button>
         </div>
       </aside>
       <header data-slot="navbar-header"
-        className="fixed inset-x-0 top-0 z-40 border-b bg-card/95 backdrop-blur-md min-[72rem]:left-[var(--rail)]">
+        className={brand.brand + " " + sidebar.top + " fixed inset-x-0 top-0 z-40 border-b min-[72rem]:left-[var(--rail)]"}>
         <div className="flex h-14 items-center justify-between gap-2 px-2 sm:px-5 lg:h-16">
           <div className="flex min-w-0 items-center gap-1 sm:gap-3">
             <NavigationDrawer key={path} tracks={tracks} className="min-[72rem]:hidden" />

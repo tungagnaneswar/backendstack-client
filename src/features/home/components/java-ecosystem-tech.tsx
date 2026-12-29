@@ -3,7 +3,6 @@
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ScrollReveal } from "./motion-primitives";
 import {
   Server,
   Database,
@@ -39,8 +38,6 @@ export interface SupportiveTech {
   name: string;
   version: string;
   category: TechCategory;
-  badge: string;
-  badgeColor: string;
   icon: LucideIcon;
   iconBg: string;
   description: string;
@@ -59,16 +56,14 @@ const SUPPORTIVE_TECHNOLOGIES: SupportiveTech[] = [
     name: "Spring Boot",
     version: "v3.3 / Java 21",
     category: "Frameworks & Web",
-    badge: "Core Enterprise Backbone",
-    badgeColor: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
     icon: Server,
     iconBg: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
     description:
-      "The definitive framework for modern Java backends. Powers robust REST APIs, microservices, and auto-configured production setups with minimal boilerplate.",
+      "Spring Boot configures common parts of a Java application for you. This example enables virtual threads and limits how many database connections the application can use.",
     keyFeatures: [
-      "Native support for Virtual Threads (Loom) via simple flag",
-      "Ahead-of-Time (AOT) engine for sub-50ms GraalVM builds",
-      "Unified production metrics via Micrometer & Actuator",
+      "Use virtual threads to handle requests",
+      "Share a pool of up to 20 database connections",
+      "Wait up to 20 seconds for an available connection",
     ],
     snippetLabel: "application.yml (Virtual Threads + HikariCP)",
     snippetLanguage: "yaml",
@@ -80,16 +75,14 @@ const SUPPORTIVE_TECHNOLOGIES: SupportiveTech[] = [
     hikari:
       maximum-pool-size: 20
       connection-timeout: 20000`,
-    courseLink: "/courses/system-design/message-queues-and-microservices",
-    courseLabel: "Message queues and microservices",
+    courseLink: "/courses/java/spring-boot-rest-api",
+    courseLabel: "Build a Spring Boot REST API",
   },
   {
     id: "spring-security",
     name: "Spring Security",
     version: "v6.3 / Jakarta EE 10",
     category: "Frameworks & Web",
-    badge: "Stateless Auth & RBAC",
-    badgeColor: "bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20",
     icon: Shield,
     iconBg: "bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20",
     description:
@@ -111,16 +104,14 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()))
         .build();
 }`,
-    courseLink: "/courses/java/interface-vs-abstract-class",
-    courseLabel: "Java interfaces and abstract classes",
+    courseLink: "/courses/java/spring-boot-integration-tests",
+    courseLabel: "Spring Boot integration tests",
   },
   {
     id: "quarkus",
     name: "Quarkus",
     version: "v3.12 / Supersonic",
     category: "Frameworks & Web",
-    badge: "Cloud-Native & Serverless",
-    badgeColor: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
     icon: Zap,
     iconBg: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
     description:
@@ -151,8 +142,6 @@ public class OrderResource {
     name: "PostgreSQL & HikariCP",
     version: "v16 / Hikari 5.1",
     category: "Persistence & Caching",
-    badge: "ACID Relational Core",
-    badgeColor: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
     icon: Database,
     iconBg: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
     description:
@@ -177,8 +166,6 @@ HikariDataSource ds = new HikariDataSource(config);`,
     name: "Hibernate 6 & JPA",
     version: "Jakarta JPA 3.1",
     category: "Persistence & Caching",
-    badge: "ORM & Query Optimization",
-    badgeColor: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
     icon: Layers,
     iconBg: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
     description:
@@ -210,8 +197,6 @@ public class Account {
     name: "Redis & Redisson",
     version: "v7.2 / Redisson 3.32",
     category: "Persistence & Caching",
-    badge: "Distributed Locks & Cache",
-    badgeColor: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20",
     icon: Gauge,
     iconBg: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20",
     description:
@@ -241,8 +226,6 @@ if (lock.tryLock(5, 30, TimeUnit.SECONDS)) {
     name: "Apache Kafka",
     version: "v3.7 / KRaft Mode",
     category: "Streaming & Concurrency",
-    badge: "Distributed Event Log",
-    badgeColor: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
     icon: Workflow,
     iconBg: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
     description:
@@ -271,8 +254,6 @@ public void onOrderEvent(@Payload OrderEvent event, Acknowledgment ack) {
     name: "Project Loom & Virtual Threads",
     version: "OpenJDK 21 / JEP 444",
     category: "Streaming & Concurrency",
-    badge: "High-Throughput I/O",
-    badgeColor: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20",
     icon: Cpu,
     iconBg: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20",
     description:
@@ -298,8 +279,6 @@ try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
     name: "Netty",
     version: "v4.1.111 / Non-blocking",
     category: "Streaming & Concurrency",
-    badge: "Async Network Protocol",
-    badgeColor: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
     icon: Box,
     iconBg: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
     description:
@@ -327,8 +306,6 @@ b.group(bossGroup, workerGroup)
     name: "Testcontainers",
     version: "v1.20 / Cloud-Native",
     category: "Testing & Tooling",
-    badge: "Zero-Mock Integration Tests",
-    badgeColor: "bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20",
     icon: CheckCircle2,
     iconBg: "bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20",
     description:
@@ -359,8 +336,6 @@ class OrderRepositoryIT {
     name: "JUnit 5 & AssertJ",
     version: "JUnit 5.10 / AssertJ 3.25",
     category: "Testing & Tooling",
-    badge: "Modern Test Suite",
-    badgeColor: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
     icon: Code2,
     iconBg: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
     description:
@@ -387,8 +362,6 @@ void shouldAcceptLegitimateStatuses(String status) {
     name: "JMH (Microbenchmarks)",
     version: "v1.37 / OpenJDK Tooling",
     category: "Testing & Tooling",
-    badge: "Nanosecond Precision",
-    badgeColor: "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
     icon: Terminal,
     iconBg: "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
     description:
@@ -417,8 +390,6 @@ public void benchmarkPatternMatching(Blackhole bh) {
     name: "OpenJDK 21 LTS",
     version: "LTS Standard",
     category: "Runtimes & Cloud",
-    badge: "Core Platform Standard",
-    badgeColor: "bg-primary/10 text-primary border-primary/20",
     icon: Cpu,
     iconBg: "bg-primary/10 text-primary border-primary/20",
     description:
@@ -446,8 +417,6 @@ public String route(Transaction tx) {
     name: "HotSpot & Generational ZGC",
     version: "JDK 21 / JEP 439",
     category: "Runtimes & Cloud",
-    badge: "Sub-ms Garbage Collector",
-    badgeColor: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
     icon: Gauge,
     iconBg: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
     description:
@@ -474,8 +443,6 @@ java -XX:+UseZGC \\
     name: "GraalVM Native Image",
     version: "v21 / Mandrel AOT",
     category: "Runtimes & Cloud",
-    badge: "Ahead-of-Time Binary",
-    badgeColor: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
     icon: Box,
     iconBg: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
     description:
@@ -500,8 +467,6 @@ java -XX:+UseZGC \\
     name: "Maven & Gradle",
     version: "Maven 3.9 / Gradle 8.8",
     category: "Runtimes & Cloud",
-    badge: "Build Lifecycle & BOM",
-    badgeColor: "bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/20",
     icon: GitBranch,
     iconBg: "bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/20",
     description:
@@ -538,7 +503,7 @@ const CATEGORIES: TechCategory[] = [
   "Runtimes & Cloud",
 ];
 
-const AUTO_CYCLE_MS = 4800;
+const AUTO_CYCLE_MS = 10000;
 
 function highlightSnippetLine(line: string) {
   const trimmed = line.trimStart();
@@ -562,8 +527,7 @@ export function JavaEcosystemTechSection() {
   const prefersReduced = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState<TechCategory>("All");
   const [selectedTechId, setSelectedTechId] = useState<string>(SUPPORTIVE_TECHNOLOGIES[0].id);
-  const [autoCycle, setAutoCycle] = useState(true);
-  const [isHovering, setIsHovering] = useState(false);
+  const [autoCycle, setAutoCycle] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const filteredTech = useMemo(() => {
@@ -577,9 +541,12 @@ export function JavaEcosystemTechSection() {
   const ActiveIcon = activeTech.icon;
 
   useEffect(() => {
-    if (!autoCycle || isHovering || prefersReduced || filteredTech.length <= 1) {
+    if (!autoCycle || prefersReduced || filteredTech.length <= 1) {
       return;
     }
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const stopTour = () => setAutoCycle(false);
+    desktop.addEventListener("change", stopTour);
     const timer = window.setInterval(() => {
       setSelectedTechId((prev) => {
         const idx = filteredTech.findIndex((t) => t.id === prev);
@@ -587,8 +554,11 @@ export function JavaEcosystemTechSection() {
         return filteredTech[nextIdx].id;
       });
     }, AUTO_CYCLE_MS);
-    return () => window.clearInterval(timer);
-  }, [autoCycle, isHovering, prefersReduced, filteredTech]);
+    return () => {
+      desktop.removeEventListener("change", stopTour);
+      window.clearInterval(timer);
+    };
+  }, [autoCycle, prefersReduced, filteredTech]);
 
   const handleSelectTech = (id: string) => {
     setAutoCycle(false);
@@ -607,81 +577,69 @@ export function JavaEcosystemTechSection() {
 
   return (
     <section
-      className="relative overflow-hidden border-t py-16 lg:py-22"
+      className="py-14 lg:py-20"
       aria-labelledby="reference"
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-96 rounded-full bg-primary/7 blur-3xl"
-      />
-
-      <ScrollReveal className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Header + Controls */}
-        <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <h2 id="reference" className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Production Java stack
-              </h2>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <h2 id="reference">Explore the Java stack</h2>
+          <button
+            type="button"
+            onClick={() => setAutoCycle((prev) => !prev)}
+            className="hidden items-center gap-2 py-2 text-sm font-semibold text-primary hover:underline lg:motion-safe:flex"
+          >
+            {autoCycle ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
+            {autoCycle ? "Pause tour" : "Play tour"}
+          </button>
+        </div>
+        <div className="mb-6 hidden flex-wrap items-center gap-2 lg:flex">
+          {CATEGORIES.map((category) => {
+            const isSelected = selectedCategory === category;
+            return (
               <button
+                key={category}
                 type="button"
-                onClick={() => setAutoCycle((prev) => !prev)}
-                aria-label={autoCycle ? "Pause automatic stack tour" : "Resume automatic stack tour"}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                aria-pressed={isSelected}
+                onClick={() => {
+                  setAutoCycle(false);
+                  setSelectedCategory(category);
+                  const first = SUPPORTIVE_TECHNOLOGIES.find(tech => category === "All" || tech.category === category);
+                  if (first) setSelectedTechId(first.id);
+                }}
+                className={`relative px-3 py-2 rounded-lg border text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  isSelected
+                    ? "text-primary-foreground border-transparent"
+                    : "bg-card border-border text-muted-foreground hover:text-foreground hover:bg-muted/70"
+                }`}
               >
-                {autoCycle ? (
-                  <>
-                    <Pause className="h-3 w-3 text-primary" />
-                    <span>{isHovering ? "Paused on hover" : "Auto-tour"}</span>
-                  </>
-                ) : (
-                  <>
-                    <Play className="h-3 w-3 text-primary" />
-                    <span>Resume tour</span>
-                  </>
+                {isSelected && (
+                  <motion.span
+                    layoutId="stack-category-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-lg bg-primary"
+                  />
                 )}
+                <span className="relative">{category}</span>
               </button>
-            </div>
-            <p className="mt-2 text-muted-foreground">
-              Every core framework, database, and JVM runtime behind the curriculum — visible at a glance.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            {CATEGORIES.map((category) => {
-              const isSelected = selectedCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`relative px-3 py-1.5 rounded-lg border text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                    isSelected
-                      ? "text-primary-foreground border-transparent"
-                      : "bg-card border-border text-muted-foreground hover:text-foreground hover:bg-muted/70"
-                  }`}
-                >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="stack-category-pill"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-lg bg-primary"
-                    />
-                  )}
-                  <span className="relative">{category}</span>
-                </button>
-              );
-            })}
-          </div>
+            );
+          })}
         </div>
 
-        {/* All Visible 2-Column Interactive Grid (No Hidden Inner Scrollbar) */}
-        <div className="grid gap-6 lg:grid-cols-12 items-start">
-          {/* Left Compact Multi-Tile Selector (All Tools Directly Visible) */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-2.5">
+        <div className="grid items-start gap-6 lg:grid-cols-12">
+          <select
+            className="w-full min-w-0 rounded-lg border border-border bg-card p-3 font-semibold lg:hidden"
+            aria-label="Choose a technology"
+            value={activeTech.id}
+            onChange={(event) => {
+              setSelectedCategory("All");
+              handleSelectTech(event.target.value);
+            }}
+          >
+            {SUPPORTIVE_TECHNOLOGIES.map(tech => (
+              <option value={tech.id} key={tech.id}>{tech.name}</option>
+            ))}
+          </select>
+          <div className="hidden gap-2 lg:col-span-5 lg:grid lg:grid-cols-2">
             {filteredTech.map((tech) => {
               const isSelected = tech.id === activeTech.id;
               const ItemIcon = tech.icon;
@@ -705,41 +663,29 @@ export function JavaEcosystemTechSection() {
                     />
                   )}
 
-                  {/* Auto-cycle progress bar along bottom edge of active card */}
-                  {isSelected && autoCycle && !isHovering && !prefersReduced && filteredTech.length > 1 && (
-                    <motion.span
-                      key={`progress-${tech.id}-${selectedCategory}`}
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: AUTO_CYCLE_MS / 1000, ease: "linear" }}
-                      className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary"
-                    />
-                  )}
-
                   <span className={`relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${tech.iconBg}`}>
                     <ItemIcon className="h-4 w-4" aria-hidden />
                   </span>
                   <div className="relative min-w-0">
-                    <p className={`text-xs font-bold leading-snug truncate ${isSelected ? "text-primary" : "text-foreground"}`}>
+                    <p className={`text-[13px] font-semibold leading-snug ${isSelected ? "text-primary" : "text-foreground"}`}>
                       {tech.name}
                     </p>
-                    <p className="text-[10.5px] text-muted-foreground truncate">{tech.version}</p>
+                    <p className="text-xs text-muted-foreground truncate">{tech.version}</p>
                   </div>
                 </button>
               );
             })}
           </div>
 
-          {/* Right Elevated Showcase Detail + Syntax-Highlighted Code Window */}
-          <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
+          <div className="min-w-0 lg:col-span-7" onFocus={() => setAutoCycle(false)}>
+            <AnimatePresence mode="wait" initial={false}>
               <motion.article
                 key={activeTech.id}
                 initial={{ opacity: 0, y: 10, scale: 0.99 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.99 }}
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-[0_18px_50px_-24px_rgba(8,32,42,0.22)] space-y-5"
+                className="relative overflow-hidden rounded-2xl border border-border bg-card p-4 sm:p-6 space-y-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-3.5">
@@ -751,9 +697,6 @@ export function JavaEcosystemTechSection() {
                       <p className="text-xs font-medium text-muted-foreground">{activeTech.version}</p>
                     </div>
                   </div>
-                  <span className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border ${activeTech.badgeColor}`}>
-                    {activeTech.badge}
-                  </span>
                 </div>
 
                 <p className="text-sm leading-relaxed text-muted-foreground">{activeTech.description}</p>
@@ -767,46 +710,44 @@ export function JavaEcosystemTechSection() {
                   ))}
                 </ul>
 
-                <div className="rounded-[18px] border border-white/60 bg-linear-to-br from-slate-200/70 via-white/40 to-teal-200/35 p-1 dark:border-white/15 dark:from-white/10 dark:via-white/5 dark:to-teal-400/10">
-                  <div className="overflow-hidden rounded-[14px] bg-[#141923] dark:bg-[#181818] text-slate-100">
-                    <div className="flex items-center justify-between border-b border-white/10 bg-white/3 px-4 py-2.5 text-xs text-slate-300">
-                      <span className="font-mono truncate">{activeTech.snippetLabel}</span>
-                      <button
-                        type="button"
-                        onClick={() => handleCopyCode(activeTech.id, activeTech.snippetCode)}
-                        aria-label={"Copy " + activeTech.name + " example"}
-                        className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium hover:bg-white/10 cursor-pointer shrink-0"
-                      >
-                        {copiedId === activeTech.id ? (
-                          <>
-                            <Check className="h-3.5 w-3.5 text-emerald-400" />
-                            <span className="text-emerald-400">Copied</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3.5 w-3.5" />
-                            <span>Copy</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                    <pre className="overflow-x-auto px-4 py-3.5 font-mono text-xs leading-6 text-slate-200">
-                      <code>
-                        {activeTech.snippetCode.split("\n").map((line, lineIdx) => (
-                          <span key={lineIdx} className="block">
-                            <span className="mr-4 hidden select-none text-slate-500 sm:inline-block" aria-hidden>
-                              {lineIdx + 1}
-                            </span>
-                            {highlightSnippetLine(line)}
-                          </span>
-                        ))}
-                      </code>
-                    </pre>
+                <div className="overflow-hidden rounded-xl bg-[#172721] dark:bg-[#181818] text-slate-100">
+                  <div className="flex items-center justify-between border-b border-white/10 bg-white/3 px-4 py-2.5 text-xs text-slate-300">
+                    <span className="font-mono truncate">{activeTech.snippetLabel}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyCode(activeTech.id, activeTech.snippetCode)}
+                      aria-label={"Copy " + activeTech.name + " example"}
+                      className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium hover:bg-white/10 cursor-pointer shrink-0"
+                    >
+                      {copiedId === activeTech.id ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-emerald-400" />
+                          <span className="text-emerald-400">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
                   </div>
+                  <pre tabIndex={0} aria-label={activeTech.snippetLabel} className="overflow-x-auto px-4 py-3.5 font-mono text-xs leading-6 text-slate-200">
+                    <code>
+                      {activeTech.snippetCode.split("\n").map((line, lineIdx) => (
+                        <span key={lineIdx} className="block">
+                          <span className="mr-4 hidden select-none text-slate-400 sm:inline-block" aria-hidden>
+                            {lineIdx + 1}
+                          </span>
+                          {highlightSnippetLine(line)}
+                        </span>
+                      ))}
+                    </code>
+                  </pre>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-border/70 pt-4">
-                  <span className="text-xs font-medium text-muted-foreground">Continue in guided curriculum</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-4">
+                  <span className="text-xs font-medium text-muted-foreground">Related course or lesson</span>
                   <Link
                     prefetch={false}
                     href={activeTech.courseLink}
@@ -820,7 +761,7 @@ export function JavaEcosystemTechSection() {
             </AnimatePresence>
           </div>
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }

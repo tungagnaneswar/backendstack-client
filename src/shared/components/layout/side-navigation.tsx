@@ -3,38 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import {
-  ArrowUpRight, BookOpen, Boxes, ChevronDown,
-  CodeXml, Coffee, Compass, Database, GraduationCap, Layers,
-  LayoutDashboard, Leaf, ListChecks, Menu, Mic, Network, Newspaper,
-  UserRound, X, type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { Tooltip } from "@base-ui/react/tooltip";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/shared/ui/sheet";
 import { useAuth } from "@/shared/context/AuthContext";
 import type { PracticeTrack } from "@/features/practice/catalog";
 import { Wordmark } from "./wordmark";
-
-type Item = { href: string; label: string; icon: LucideIcon };
-const trackIcons: Record<string, LucideIcon> = {
-  java: Coffee, hibernate: Boxes, "spring-boot": Leaf, dsa: Network, sql: Database,
-};
-
-export const destinations = {
-  dashboard: { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  courses: { href: "/courses", label: "Courses", icon: GraduationCap },
-  practice: { href: "/practice", label: "Practice", icon: CodeXml },
-  interviews: { href: "/interview-prep", label: "Interview prep", icon: Mic },
-  quizzes: { href: "/quizzes", label: "Quizzes", icon: ListChecks },
-  articles: { href: "/articles", label: "Articles", icon: Newspaper },
-  resources: { href: "/resources", label: "Resources", icon: Compass },
-  profile: { href: "/profile", label: "My profile", icon: UserRound },
-} satisfies Record<string, Item>;
-
-export function currentSection(path: string) {
-  const root = "/" + path.split("/")[1];
-  if (root === "/blog") return destinations.articles;
-  return Object.values(destinations).find(item => item.href === root);
-}
+import { StackSketch } from "./stack-sketch";
+import { InterviewLinks } from "./interview-links";
+import { allProblems, currentSection, destinations, interviewLinks, practiceLinks, type NavigationItem as Item } from "./navigation";
+import brand from "./brand.module.css";
+import styles from "./navbar.module.css";
+import sidebar from "./sidebar.module.css";
 
 export function Brand({ compact = false, close }: { compact?: boolean; close?: () => void }) {
   return (
@@ -52,15 +32,9 @@ export function SideLinks({ tracks, compact = false, close }: NavProps) {
   const { user } = useAuth();
   const section = currentSection(path);
   const [open, setOpen] = useState<string | null>(() =>
-    section === destinations.interviews || section === destinations.practice ? section.href : null);
+    section === destinations.practice ? section.href : null);
 
-  const practice = tracks.map(({ slug, label }) => ({
-    href: "/practice/" + slug, label, icon: trackIcons[slug] ?? Layers,
-  }));
-  const interviews = [
-    { href: "/interview-prep", label: "Question bank", icon: BookOpen },
-    { href: "/interview-prep/voice", label: "Voice interview", icon: Mic },
-  ];
+  const practice = practiceLinks(tracks);
 
   function group(label: string, children: ReactNode) {
     return (
@@ -74,23 +48,34 @@ export function SideLinks({ tracks, compact = false, close }: NavProps) {
 
   function item(entry: Item, nested?: Item[]) {
     const { href, label, icon: Icon } = entry;
-    const selected = section === entry;
+    const selected = section === entry || path === href;
     const expandable = !compact && !!nested?.length;
     const expanded = expandable && open === href;
     const active = selected && !expanded;
+    const link = (
+      <Link href={href} prefetch={false} onClick={close} aria-label={label}
+        aria-current={path === href && !expanded ? "page" : active ? "location" : undefined}
+        className={"flex h-10 min-w-0 flex-1 items-center rounded-xl text-sm " +
+          (compact ? "justify-center" : "gap-3 px-3")}>
+        <Icon size={19} strokeWidth={selected ? 2.15 : 1.8} aria-hidden />
+        {!compact && label}
+      </Link>
+    );
     return (
       <div key={href}>
-        <div className={"flex items-center rounded-xl transition-colors " + (active
+        <div data-current={active} className={sidebar.row + " flex items-center rounded-xl transition-colors " + (active
           ? "bg-primary/10 font-semibold text-primary"
           : selected ? "font-semibold text-primary hover:bg-muted" : "font-medium text-foreground/80 hover:bg-muted hover:text-foreground")}>
-          <Link href={href} prefetch={false} onClick={close} aria-label={label}
-            aria-current={path === href && !expanded ? "page" : active ? "location" : undefined}
-            title={compact ? label : undefined}
-            className={"flex h-10 min-w-0 flex-1 items-center rounded-xl text-sm " +
-              (compact ? "justify-center" : "gap-3 px-3")}>
-            <Icon size={19} strokeWidth={selected ? 2.15 : 1.8} aria-hidden />
-            {!compact && label}
-          </Link>
+          {compact ? (
+            <Tooltip.Root>
+              <Tooltip.Trigger render={link} delay={200} />
+              <Tooltip.Portal>
+                <Tooltip.Positioner side="right" sideOffset={10} className="z-50">
+                  <Tooltip.Popup className={sidebar.tip}>{label}</Tooltip.Popup>
+                </Tooltip.Positioner>
+              </Tooltip.Portal>
+            </Tooltip.Root>
+          ) : link}
           {expandable && (
             <button type="button" aria-label={label + " links"} aria-expanded={expanded}
               onClick={() => setOpen(expanded ? null : href)}
@@ -101,7 +86,7 @@ export function SideLinks({ tracks, compact = false, close }: NavProps) {
         </div>
         {expanded && (
           <div className="ml-[21px] mt-1 space-y-0.5 border-l pl-3">
-            {(entry === destinations.practice ? [{ href, label: "All problems", icon: Layers }, ...nested] : nested)
+            {(entry === destinations.practice ? [allProblems, ...nested] : nested)
               .map(({ href: to, label: text, icon: ChildIcon }) => {
                 const here = path === to || (to !== href && path.startsWith(to + "/"));
                 return (
@@ -122,7 +107,7 @@ export function SideLinks({ tracks, compact = false, close }: NavProps) {
 
   return (
     <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-3 py-2 [scrollbar-width:thin] [@media(min-height:54rem)]:space-y-3 [@media(min-height:54rem)]:py-4">
+      <div className={sidebar.scroll + " min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-3 py-2 [scrollbar-width:thin] [@media(min-height:54rem)]:space-y-3 [@media(min-height:54rem)]:py-4"}>
         {user && (
           <div className="space-y-1">
             {item(destinations.dashboard)}
@@ -131,21 +116,20 @@ export function SideLinks({ tracks, compact = false, close }: NavProps) {
         {group("Learn", <>
           {item(destinations.courses)}
           {item(destinations.practice, practice)}
-          {item(destinations.interviews, interviews)}
           {user && item(destinations.quizzes)}
         </>)}
+        {group("Interview prep", compact ? interviewLinks.map(entry => item(entry)) : <InterviewLinks close={close} />)}
         {group("Explore", <>
           {item(destinations.articles)}
           {item(destinations.resources)}
         </>)}
-        {user && group("Personal", <>
-          {item(destinations.profile)}
-        </>)}
+        {!compact && !close && <div className={sidebar.sketch} aria-hidden><StackSketch /></div>}
+        {user && <div className={sidebar.personal}>{item(destinations.profile)}</div>}
       </div>
       {close && !user && (
-        <div className="mx-3 space-y-0.5 border-t py-2">
-          <Link className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-primary px-3 py-3 text-sm font-semibold text-primary-foreground"
-            href="/register" onClick={close}>Sign up <ArrowUpRight size={16} /></Link>
+        <div className={styles.drawerActions}>
+          <Link href="/login" onClick={close}>Log in</Link>
+          <Link className={styles.signup} href="/register" onClick={close}>Sign up <ArrowRight size={16} /></Link>
         </div>
       )}
     </nav>
@@ -158,15 +142,15 @@ export function NavigationDrawer({ tracks, className }: NavProps & { className?:
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger aria-label="Open navigation"
-        className={"inline-grid size-10 shrink-0 place-items-center rounded-xl hover:bg-muted " + (className ?? "")}>
+        className={"inline-grid size-11 shrink-0 place-items-center rounded-xl hover:bg-muted " + (className ?? "")}>
         <Menu size={21} />
       </SheetTrigger>
       <SheetContent showCloseButton={false} side="left"
-        className="gap-0 border-r bg-card p-0 data-[side=left]:w-[min(20rem,88vw)]">
+        className={brand.brand + " " + brand.navigation + " " + styles.drawer + " gap-0 border-r p-0 data-[side=left]:w-[min(21rem,92vw)]"}>
         <SheetTitle className="sr-only">Site navigation</SheetTitle>
         <div className="flex items-center justify-between border-b pr-3">
           <Brand close={close} />
-          <SheetClose aria-label="Close navigation" className="grid size-9 place-items-center rounded-xl hover:bg-muted">
+          <SheetClose aria-label="Close navigation" className="grid size-11 place-items-center rounded-xl hover:bg-muted">
             <X size={19} />
           </SheetClose>
         </div>

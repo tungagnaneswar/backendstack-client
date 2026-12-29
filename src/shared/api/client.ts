@@ -74,7 +74,7 @@ apiClient.interceptors.response.use(
                 await axios.post(
                     `${baseURL}/auth/refresh`,
                     {},
-                    { withCredentials: true }
+                    { withCredentials: true, timeout: 10000 }
                 );
 
                 // Both accessToken and refreshToken are set automatically by the backend via HttpOnly cookies.
@@ -87,7 +87,7 @@ apiClient.interceptors.response.use(
                 
                 // Only redirect if we're running in the browser and currently on a protected route
                 if (typeof window !== 'undefined') {
-                    const protectedPrefixes = ['/dashboard', '/profile', '/quizzes', '/interview-prep', '/admin', '/superadmin', '/analytics', '/users', '/content'];
+                    const protectedPrefixes = ['/onboarding', '/dashboard', '/profile', '/quizzes', '/interview-prep', '/admin', '/superadmin', '/analytics', '/users', '/content'];
                     const isProtected = protectedPrefixes.some(prefix => window.location.pathname === prefix || window.location.pathname.startsWith(prefix + '/'));
                     if (isProtected) {
                         window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;

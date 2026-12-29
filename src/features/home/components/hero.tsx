@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, Copy, FileCode2, Terminal } from "lucide-react";
+import { ArrowRight, Check, Copy, FileCode2, Terminal } from "lucide-react";
 import { useProgress } from "@/shared/hooks/useProgress";
 import { courseProgress } from "@/shared/lib/progress";
-import { OrbParticleCanvas } from "@/features/onboarding/components/OrbParticleCanvas";
-import type { OrbShape } from "@/features/onboarding/types";
 
 const examples = [
   {
@@ -65,94 +63,6 @@ function highlightedLine(line: string) {
   });
 }
 
-const HERO_MODELS: Array<{ label: string; shape: OrbShape; href: string }> = [
-  { label: "Core Java", shape: "javaCup", href: "/courses/java" },
-  { label: "Spring Boot", shape: "springHex", href: "/courses/java/spring-boot-rest-api" },
-  { label: "Kafka", shape: "orbit", href: "/courses/system-design/message-queues-and-microservices" },
-  { label: "Databases", shape: "rings", href: "/courses/databases" },
-  { label: "System Design", shape: "globe", href: "/courses/system-design" },
-];
-
-export function HomeHeroVisual() {
-  const [index, setIndex] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
-
-  useEffect(() => {
-    if (!autoPlay) return;
-    const id = setInterval(() => {
-      setIndex((prev) => (prev + 1) % HERO_MODELS.length);
-    }, 4500);
-    return () => clearInterval(id);
-  }, [autoPlay]);
-
-  const current = HERO_MODELS[index] ?? HERO_MODELS[0];
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.96, y: 14 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="relative flex flex-col items-center justify-center min-w-0"
-    >
-      <div className="w-full h-[340px] sm:h-[420px] lg:h-[450px]">
-        <OrbParticleCanvas shape={current.shape} appearance="adaptive" />
-      </div>
-
-      <div className="mt-1 inline-flex items-center gap-3 rounded-full border border-border/70 bg-card/80 backdrop-blur-md px-3 py-1.5 shadow-sm">
-        <button
-          type="button"
-          aria-label="Previous 3D model"
-          onClick={() => {
-            setAutoPlay(false);
-            setIndex((prev) => (prev - 1 + HERO_MODELS.length) % HERO_MODELS.length);
-          }}
-          className="w-7 h-7 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-        </button>
-
-        <div className="flex items-center gap-1.5">
-          {HERO_MODELS.map((item, i) => (
-            <button
-              key={item.label}
-              type="button"
-              aria-label={`Show ${item.label}`}
-              onClick={() => {
-                setAutoPlay(false);
-                setIndex(i);
-              }}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                i === index
-                  ? "w-5 bg-primary"
-                  : "w-1.5 bg-foreground/25 hover:bg-foreground/45"
-              }`}
-            />
-          ))}
-        </div>
-
-        <Link
-          href={current.href}
-          className="text-xs font-semibold text-foreground hover:text-primary transition-colors px-1.5"
-        >
-          {current.label}
-        </Link>
-
-        <button
-          type="button"
-          aria-label="Next 3D model"
-          onClick={() => {
-            setAutoPlay(false);
-            setIndex((prev) => (prev + 1) % HERO_MODELS.length);
-          }}
-          className="w-7 h-7 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
-        >
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
-      </div>
-    </motion.div>
-  );
-}
-
 export function JavaExamples() {
   const [active, setActive] = useState(0);
   const [status, setStatus] = useState("");
@@ -166,8 +76,8 @@ export function JavaExamples() {
     }
   }
   return (
-    <div className="min-w-0 rounded-[22px] border border-white/70 bg-linear-to-br from-white/90 via-white/40 to-violet-200/40 p-1.5 shadow-[0_18px_55px_-22px_rgba(44,52,107,0.45)] dark:border-white/15 dark:from-white/10 dark:via-white/5 dark:to-violet-300/10">
-      <div className="overflow-hidden rounded-2xl bg-[#141923] text-slate-100 dark:bg-[#181818]">
+    <div className="min-w-0">
+      <div className="overflow-hidden rounded-2xl bg-[#172721] text-slate-100 dark:bg-[#181818]">
         <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-white/3 px-4 py-3.5 sm:px-5">
           <span className="inline-flex items-center gap-2 font-mono text-[13px]">
             <FileCode2 size={16} className="text-orange-300" aria-hidden />{example.file}
@@ -194,7 +104,7 @@ export function JavaExamples() {
             {status === "Copied" ? <Check size={17} className="text-teal-200" /> : <Copy size={16} />}
           </button>
         </div>
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={example.label}
             initial={{ opacity: 0, y: 4 }}

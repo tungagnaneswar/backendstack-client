@@ -1,11 +1,10 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Bot, Code2, Mic, ShieldCheck, Square, Terminal, Volume2 } from "lucide-react";
+import { ArrowRight, Bot, Code2, Mic, Square, Terminal, Volume2 } from "lucide-react";
 import { JavaExamples } from "./hero";
-import { ScrollReveal } from "./motion-primitives";
 import {
   isSpeechSynthesisSupported,
   speakWithPersonality,
@@ -32,9 +31,9 @@ const DEMO_PERSONALITIES: DemoPersonality[] = [
     label: "Friendly & Conversational",
     badge: "Default · Breeze",
     sampleGreeting:
-      "Hey there! Glad we get to practice together. Walk me through how ConcurrentHashMap handles concurrent writes when you're ready.",
+      "How does ConcurrentHashMap handle two threads writing at the same time?",
     followUpLine:
-      "Nice, I liked your point on per-bin locking! Quick curiosity — what happens compared to Collections.synchronizedMap under contention?",
+      "How would that compare with a synchronized map when lots of threads are writing?",
     speed: 1.01,
     pitch: 1.07,
     webSpeechHint: "young_male_natural",
@@ -85,14 +84,16 @@ function toMockPersonality(demo: DemoPersonality): InterviewerPersonality {
 }
 
 const MODE_TABS: Array<{ id: PlaygroundMode; label: string; Icon: typeof Code2 }> = [
-  { id: "code", label: "Code & SQL Lab", Icon: Code2 },
-  { id: "voice", label: "Voice Interviewer", Icon: Mic },
+  { id: "code", label: "Java & SQL", Icon: Code2 },
+  { id: "voice", label: "Mock interview", Icon: Mic },
 ];
 
 export function HomePlayground() {
   const [mode, setMode] = useState<PlaygroundMode>("code");
   const [selectedPersonaId, setSelectedPersonaId] = useState<string>("friendly_conversational");
   const [isPlayingPreview, setIsPlayingPreview] = useState(false);
+
+  useEffect(() => stopBrowserSpeech, []);
 
   const synthSupported = useSyncExternalStore(
     () => () => {},
@@ -124,18 +125,11 @@ export function HomePlayground() {
   return (
     <section
       id="playground"
-      className="relative overflow-hidden border-t bg-card/45 py-16 lg:py-22"
+      className="border-y bg-muted py-14 lg:py-20"
       aria-labelledby="interactive-preview"
     >
-      {/* Subtle architectural ambient highlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-1/4 h-72 w-96 rounded-full bg-primary/8 blur-3xl"
-      />
-
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <ScrollReveal className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Narrative & Animated Segmented Switcher */}
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5 space-y-6">
             <div className="inline-flex rounded-xl border border-border bg-background/90 p-1 shadow-2xs">
               {MODE_TABS.map(({ id, label, Icon }) => {
@@ -144,6 +138,7 @@ export function HomePlayground() {
                   <button
                     key={id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => handleToggleMode(id)}
                     className={`relative inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                       active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
@@ -163,7 +158,7 @@ export function HomePlayground() {
               })}
             </div>
 
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               {mode === "code" ? (
                 <motion.div
                   key="code-copy"
@@ -174,21 +169,21 @@ export function HomePlayground() {
                   className="space-y-4"
                 >
                   <h2 id="interactive-preview" className="text-3xl font-bold tracking-tight sm:text-[2rem]">
-                    Write real Java and SQL right in the browser
+                    Try a coding exercise
                   </h2>
                   <p className="text-[15px] leading-relaxed text-muted-foreground">
-                    No Docker, SDK downloads, or database setup required. Inspect modern Java 21 patterns and test queries against live browser suites.
+                    Explore a Java example, then open a practice problem to run your own code or query a PostgreSQL database.
                   </p>
                   <div className="flex flex-wrap items-center gap-3 pt-1">
                     <Link href="/practice/java" className="learning-action text-sm">
-                      Open Java workbench <ArrowRight size={16} aria-hidden />
+                      Practice Java <ArrowRight size={16} aria-hidden />
                     </Link>
                     <Link
                       href="/practice/sql"
                       className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-border bg-background px-4 text-sm font-semibold hover:bg-muted transition-colors"
                     >
                       <Terminal className="h-4 w-4 text-primary" aria-hidden />
-                      Try SQL lab
+                      Practice SQL
                     </Link>
                   </div>
                 </motion.div>
@@ -202,10 +197,10 @@ export function HomePlayground() {
                   className="space-y-4"
                 >
                   <h2 id="interactive-preview" className="text-3xl font-bold tracking-tight sm:text-[2rem]">
-                    Rehearse interviews aloud with real personas
+                    Explain your code aloud
                   </h2>
                   <p className="text-[15px] leading-relaxed text-muted-foreground">
-                    Switch between a warm Breeze peer tone or a direct Staff Engineer bar. Personalities shape conversation flow while technical scoring stays unbiased.
+                    Choose an interview style and listen to a sample question. In the mock interview, you can answer by voice and get feedback.
                   </p>
 
                   <div className="flex flex-wrap gap-2">
@@ -214,6 +209,7 @@ export function HomePlayground() {
                       return (
                         <button
                           key={p.id}
+                          aria-pressed={active}
                           type="button"
                           onClick={() => {
                             stopBrowserSpeech();
@@ -234,7 +230,7 @@ export function HomePlayground() {
 
                   <div className="flex flex-wrap items-center gap-3 pt-1">
                     <Link href="/interview-prep/voice" className="learning-action text-sm">
-                      Open Voice Studio <ArrowRight size={16} aria-hidden />
+                      Start mock interview <ArrowRight size={16} aria-hidden />
                     </Link>
                     {synthSupported && (
                       <button
@@ -250,7 +246,7 @@ export function HomePlayground() {
                         ) : (
                           <>
                             <Volume2 className="h-4 w-4 text-primary" />
-                            Hear voice
+                            Hear sample
                           </>
                         )}
                       </button>
@@ -261,9 +257,8 @@ export function HomePlayground() {
             </AnimatePresence>
           </div>
 
-          {/* Right Animated Preview Surface */}
-          <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
+          <div className="min-w-0 lg:col-span-7">
+            <AnimatePresence mode="wait" initial={false}>
               {mode === "code" ? (
                 <motion.div
                   key="code-surface"
@@ -281,18 +276,18 @@ export function HomePlayground() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -10, scale: 0.985 }}
                   transition={{ duration: 0.28 }}
-                  className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-[0_18px_50px_-24px_rgba(8,32,42,0.28)] space-y-4"
+                  className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border">
                     <div className="flex items-center gap-2.5">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-sky-500 text-white shadow-xs">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xs">
                         <Bot className="h-4 w-4" aria-hidden />
                       </span>
                       <div>
                         <div className="flex items-center gap-2">
                           <p className="text-xs font-bold text-foreground">{activeDemo.label}</p>
                           {isPlayingPreview && (
-                            <span className="inline-flex items-center gap-0.5 h-3" aria-hidden="true">
+                            <span className="inline-flex items-center gap-0.5 h-3 motion-reduce:hidden" aria-hidden="true">
                               {[10, 14, 8, 12].map((h, idx) => (
                                 <motion.span
                                   key={idx}
@@ -311,13 +306,10 @@ export function HomePlayground() {
                         <p className="text-[11px] text-muted-foreground">{activeDemo.badge} · Java Concurrency</p>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
-                      <ShieldCheck className="h-3 w-3" aria-hidden />
-                      Objective Rubric Grading
-                    </span>
+                    <span className="text-xs font-medium text-muted-foreground">Sample conversation</span>
                   </div>
 
-                  <div className="space-y-3 text-sm">
+                  <div className="space-y-3 text-sm [overflow-wrap:anywhere]">
                     <motion.div
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
@@ -343,35 +335,11 @@ export function HomePlayground() {
                       {activeDemo.followUpLine}
                     </motion.div>
                   </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3 border-t border-border text-xs">
-                    {[
-                      { label: "Accuracy", pct: 92, bar: "bg-primary" },
-                      { label: "Depth", pct: 86, bar: "bg-violet-500" },
-                      { label: "Clarity", pct: 90, bar: "bg-emerald-500" },
-                      { label: "Confidence", pct: 88, bar: "bg-sky-500" },
-                    ].map((m, i) => (
-                      <div key={m.label} className="rounded-xl bg-muted/40 border border-border/80 px-3 py-2">
-                        <div className="flex items-center justify-between text-[10px] font-semibold text-muted-foreground">
-                          <span>{m.label}</span>
-                          <span className="text-foreground font-bold">{m.pct}%</span>
-                        </div>
-                        <div className="mt-1.5 h-1.5 w-full rounded-full bg-border overflow-hidden">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            animate={{ width: `${m.pct}%` }}
-                            transition={{ duration: 0.6, delay: 0.1 + i * 0.06, ease: "easeOut" }}
-                            className={`${m.bar} h-full rounded-full`}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
-        </ScrollReveal>
+        </div>
       </div>
     </section>
   );
