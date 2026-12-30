@@ -110,9 +110,9 @@ export const FALLBACK_PERSONALITIES: InterviewerPersonality[] = [
   {
     id: "friendly_conversational",
     name: "Friendly & Conversational",
-    tagline: "Default · Breeze-inspired",
+    tagline: "Relaxed and curious",
     description:
-      "Inspired by ChatGPT Breeze — warm, relaxed, expressive peer conversation with natural pauses and balanced rigour.",
+      "A friendly peer who listens and asks one question at a time.",
     characteristics: [
       "Warm & approachable",
       "Natural conversational flow",

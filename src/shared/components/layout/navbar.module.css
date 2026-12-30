@@ -143,6 +143,10 @@
 .user { padding: 9px 12px 14px; margin-bottom: 6px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
 .user span { display: block; color: var(--muted-foreground); font-size: 13px; font-weight: 480; }
 .accountMenu button { width: 100%; }
+.drawer {
+  border-radius: 0 21px 21px 0;
+  overflow: clip;
+}
 .drawer nav a { min-height: 44px; font-size: 15px; }
 .drawer nav button { min-height: 42px; min-width: 42px; }
 .drawer nav h2 { font-size: 11px; }

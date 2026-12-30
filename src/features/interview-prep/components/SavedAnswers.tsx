@@ -84,7 +84,7 @@ function Answers({
         {busy ? "Saving…" : "Save transcript to my account"}
       </button>
       <p className="text-xs text-muted-foreground">
-        Saving is optional. Text transcript and selected interviewer personality are stored; audio stays out of your account.
+        Save this answer for review. Grading may already have stored the transcript and feedback in your interview history.
       </p>
       <p role="status">{message}</p>
       {!!history.length && (
