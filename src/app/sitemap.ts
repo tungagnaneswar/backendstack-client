@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getProblems(), getTracks(), getArticles(), getCourses(),
   ]);
   const paths = [
-    "", "/about", "/articles", "/courses", "/contact", "/resources",
+    "", "/about", "/project", "/debugging", "/pricing", "/articles", "/courses", "/contact", "/resources",
     "/practice", ...tracks.map(track => "/practice/" + track.slug),
     ...problems.map(problemPath),
     ...articles.map(article => "/articles/" + article.slug),

@@ -122,6 +122,7 @@ export function SideLinks({ tracks, compact = false, close }: NavProps) {
         {group("Explore", <>
           {item(destinations.articles)}
           {item(destinations.resources)}
+          {item(destinations.pricing)}
         </>)}
         {!compact && !close && <div className={sidebar.sketch} aria-hidden><StackSketch /></div>}
         {user && <div className={sidebar.personal}>{item(destinations.profile)}</div>}

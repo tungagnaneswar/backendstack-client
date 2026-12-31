@@ -1,7 +1,6 @@
 import { contactEmails, siteUrl } from "@/shared/constants/site";
 import { Metadata } from "next";
 import { SectionWrapper, FadeIn } from "@/shared/ui/motion-wrapper";
-import { CTASection } from "@/features/home/components/cta";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -139,8 +138,6 @@ export default function TermsOfServicePage() {
           </div>
         </div>
       </SectionWrapper>
-      
-      <CTASection />
     </>
   );
 }

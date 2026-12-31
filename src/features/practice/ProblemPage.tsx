@@ -3,11 +3,12 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, Circle, Code2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookOpen, ChevronLeft, ChevronRight, Code2 } from "lucide-react";
 import type { ProblemDetails } from "./catalog";
 import { StudyDrawer } from "@/shared/components/layout/study-navigation";
 import { solutionParts } from "./solution";
 import { ProblemDescription } from "./ProblemDescription";
+import { usePracticeHistory } from "@/shared/hooks/usePracticeHistory";
 import { colors, useSolved } from "./progress";
 import type { Exercise } from "./exercises";
 
@@ -27,9 +28,11 @@ const tabs = ["Problem", "Solution"] as const;
 
 export function ProblemPage({ problem, exercise, index, links }: Props) {
   const [tab, setTab] = useState<typeof tabs[number]>("Problem");
-  const [solved, toggle] = useSolved();
+  const [solved] = useSolved();
   const { explanation, code } = solutionParts(problem.solution, exercise);
+  const { history } = usePracticeHistory("submissions");
   const done = solved.includes(problem.id);
+  const result = history[problem.id];
   const previous = links[index - 1];
   const next = links[index + 1];
 
@@ -103,11 +106,11 @@ export function ProblemPage({ problem, exercise, index, links }: Props) {
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t px-5 py-4 sm:px-6">
-            <button aria-pressed={done} onClick={() => toggle(problem.id)}
-              className={"inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold " +
-                (done ? "border-primary/30 bg-primary/10 text-primary" : "hover:border-primary")}>
-              {done ? <Check size={16} /> : <Circle size={16} />}{done ? "Solved" : "Mark solved"}
-            </button>
+            <span className="text-sm text-muted-foreground">
+              {exercise.kind === "review" ? (done ? "Self-reviewed" : "Use the review checklist") :
+                result === "passed" ? "Tests passed on this browser" : result === "retry" ? "Retry this problem" :
+                done ? "Previously marked complete" : "Submit to check your solution"}
+            </span>
             <Link className="flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
               href={next?.href ?? "/practice"}>{next ? "Next problem" : "All problems"} <ChevronRight size={16} /></Link>
           </div>

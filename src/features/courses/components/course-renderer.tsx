@@ -4,16 +4,15 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { LessonHeader } from "./lesson-header";
-import { Button } from "@/shared/ui/button";
+import type { ProblemSummary } from "@/features/practice/catalog";
+import { LessonPractice } from "./lesson-practice";
 import {
-  BookOpen,
   ChevronUp,
   ChevronLeft,
   ChevronRight,
   Clipboard,
   Check,
   List,
-  Zap,
   X,
 } from "lucide-react";
 import type { Course } from "@/data/content/courses";
@@ -379,17 +378,19 @@ function CopyButton({ text }: { text: string }) {
 
 type CourseRendererProps = {
   lesson: Course;
+  problems: ProblemSummary[];
   courseLessons: Pick<Course, "title" | "slug">[];
   courseSlug: string;
   courseTitle: string;
   courseLevel: string;
 };
 
-export function CourseRenderer({ lesson, courseLessons, courseSlug, courseTitle, courseLevel }: CourseRendererProps) {
+export function CourseRenderer({ lesson, problems, courseLessons, courseSlug, courseTitle, courseLevel }: CourseRendererProps) {
   const { completeLesson, isLessonCompleted } = useProgress();
+  const [openProblem, setOpenProblem] = useState<string>();
   const [showTocMobile, setShowTocMobile] = useState(false);
   const sectionIds = useMemo(() => lesson.sections.map(section => section.id), [lesson.sections]);
-  const { progress: readProgress, showScrollTop, scrollToTop } = useReadingProgress();
+  const { progress: readProgress, showScrollTop, scrollToTop, atEnd } = useReadingProgress();
   const { activeSection, visitedSections, completionPercent, scrollToSection: goTo } = useScrollSpy(sectionIds);
   const scrollToSection = useCallback((id: string) => {
     setShowTocMobile(false);
@@ -459,6 +460,7 @@ export function CourseRenderer({ lesson, courseLessons, courseSlug, courseTitle,
 
             {/* Mobile TOC toggle */}
             <button
+              hidden={atEnd || !!openProblem}
               onClick={() => setShowTocMobile(!showTocMobile)}
               className="fixed bottom-20 right-4 z-40 lg:hidden w-12 h-12 rounded-full bg-neutral-900 text-white shadow-xl flex items-center justify-center hover:bg-neutral-800 transition-colors"
               aria-expanded={showTocMobile} aria-label="Table of contents"
@@ -532,6 +534,11 @@ export function CourseRenderer({ lesson, courseLessons, courseSlug, courseTitle,
 
             {/* Main lesson body */}
             <article className="min-w-0 [overflow-wrap:anywhere] [&_pre]:overflow-x-auto [&_p]:leading-[1.8]">
+              {problems.length > 0 && (
+                <a href="#lesson-practice" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+                  Jump to practice ({problems.length}) <ChevronRight size={16} className="rotate-90" aria-hidden />
+                </a>
+              )}
               {lesson.sections.map((section, idx) => {
                 const SectionIcon = getSectionIcon(section.title);
                 return (
@@ -559,56 +566,23 @@ export function CourseRenderer({ lesson, courseLessons, courseSlug, courseTitle,
                 );
               })}
 
-              <LessonFeedback key={courseSlug + "/" + lesson.slug} course={courseSlug} lesson={lesson.slug} />
-
-              {/* End Card */}
-              <div className="mt-20 p-10 rounded-[2.5rem] border border-border bg-gradient-to-br from-indigo-50/50 via-white to-white dark:from-card dark:via-card dark:to-card text-center relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-16 -mt-16" />
-
-                <div className="relative z-10">
-                  <div className={`w-16 h-16 rounded-2xl ${isCompleted ? 'bg-emerald-500' : 'bg-gradient-to-br from-teal-600 to-emerald-600'} flex items-center justify-center mx-auto mb-6 shadow-xl shadow-primary/25`}>
-                    {isCompleted ? <Check className="w-8 h-8 text-white" /> : <BookOpen className="w-8 h-8 text-white" />}
-                  </div>
-
-                  <h3 className="text-2xl font-black text-slate-900 dark:text-foreground mb-3 tracking-tight">
-                    {isCompleted ? "Lesson Mastered! 🏆" : "You made it to the end! 🎉"}
-                  </h3>
-
-                  <p className="text-[16px] text-slate-500 dark:text-muted-foreground max-w-md mx-auto leading-relaxed mb-8">
-                    {isCompleted
-                      ? "You've already earned 50 XP for this lesson. Great job staying consistent!"
-                      : `Mark this lesson complete to save your progress and earn 50 XP.`}
-                  </p>
-
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    {!isCompleted ? (
-                      <Button
-                        onClick={() => completeLesson(courseSlug, lesson.slug)}
-                        className="w-full sm:w-auto px-8 py-6 bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl font-bold text-[15px] shadow-lg shadow-primary/25 transition-all hover:-translate-y-1"
-                      >
-                        <Zap className="w-4 h-4 mr-2 fill-current" />
-                        Mark lesson complete
-                      </Button>
-                    ) : nextLesson ? (
-                      <Link
-                        href={nextLesson.href}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground text-[15px] font-bold rounded-2xl hover:bg-primary/90 transition-all duration-300 shadow-md hover:-translate-y-1"
-                      >
-                        Next Lesson: {nextLesson.title.split('–')[0]}
-                        <ChevronRight className="w-4 h-4" />
-                      </Link>
-                    ) : (
-                      <Link
-                        href={courseHref}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground text-[15px] font-bold rounded-2xl hover:bg-primary/90 transition-all duration-300 shadow-md hover:-translate-y-1"
-                      >
-                        Back to course overview
-                        <ChevronRight className="w-4 h-4" />
-                      </Link>
-                    )}
-                  </div>
-                </div>
+              <LessonPractice problems={problems} open={openProblem} setOpen={setOpenProblem} />
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y py-5">
+                <span className="text-sm text-muted-foreground">
+                  {isCompleted ? "Reading progress saved" : "Finished reading this lesson?"}
+                </span>
+                {isCompleted ? (
+                  <span className="inline-flex items-center gap-2 font-semibold text-primary">
+                    <Check size={18} aria-hidden /> Read
+                  </span>
+                ) : (
+                  <button type="button" onClick={() => completeLesson(courseSlug, lesson.slug)}
+                    className="rounded-xl bg-primary px-5 py-3 font-semibold text-primary-foreground hover:brightness-110">
+                    Mark as read
+                  </button>
+                )}
               </div>
+              <LessonFeedback key={courseSlug + "/" + lesson.slug} course={courseSlug} lesson={lesson.slug} title={lesson.title} />
 
               {/* Next / Previous Lesson Navigation */}
               {(prevLesson || nextLesson) && (
@@ -709,7 +683,7 @@ export function CourseRenderer({ lesson, courseLessons, courseSlug, courseTitle,
 
       {/* Scroll to Top */}
       <AnimatePresence>
-        {showScrollTop && (
+        {showScrollTop && !openProblem && (
           <motion.button
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}

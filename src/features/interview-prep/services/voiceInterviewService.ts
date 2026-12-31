@@ -45,6 +45,10 @@ export interface VoiceSessionState {
   locked: boolean;
   persisted: boolean;
   startedAt: string;
+  openingQuestion?: string;
+  level?: string;
+  hint?: string;
+  local?: boolean;
 }
 
 export interface VoiceStatus {
@@ -89,6 +93,11 @@ export interface VoiceEvaluationResult {
   depth: number;
   clarity: number;
   confidence: number;
+  application?: number;
+  reasoning?: number;
+  evidence?: Record<string,string>;
+  references?: { title: string; url: string }[];
+  saved?: boolean;
   wpm: number;
   fillerCount: number;
   fillerWords: string[];
@@ -160,7 +169,17 @@ export const voiceInterviewService = {
     return res.data.data;
   },
 
+  async recommend() {
+    const res = await apiClient.get<{ data?: { questionId: string; reason: string } }>("/interview/voice/recommendation");
+    return res.data.data;
+  },
+
+  async rate(sessionId: string, rating: string) {
+    await apiClient.post(`/interview/voice/sessions/${sessionId}/feedback`, { rating });
+  },
+
   async startSession(payload: {
+    adaptive?: boolean;
     questionId: string;
     question: string;
     category: string;

@@ -1,7 +1,7 @@
 import {
-  BookOpen, Boxes, CodeXml, Coffee, Compass, Database, GraduationCap,
+  BookOpen, Boxes, Bug, CodeXml, FolderGit2, Coffee, Compass, Database, GraduationCap,
   Layers, LayoutDashboard, Leaf, ListChecks, Mic, Network, Newspaper,
-  UserRound, type LucideIcon,
+  Tickets, UserRound, type LucideIcon,
 } from "lucide-react";
 import type { PracticeTrack } from "@/features/practice/catalog";
 
@@ -10,11 +10,14 @@ export type NavigationItem = { href: string; label: string; icon: LucideIcon };
 export const destinations = {
   dashboard: { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   courses: { href: "/courses", label: "Courses", icon: GraduationCap },
+  project: { href: "/project", label: "Reservation API", icon: FolderGit2 },
+  debugging: { href: "/debugging", label: "Debugging lab", icon: Bug },
   practice: { href: "/practice", label: "Practice", icon: CodeXml },
   interviews: { href: "/interview-prep", label: "Interview prep", icon: Mic },
   quizzes: { href: "/quizzes", label: "Quizzes", icon: ListChecks },
   articles: { href: "/articles", label: "Articles", icon: Newspaper },
   resources: { href: "/resources", label: "Resources", icon: Compass },
+  pricing: { href: "/pricing", label: "Pricing", icon: Tickets },
   profile: { href: "/profile", label: "My profile", icon: UserRound },
 } satisfies Record<string, NavigationItem>;
 
@@ -32,9 +35,9 @@ const trackIcons: Record<string, LucideIcon> = {
 };
 
 export function practiceLinks(tracks: PracticeTrack[]): NavigationItem[] {
-  return tracks.map(({ slug, label }) => ({
+  return [...tracks.map(({ slug, label }) => ({
     href: "/practice/" + slug, label, icon: trackIcons[slug] ?? Layers,
-  }));
+  })), destinations.project, destinations.debugging];
 }
 
 export function currentSection(path: string) {

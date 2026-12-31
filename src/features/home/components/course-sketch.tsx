@@ -41,8 +41,8 @@ function Chip() {
 
 const sketches: Record<string, React.ReactNode> = {
   java: <Mug />,
-  "advanced-java": <Books />,
-  jvm: <Chip />,
+  databases: <Books />,
+  "spring-boot": <Chip />,
 };
 
 export function CourseSketch({ slug }: { slug: string }) {

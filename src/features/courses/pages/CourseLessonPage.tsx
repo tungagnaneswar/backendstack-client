@@ -1,5 +1,6 @@
 import { siteUrl } from "@/shared/constants/site";
-import { getLesson, getCourse } from "@/shared/api/catalog";
+import { lessonProblems } from "@/features/practice/catalog";
+import { getLesson, getCourse, getProblems } from "@/shared/api/catalog";
 import { CourseRenderer } from "@/features/courses/components/course-renderer";
 import type { Metadata } from "next";
 
@@ -31,7 +32,9 @@ export async function getCourseLessonMetadata({
 }
 
 export async function CourseLessonPage({ course, slug }: CourseLessonRouteParams) {
-  const [lesson, track] = await Promise.all([getLesson(course, slug), getCourse(course)]);
+  const [lesson, track, problems] = await Promise.all([
+    getLesson(course, slug), getCourse(course), getProblems().catch(() => []),
+  ]);
 
   return (
     <>
@@ -91,6 +94,7 @@ export async function CourseLessonPage({ course, slug }: CourseLessonRouteParams
       />
       <CourseRenderer
         lesson={lesson}
+        problems={lessonProblems(problems, course, slug)}
         key={course + "/" + slug}
         courseLessons={track.lessons.map(({ slug, title }) => ({ slug, title }))}
         courseTitle={track.title}

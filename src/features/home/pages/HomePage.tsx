@@ -6,7 +6,6 @@ import { SiApachekafka, SiDocker, SiPostgresql, SiRedis, SiSpringboot } from "re
 import { getCourses } from "@/shared/api/catalog";
 import { StartLearning } from "../components/hero";
 import { HomePlayground } from "../components/home-playground";
-import { JavaEcosystemTechSection } from "../components/java-ecosystem-tech";
 import { CourseSketch } from "../components/course-sketch";
 import styles from "./home.module.css";
 
@@ -43,6 +42,7 @@ function PracticeIllustration() {
 
 export async function HomePage() {
   const { backend } = await getCourses();
+  const path = ["java", "databases", "spring-boot"].flatMap(slug => backend.filter(course => course.slug === slug));
   const java = backend.find((course) => course.slug === "java");
   const lessonCount = backend.reduce((sum, course) => sum + course.lessons.length, 0);
   const availableTopics = topics.filter(({ slug }) => backend.some(course => course.slug === slug));
@@ -92,14 +92,14 @@ export async function HomePage() {
         </nav>
       )}
 
-      {backend.length > 0 && (
+      {path.length > 0 && (
         <section className={styles.path} aria-labelledby="path">
           <div className={styles.pathHeading}>
-            <h2 id="path">Your learning path</h2>
+            <h2 id="path">From Java to a working API</h2>
             <Link href="/courses">View all courses <ArrowRight size={18} aria-hidden /></Link>
           </div>
           <ol className={styles.courses}>
-            {backend.slice(0, 3).map((course, index) => (
+            {path.map((course, index) => (
               <li key={course.slug}>
                 <Link href={"/courses/" + course.slug} className={styles.course}>
                   <span className={styles.step}>Step 0{index + 1}</span>
@@ -118,8 +118,22 @@ export async function HomePage() {
         </section>
       )}
 
+      <section className={styles.build} aria-labelledby="project">
+        <div>
+          <p className={styles.kicker}>Guided project · Spring Boot &amp; PostgreSQL</p>
+          <h2 id="project">Who gets the last copy?</h2>
+          <p>Two readers reserve the same book. Build a reservation API that handles competing requests and retries without losing stock.</p>
+          <Link href="/project">Start the project <ArrowRight size={18} aria-hidden /></Link>
+        </div>
+        <div>
+          <p className={styles.kicker}>Debugging lab · 5 incidents</p>
+          <h2>Why did the API take five seconds?</h2>
+          <p>The query took just 80 ms. Read the trace, choose a fix and see what changes when the request runs again.</p>
+          <Link href="/debugging">Investigate the slowdown <ArrowRight size={18} aria-hidden /></Link>
+        </div>
+      </section>
+
       <HomePlayground />
-      <JavaEcosystemTechSection />
 
       <section className={styles.references} aria-labelledby="references">
         <h2 id="references">Preparing for an interview?</h2>

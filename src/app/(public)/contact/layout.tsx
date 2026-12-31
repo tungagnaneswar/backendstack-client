@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with the BackendStack team. Book a demo, request a quote, or ask us anything.",
+  description: "Ask about a lesson, report a problem or request details about a BackendStack plan.",
 };
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {

@@ -1,86 +1,106 @@
-"use client";
-
-import { SectionWrapper } from "@/shared/ui/motion-wrapper";
-import { SectionHeader } from "@/shared/ui/section-header";
-import { Button } from "@/shared/ui/button";
-import type { Plan } from "@/shared/api/catalog";
-import { Check, ArrowRight } from "lucide-react";
+import { annualSavings, periods, tier } from "./plan-periods";
 import Link from "next/link";
+import { ArrowRight, Plus } from "lucide-react";
+import type { Plan } from "@/shared/api/catalog";
+import brand from "@/shared/components/layout/brand.module.css";
+import { PlanPlant } from "./plan-plant";
+import css from "./pricing.module.css";
 
 const inr = new Intl.NumberFormat("en-IN", {
   style: "currency", currency: "INR", minimumFractionDigits: 0,
 });
 
-export function PricingSection({ plans }: { plans: Plan[] }) {
-  if (!plans.length) return <p className="py-16 text-center">No plans are currently available.</p>;
+const withPaise = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
+
+function money(amount: number) {
+  return (Number.isInteger(amount) ? inr : withPaise).format(amount);
+}
+
+function PlanCard({ plan, savings = 0 }: { plan: Plan; savings?: number }) {
+  const pro = tier(plan) === "pro";
+  const yearly = plan.duration_days === 365;
+  const monthly = plan.duration_days === 30;
+  const title = plan.display_name.replace(/ (Yearly|Monthly) Plan$| Plan$/i, "");
+  const period = yearly ? "year" : monthly ? "month" : "";
+  const enquiry = period ? `${title} Plan (${yearly ? "yearly" : "monthly"})` : plan.display_name;
   return (
-    <SectionWrapper className="section-padding bg-card/30">
-      <div className="container-page">
-        <SectionHeader
-          badge="Pricing"
-          title="Simple, transparent"
-          gradientText="pricing"
-          subtitle="Prices are shown in Indian rupees."
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {plans.map((plan) => (
-            <div
-              key={plan.id}
-              className="relative rounded-[var(--card-radius-lg)] p-8 transition-all duration-500 bg-card border border-border shadow-lg shadow-primary/15 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-1 hover:border-primary/40"
-            >
-              <div className="mb-8">
-                <h3
-                  className="text-xl font-bold mb-2 text-foreground"
-                >
-                  {plan.display_name}
-                </h3>
-                <p
-                  className="text-[14px] mb-6 text-muted-foreground"
-                >
-                  {plan.description}
-                </p>
-                <div className="flex items-baseline gap-1">
-                  <span
-                    className="text-4xl lg:text-5xl font-black tracking-tight text-foreground"
-                  >
-                    {inr.format(Number(plan.price_inr))}
-                  </span>
-                  <span className="text-[15px] font-medium text-muted-foreground">
-                    / {plan.duration_days} days
-                  </span>
-                </div>
-              </div>
-
-              <div className="space-y-4 mb-10">
-                {plan.features.map((feature) => (
-                  <div key={feature} className="flex items-start gap-3">
-                    <div className="mt-1 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center bg-emerald-500/15">
-                      <Check
-                        className="w-3.5 h-3.5 text-emerald-400"
-                      />
-                    </div>
-                    <span
-                      className="text-[14px] font-medium text-muted-foreground"
-                    >
-                      {feature}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <Link href="/contact">
-                <Button
-                  className="w-full h-12 rounded-2xl text-[15px] font-bold transition-all duration-300 bg-gradient-to-r from-indigo-600 to-violet-600 text-white hover:shadow-lg hover:shadow-primary/25"
-                >
-                  Contact us
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </Link>
-            </div>
-          ))}
-        </div>
+    <article className={css.card} data-featured={pro}>
+      <div className={css.top}>
+        <h2>{title}</h2>
+        <PlanPlant stage={pro ? 1 : tier(plan) === "elite" ? 2 : 0} />
       </div>
-    </SectionWrapper>
+
+      <div className={css.cost}>
+        <p className={css.price}>
+          <strong>{money(Number(plan.price_inr))}</strong>
+          <span>/ {period || `${plan.duration_days} days`}</span>
+        </p>
+        {period && <p className={css.term}>{plan.duration_days} days of access
+          {savings > 0 && <strong>Save {money(savings)}</strong>}
+        </p>}
+      </div>
+      <Link className={css.action} href={`/contact?plan=${encodeURIComponent(enquiry)}#enquiry`}>
+        Ask about {title} <ArrowRight size={18} aria-hidden />
+      </Link>
+
+    </article>
+  );
+}
+
+export function PricingSection({ plans }: { plans: Plan[] | null }) {
+  const { monthly, yearly, other } = periods(plans ?? []);
+  const showPicker = monthly.length > 0;
+  const questions = [
+    ["Can I read lessons for free?", <>Yes. You can <Link href="/courses">browse the courses</Link> and read lessons without choosing a plan.</>],
+    ["How long does access last?", [monthly.length ? "Monthly plans include 30 days of access." : "",
+      yearly.length ? "Yearly plans cover 365 days. Any savings shown compare the yearly total with twelve 30-day plans." : "",
+      ...other.map(p => `${p.display_name} covers ${p.duration_days} days.`)].filter(Boolean).join(" ")],
+    ["What does each plan include?", "Use the plan enquiry to request a current course list, available formats and support options for that plan."],
+    ["What happens when I choose a plan?", "We’ll open a contact form with your plan filled in. You can edit the message before sending it. Choosing a plan here won’t charge you."],
+  ] as const;
+
+  return (
+    <div className={brand.brand + " " + css.page}>
+      <header className={css.intro}>
+        <h1>Pick your <em>pace.<svg viewBox="0 0 190 16" preserveAspectRatio="none" aria-hidden>
+          <path d="M3 13Q91 -2 187 8Q114 6 76 13" />
+        </svg></em></h1>
+        <p>Read <Link href="/courses">lessons</Link> and <Link href="/practice">practice coding</Link> for free. Ask about a plan to confirm what it includes before paying.</p>
+      </header>
+      {plans?.length ? <>
+        {showPicker && <fieldset className={css.switch}>
+          <legend className="sr-only">Access period</legend>
+          {["Monthly", "Yearly"].map((label, index) => (
+            <label key={label}>
+              <input type="radio" name="period" value={label} defaultChecked={index === 0} />
+              <span>{label}</span>
+            </label>
+          ))}
+        </fieldset>}
+        {showPicker && !yearly.length && <section className={css.pending} data-term="Yearly">
+          <PlanPlant stage={2} />
+          <h2>Planning for the year?</h2>
+          <p>Yearly prices haven’t been published yet. Ask us about 365-day access.</p>
+          <Link className={css.action} href="/contact?plan=Yearly%20Plan#enquiry">
+            Ask about yearly access <ArrowRight size={18} aria-hidden />
+          </Link>
+        </section>}
+        {([["Monthly", monthly], ["Yearly", yearly], ["Other", other]] as const).map(([term, options]) =>
+          options.length > 0 && <section key={term} className={css.grid} data-term={term} aria-label={term + " plans"}>
+            {options.map(plan => <PlanCard key={plan.id} plan={plan} savings={annualSavings(plan, monthly)} />)}
+          </section>
+        )}
+        <section className={css.faq} aria-labelledby="pricing-faq">
+          <h2 id="pricing-faq">Common questions</h2>
+          {questions.map(([question, answer]) => <details key={question}>
+            <summary>{question}<Plus size={20} aria-hidden /></summary>
+            <p>{answer}</p>
+          </details>)}
+        </section>
+      </> : <div className={css.faq}>
+        <h2>{plans ? "No paid plans available" : "We couldn’t load the plans"}</h2>
+        <p>{!plans && <><a href="/pricing">Try again</a> or </>}<Link href="/contact">Contact us about pricing</Link></p>
+      </div>}
+    </div>
   );
 }

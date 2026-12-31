@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/shared/components/layout/navbar";
+import { Footer } from "@/shared/components/layout/footer";
 import { NotFoundPage } from "@/shared/components/error/NotFoundPage";
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function NotFound() {
       <main className="flex-1 flex items-center justify-center">
         <NotFoundPage />
       </main>
+      <Footer />
     </div>
   );
 }

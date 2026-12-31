@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Voice AI Interview Prep",
-  description: "Practice technical and behavioral interview questions with Myth AI voice simulations and get instant feedback on clarity, accuracy, and confidence.",
+  description: "Practice backend interviews with realistic scenarios, spoken follow-ups and feedback on your technical decisions.",
 };
 
 export default async function VoiceInterviewPrepPage() {

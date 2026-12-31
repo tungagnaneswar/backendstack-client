@@ -59,7 +59,8 @@ export type Plan = {
   id: string;
   display_name: string;
   description: string | null;
-  price_inr: string;
+  name?: string;
+  price_inr: number | string;
   duration_days: number;
   features: string[];
 };

@@ -91,7 +91,7 @@ function Editor({ id, exercise, problemRevision, draft, message }: Props & { dra
       <div className="p-5">
         {exercise.kind === "review"
           ? <>
-            <ReviewChecks key={revision} exercise={exercise} />
+            <ReviewChecks key={revision} id={id} exercise={exercise} />
             <p className="mt-4 text-sm text-muted-foreground">These prompts use self-review. For executable Hibernate and Spring Boot examples, run the integration tests in the{" "}
               <a className="font-semibold underline" href="/labs/reservation-lab.zip" download>reservation lab</a>.
             </p>

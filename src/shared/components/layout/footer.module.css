@@ -1,0 +1,104 @@
+.footer {
+  container-type: inline-size;
+  border-top: 1px solid var(--border);
+}
+
+.inner {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: clamp(2.25rem, 5cqi, 4rem) clamp(1.25rem, 4cqi, 2rem) 1.25rem;
+}
+
+.columns, .links {
+  display: grid;
+  gap: 2rem;
+}
+
+.columns { grid-template-columns: 1fr 2.5fr; }
+.links { grid-template-columns: 1fr 1.25fr 1fr 1fr; }
+.identity a { display: flex; width: fit-content; }
+.identity p {
+  max-width: 18rem;
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.links h2, .bottom a {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+.links h2 {
+  margin-block: .4rem .85rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.links svg { color: var(--gold); }
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  font-size: .96rem;
+  color: var(--muted-foreground);
+}
+
+.footer a { border-radius: .25rem; }
+.footer a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.links a:hover, .bottom a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: .75rem .15rem;
+}
+
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.cup { width: 5.75rem; color: var(--primary); }
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  flex-wrap: wrap;
+  color: var(--muted-foreground);
+  font-size: .9rem;
+}
+.bottom small { font-size: inherit; }
+.bottom a { min-height: 2.75rem; color: var(--primary); font-weight: 650; }
+
+@container (width < 58rem) {
+  .columns { grid-template-columns: 1fr; }
+  .identity p { max-width: 34rem; }
+  .links { gap: 1rem; }
+}
+
+@container (width < 40rem) {
+  .links { grid-template-columns: 1fr 1.15fr; row-gap: 1.5rem; }
+  .links h2 { margin-block: 0 .5rem; }
+  .links a { min-height: 2.65rem; }
+  .bottom { font-size: .82rem; }
+  .cup { width: 4.75rem; }
+}
+
+@container (width < 23rem) {
+  .links { column-gap: .6rem; }
+  .links a { font-size: .88rem; }
+  .bottom { font-size: .76rem; }
+}

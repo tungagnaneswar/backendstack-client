@@ -9,15 +9,21 @@ function scrollToTop() {
 export function useReadingProgress() {
   const [progress, setProgress] = useState(0);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [atEnd, setAtEnd] = useState(false);
 
   useEffect(() => {
+    const main = document.querySelector("main");
     let frame = 0;
     function update() {
       frame = 0;
-      const height = document.documentElement.scrollHeight - window.innerHeight;
-      const percent = height > 0 ? Math.round(window.scrollY / height * 100) : 0;
+      // Finish at the end of the lesson and keep floating controls off the footer.
+      const bottom = main ? main.getBoundingClientRect().bottom + window.scrollY : document.documentElement.scrollHeight;
+      const height = bottom - window.innerHeight;
+      const reachedEnd = window.scrollY >= height;
+      const percent = height > 0 ? Math.round(window.scrollY / height * 100) : 100;
       setProgress(Math.max(0, Math.min(100, percent)));
-      setShowScrollTop(window.scrollY > 500);
+      setAtEnd(reachedEnd);
+      setShowScrollTop(window.scrollY > 500 && !reachedEnd);
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -31,5 +37,5 @@ export function useReadingProgress() {
       window.removeEventListener("resize", schedule);
     };
   }, []);
-  return { progress, showScrollTop, scrollToTop };
+  return { progress, showScrollTop, scrollToTop, atEnd };
 }

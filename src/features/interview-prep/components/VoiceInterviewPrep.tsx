@@ -29,6 +29,7 @@ import { useAuth } from "@/shared/context/AuthContext";
 import { startingQuestionIndex } from "@/features/onboarding/types";
 import { onboardingService } from "@/features/onboarding/services/onboardingService";
 import { Button } from "@/shared/ui/button";
+import { RoundReview } from "./RoundReview";
 import type { VoicePrompt } from "@/shared/api/catalog";
 import { PersonalitySelector } from "./PersonalitySelector";
 import { LiveTurns, candidateAnswer } from "../services/turns";
@@ -88,6 +89,8 @@ function buildLocalOpening(personality: InterviewerPersonality, category: string
 export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const currentQ = questions[currentQuestionIndex];
+  const [adaptive, setAdaptive] = useState(true);
+  const [reason, setReason] = useState("");
 
   // Backend capabilities + extensible InterviewerPersonality catalog
   const [voiceStatus, setVoiceStatus] = useState<VoiceStatus | null>(null);
@@ -235,10 +238,16 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
     if (isAuthenticated) {
       onboardingService
         .getOnboarding()
-        .then((data) => {
+        .then(async (data) => {
           if (!active || !data.completed) return;
           if (!userPickedQuestionRef.current) {
-            setCurrentQuestionIndex(startingQuestionIndex(data.primaryTrack, questions));
+            const pick = await voiceInterviewService.recommend().catch(() => undefined);
+            if (!active) return;
+            const index = questions.findIndex(q => q.id === pick?.questionId);
+            if (!userPickedQuestionRef.current) {
+              setCurrentQuestionIndex(index >= 0 ? index : startingQuestionIndex(data.primaryTrack, questions));
+              setReason(index >= 0 ? pick?.reason ?? "" : "");
+            }
           }
           if (!data.preferredPersonalityId || userPickedPersonalityRef.current) return;
           onboardingPersonalityRef.current = data.preferredPersonalityId;
@@ -574,7 +583,7 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
     }
   }, [speechSupported, startAudioMeter, stopAudioMeter, voiceStatus?.realtimeEnabled]);
 
-  const activeSessionId = activeSession?.sessionId ?? null;
+  const activeSessionId = activeSession?.local ? null : activeSession?.sessionId ?? null;
 
   const submitCandidateTurn = useCallback(
     async (spokenText: string, fromMic = false) => {
@@ -809,6 +818,7 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
     setIsStartingSession(true);
     try {
       const started = await voiceInterviewService.startSession({
+        adaptive,
         questionId: currentQ.id,
         question: currentQ.question,
         category: currentQ.category,
@@ -831,6 +841,7 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
       const fallbackGreeting = buildLocalOpening(selectedPersonality, currentQ.category, currentQ.question);
       const localFallback: VoiceSessionState = {
         sessionId: crypto.randomUUID(),
+        local: true,
         personality: selectedPersonality,
         resolvedVoice: openAiVoiceOverride || selectedPersonality.voiceCharacteristics.preferredOpenAiVoice,
         openingGreeting: fallbackGreeting,
@@ -872,7 +883,18 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
     setShowReferenceAnswer(false);
   }, [isLiveCall, isRecording, stopLiveCall, stopSpeechCapture]);
 
+  const nextRound = async () => {
+    const token = round.current;
+    const pick = isAuthenticated ? await voiceInterviewService.recommend().catch(() => undefined) : undefined;
+    if (round.current !== token) return;
+    const index = questions.findIndex(q => q.id === pick?.questionId && q.id !== currentQ.id);
+    await resetToPersonalityLobby();
+    setCurrentQuestionIndex(index >= 0 ? index : (currentQuestionIndex + 1) % questions.length);
+    setReason(index >= 0 ? pick?.reason ?? "" : "");
+  };
+
   const switchQuestion = (idx: number) => {
+    setReason("");
     userPickedQuestionRef.current = true;
     void resetToPersonalityLobby().then(() => {
       setCurrentQuestionIndex(idx);
@@ -908,7 +930,7 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
         return;
       }
       const result = await voiceInterviewService.evaluateInterview({
-        sessionId: activeSession?.sessionId ?? null,
+        sessionId: activeSessionId,
         questionId: currentQ.id,
         question: currentQ.question,
         category: currentQ.category,
@@ -953,7 +975,7 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
       return;
     }
     const intro = activePersonality.debriefIntroPrefix || "Session complete.";
-    const spoken = `${intro} You scored ${evaluation.overallScore} out of 100, with ${evaluation.accuracy} percent technical accuracy. ${evaluation.detailedSummary} ${evaluation.improvements[0] ?? ""}`;
+    const spoken = `${intro} ${evaluation.engine === "rubric-nlp" ? "Your keyword estimate is" : "You scored"} ${evaluation.overallScore} out of 100. ${evaluation.detailedSummary} ${evaluation.improvements[0] ?? ""}`;
     speakLine(spoken, activePersonality, () => setIsFeedbackSpeaking(false));
     setIsFeedbackSpeaking(true);
   };
@@ -1191,13 +1213,18 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
           <section className={css.lobby} aria-label="Interview setup">
             <div className={css.setup}>
               <h2>What do you want to <em>practice?</em></h2>
-              <p>Choose a question and an interviewer. You can try another round anytime.</p>
-              <label className={css.topic}>Question
+              <p>{reason || "Pick a topic and an interviewer for a short practice round."}</p>
+              <label className={css.topic}>Topic
                 <select value={currentQuestionIndex} disabled={isStartingSession}
                   onChange={e => switchQuestion(Number(e.target.value))}>
                   {questions.map((q, index) => <option key={q.id} value={index}>{index + 1}. {q.category}</option>)}
                 </select>
               </label>
+              <div className={css.formats} role="group" aria-label="Opening style">
+                {["Scenario", "Exact question"].map((name, index) =>
+                  <button key={name} type="button" disabled={isStartingSession}
+                    aria-pressed={adaptive === (index === 0)} onClick={() => setAdaptive(index === 0)}>{name}</button>)}
+              </div>
               <PersonalitySelector disabled={isStartingSession} personalities={personalities} selectedId={selectedPersonality.id}
                 onSelect={p => {
                   stopBrowserSpeech();
@@ -1217,13 +1244,14 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
                 <div><small>AI interviewer</small><strong>{selectedPersonality.name}</strong></div>
               </div>
               <div aria-live="polite" className={css.prompt}>
-                <small>Opening question · {currentQuestionIndex + 1} of {questions.length}</small>
+                <small>{adaptive ? "Practice focus" : "Opening question"} · {currentQuestionIndex + 1} of {questions.length}</small>
                 <p>{currentQ.question}</p>
               </div>
+              {adaptive && <p className={css.notice}>Your interviewer may open with a practical version of this question and follow up on your decisions.</p>}
               <p className={css.notice}>{engineMode === "realtime"
                 ? "Live call uses your mic and sends audio to OpenAI. The live voice differs from the browser sample."
                 : handsFreeEndOfTurn ? "Hands-free is on. Pause to send. The mic reopens after each follow-up." : "Type or speak. Tap the mic to start, then tap again to send."}</p>
-              <p className={css.disclosure}>Grading may save your transcript and feedback to your account.</p>
+              <p className={css.disclosure}>AI features may send your words to OpenAI or Gemini. Grading may save your transcript and feedback to your account. Leave out private details.</p>
               <button className={css.start} type="button" disabled={isStartingSession || loadingSetup}
                 onClick={() => void handleStartSession()}>
                 <Play size={18} fill="currentColor" />
@@ -1267,9 +1295,9 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
                 </div>
 
                 <h2 className="text-base sm:text-lg font-bold text-foreground leading-snug">
-                  &ldquo;{conversation.length > 1 ? latestPrompt : currentQ.question}&rdquo;
+                  &ldquo;{conversation.length > 1 ? latestPrompt : activeSession.openingQuestion ?? currentQ.question}&rdquo;
                 </h2>
-
+                <div className={css.progress}>{activeSession.level ?? "Core"} · {conversation.filter(t => t.role === "candidate").length} {conversation.filter(t => t.role === "candidate").length === 1 ? "answer" : "answers"} so far</div>
 
               </div>
 
@@ -1300,16 +1328,16 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
                   ))}
                 </div>
 
-                <VoiceOrb
+                {evaluation ? <button className={css.complete} type="button" onClick={() => void nextRound()}>Next round →</button> : <VoiceOrb
                   phase={orbPhase}
                   audioLevel={audioLevel}
                   disabled={isThinking || isAnalyzing || isLiveConnecting || finalizing}
                   live={isLiveCall} muted={isMicMuted}
                   onClick={isLiveCall ? toggleLiveMicMute : toggleRecording}
-                />
+                />}
 
                 <p role="status" className="mt-1 text-sm font-medium text-muted-foreground text-center">
-                  {finalizing ? "Finishing transcription…" : isLiveConnecting
+                  {evaluation ? "Round complete · Review your feedback" : finalizing ? "Finishing transcription…" : isLiveConnecting
                     ? `Connecting ${activePersonality.name} voice...`
                     : isLiveCall
                     ? `${isMicMuted ? "Muted · tap to unmute" : waitingForText ? "Listening…" : isAiSpeaking ? "Interviewer speaking" : "Mic on · tap to mute"} · ${formatTime(recordingSeconds)}`
@@ -1387,12 +1415,7 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
                   </button>
                 </div>
 
-                {coachingHint && activeTab === "chat" && (
-                  <span className="hidden xl:inline-flex items-center gap-1 text-[11px] font-medium text-primary truncate max-w-xs">
-                    <Sparkles className="w-3 h-3 shrink-0" />
-                    <span className="truncate">{coachingHint}</span>
-                  </span>
-                )}
+
               </div>
 
               {activeTab === "chat" ? (
@@ -1459,11 +1482,14 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
                     )}
                   </div>
 
+                  {!evaluation && (activeSession.hint || coachingHint) && <details key={conversation.length} className={css.hint}>
+                    <summary>Need a hint?</summary>{activeSession.hint || coachingHint}
+                  </details>}
                   <div className="shrink-0 border-t border-border bg-muted/20 px-4 py-3 space-y-2">
                     <div className="flex items-end gap-2">
                       <textarea
                         aria-label="Your answer"
-                        disabled={isRecording || isLiveCall || isLiveConnecting || finalizing || isAnalyzing}
+                        disabled={!!evaluation || isRecording || isLiveCall || isLiveConnecting || finalizing || isAnalyzing}
                         value={draftTranscript}
                         onChange={(e) => {
                           mixedInput.current = true;
@@ -1484,7 +1510,7 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
                       <Button
                         type="button"
                         size="icon"
-                        disabled={!draftTranscript.trim() || isThinking || isRecording || isLiveCall || isLiveConnecting || isAnalyzing || finalizing}
+                        disabled={!!evaluation || !draftTranscript.trim() || isThinking || isRecording || isLiveCall || isLiveConnecting || isAnalyzing || finalizing}
                         onClick={() => void submitCandidateTurn(draftTranscript)}
                         className="h-10 w-10 shrink-0 rounded-xl"
                         title="Send turn to Myth AI"
@@ -1554,12 +1580,16 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
                       </div>
 
                       <p className="text-sm text-muted-foreground leading-relaxed">{evaluation.detailedSummary}</p>
-                      <p className="text-xs text-muted-foreground">Based on your transcript · Accuracy 50%, depth 30%, clarity 20%. Voice and accent are not scored.</p>
+                      <p className="text-xs text-muted-foreground">{evaluation.application == null ? "Transcript estimate." : "Accuracy 40% · Depth 25% · Application 20% · Reasoning 10% · Clarity 5%."} Voice and accent are not scored.</p>
 
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                         {[
                           { label: "Accuracy", val: evaluation.accuracy, bar: "bg-primary" },
                           { label: "Depth", val: evaluation.depth, bar: "bg-violet-500" },
+                          ...(evaluation.application == null ? [] : [
+                            { label: "Application", val: evaluation.application, bar: "bg-primary" },
+                            { label: "Reasoning", val: evaluation.reasoning, bar: "bg-primary" },
+                          ]),
                           { label: "Clarity", val: evaluation.clarity, bar: "bg-emerald-500" },
 
                         ].map((m) => (
@@ -1615,6 +1645,7 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
                         <h4>Try this next</h4>
                         <p>{evaluation.improvements[0]}</p>
                       </section>}
+                      <RoundReview result={evaluation} sessionId={activeSession.sessionId} next={() => void nextRound()} />
                       {evaluation.refinedSampleAnswer && (
                         <div className="pt-2 border-t border-border">
                           <button
@@ -1643,7 +1674,7 @@ export function VoiceInterviewPrep({ questions }: { questions: VoicePrompt[] }) 
                   )}
 
                   <div className="pt-3 border-t border-border">
-                    <SavedAnswers
+                    <SavedAnswers saved={evaluation?.saved} key={String(evaluation?.saved)}
                       questionId={currentQ.id}
                       answer={combinedCandidateTranscript}
                       sessionId={activeSession.sessionId}

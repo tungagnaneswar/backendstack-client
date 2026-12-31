@@ -6,7 +6,6 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/shared/ui/motion-wrapper";
-import { CTASection } from "@/features/home/components/cta";
 import {
   Shield,
   Lock,
@@ -207,8 +206,6 @@ export default function SecurityPage() {
           </div>
         </div>
       </SectionWrapper>
-      
-      <CTASection />
     </>
   );
 }

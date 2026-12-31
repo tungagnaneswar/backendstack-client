@@ -29,7 +29,7 @@ export function CodeEditor({ initial, isSql, onChange }: Props) {
       parent: container.current!,
       doc: initial,
       extensions: [
-        basicSetup, oneDark, editorTheme,
+        basicSetup, oneDark, editorTheme, EditorView.lineWrapping,
         isSql ? sql({ dialect: PostgreSQL }) : java(),
         EditorView.contentAttributes.of({ "aria-label": isSql ? "SQL query" : "Java code", spellcheck: "false" }),
         EditorView.updateListener.of(update => {

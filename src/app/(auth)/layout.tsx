@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Footer } from "@/shared/components/layout/footer";
 import { Wordmark } from "@/shared/components/layout/wordmark";
 import brand from "@/shared/components/layout/brand.module.css";
 import styles from "@/features/auth/auth.module.css";
@@ -31,12 +32,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             <Suspense fallback={<p role="status">Loading your form…</p>}>{children}</Suspense>
           </div>
         </main>
-        <footer>
-          <Link href="/">Back to home</Link>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
-        </footer>
       </div>
+      <Footer />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { accountRequest, useLearning } from "@/shared/context/LearningContext";
 
 type Props = {
+  saved?: boolean;
   questionId: string;
   answer: string;
   sessionId?: string | null;
@@ -28,6 +29,7 @@ export function SavedAnswers(props: Props) {
 
 function Answers({
   account,
+  saved,
   questionId,
   answer,
   sessionId,
@@ -76,7 +78,7 @@ function Answers({
 
   return (
     <div className="space-y-2 text-sm">
-      <button
+      {saved ? <p>Round saved to your account.</p> : <><button
         onClick={save}
         disabled={busy || !answer.trim() || answer.length > 12000}
         className="rounded-lg border px-3 py-2 font-semibold disabled:opacity-50"
@@ -86,6 +88,7 @@ function Answers({
       <p className="text-xs text-muted-foreground">
         Save this answer for review. Grading may already have stored the transcript and feedback in your interview history.
       </p>
+      </>}
       <p role="status">{message}</p>
       {!!history.length && (
         <details>

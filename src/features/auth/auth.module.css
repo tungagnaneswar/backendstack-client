@@ -2,14 +2,14 @@
   --danger: #a02b19;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   max-width: 82rem;
   margin: auto;
   padding-inline: var(--gutter);
 }
 
 :global(.dark) .shell { --danger: #ffb9a8; }
-.shell header, .shell footer {
+.shell header {
   display: flex;
   align-items: center;
   gap: 1.6rem;
@@ -26,8 +26,6 @@
 }
 .shell header button:hover { background: var(--muted); }
 .shell header a, .shell header a > span { display: flex; }
-.shell footer { color: var(--muted-foreground); border-top: 1px solid var(--border); font-size: 0.88rem; }
-.shell footer a:first-child { margin-right: auto; }
 .shell main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -80,7 +78,7 @@
   color: var(--primary);
   font-weight: 670;
 }
-.panel a:hover, .switch button:hover, .shell footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.panel a:hover, .switch button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .panel form { margin-top: 2rem; display: grid; gap: 1.25rem; }
 .field > div { display: flex; align-items: center; justify-content: space-between; position: relative; }
 .field label { font-size: 0.94rem; font-weight: 650; }
@@ -135,7 +133,7 @@
   .art { display: none; }
   .shell main { grid-template-columns: minmax(0, 1fr); }
   .shell { max-width: 36rem; }
-  .shell header, .shell footer { padding-block: 0.9rem; gap: 1rem; }
+  .shell header { padding-block: 0.9rem; gap: 1rem; }
   .panel h1 { font-size: clamp(2.1rem, 9vw, 2.8rem); }
 }
 @media (prefers-reduced-motion: no-preference) {

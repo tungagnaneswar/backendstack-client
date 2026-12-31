@@ -1,0 +1,72 @@
+.page {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(6.5rem, 9vw, 8.5rem) var(--gutter) 5rem;
+}
+.page header { max-width: 45rem; margin-bottom: 2rem; }
+.page h1 { font-size: clamp(2.6rem, 5.8vw, 4.7rem); font-weight: 760; letter-spacing: -.06em; line-height: 1.06; text-wrap: balance; }
+.page em { color: var(--primary); font-family: "Fraunces Variable", Georgia, serif; font-weight: 590; }
+.page h2, .page legend { font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 710; letter-spacing: -.04em; line-height: 1.2; text-wrap: balance; }
+.page p { color: var(--muted-foreground); margin-top: .85rem; line-height: 1.65; text-wrap: pretty; }
+.page header p { font-size: 1.12rem; }
+.progress, .tabs, .fields, .actions, .action, .next, .step a, .tabs button {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.progress, .tabs, .fields, .actions { flex-wrap: wrap; }
+.progress { font-weight: 600; font-size: .9rem; margin-block: 2rem 1rem; }
+.progress progress { width: 9rem; height: .65rem; appearance: none; border: 0; border-radius: 1rem; overflow: hidden; background: var(--border); }
+.progress progress::-webkit-progress-bar { background: var(--border); }
+.progress progress::-webkit-progress-value { background: var(--primary); }
+.progress progress::-moz-progress-bar { background: var(--primary); }
+.tabs { gap: .45rem; }
+.tabs button, .fields select {
+  border-radius: .65rem;
+  padding: .65rem .95rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  font-size: .95rem;
+  font-weight: 620;
+}
+.tabs button:hover, .option:hover { border-color: var(--primary); }
+.tabs button[aria-pressed="true"], .action { background: var(--primary); color: var(--primary-foreground); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.8rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--border);
+  padding-top: 2rem;
+  margin-top: 1.5rem;
+}
+.grid > * { min-width: 0; }
+.trace { border-radius: 1rem; background: #10382f; color: #faffef; padding: clamp(1rem, 2.5vw, 1.65rem); }
+p + .trace { margin-top: 1.5rem; }
+.trace strong { color: #ffcf78; font-size: .85rem; }
+.trace pre { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 1rem; font-size: clamp(.78rem, 1.1vw, .94rem); line-height: 1.7; }
+.option, .step label { display: flex; gap: .85rem; align-items: baseline; cursor: pointer; }
+.option { margin-top: .8rem; padding: .9rem 1rem; border: 1px solid var(--border); border-radius: .8rem; background: var(--card); line-height: 1.5; }
+.option:has(:checked) { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 7%, var(--card)); }
+.page input { accent-color: var(--primary); flex: none; width: 1rem; height: 1rem; }
+.fields { margin-top: 1.4rem; }
+.fields label { display: grid; gap: .4rem; font-size: .9rem; font-weight: 650; flex: 1; }
+.action, .next, .step a, .result a { width: fit-content; font-weight: 680; margin-top: 1.1rem; }
+.action { min-height: 3rem; border-radius: .65rem; padding: .7rem 1.25rem; box-shadow: 0 3px var(--ink); }
+.action:disabled { opacity: .55; cursor: default; }
+.next, .step a, .result a { color: var(--primary); }
+.actions { gap: 1.4rem; }
+.next:hover, .step a:hover, .result a { text-decoration: underline; text-underline-offset: 4px; }
+.result { margin-top: 1.6rem; background: var(--muted); border-radius: .8rem; padding: 1.2rem; }
+.result[data-pass="true"] strong { color: var(--primary); }
+.result p { margin-block: .5rem; }
+.workbook { margin: 4rem auto 0; max-width: 48rem; }
+.step { border-top: 1px solid var(--border); padding-block: 1.45rem; }
+.step label { font-weight: 690; font-size: 1.2rem; letter-spacing: -.025em; }
+.step p, .step a { margin: .55rem 0 0 1.85rem; }
+.page :is(a, button, input, select):focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+@media (width < 52rem) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .tabs button { font-size: .86rem; padding: .6rem .7rem; }
+  .tabs { gap: .4rem; }
+}

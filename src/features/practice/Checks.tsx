@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { useSolved } from "./progress";
 import { Download } from "lucide-react";
 import { javaFile } from "./runner/java";
 import type { JavaExercise } from "./exercises/java";
@@ -22,7 +24,11 @@ export function DownloadJava({ code, exercise }: { code: string; exercise: JavaE
   );
 }
 
-export function ReviewChecks({ exercise }: { exercise: ReviewExercise }) {
+export function ReviewChecks({ exercise, id }: { exercise: ReviewExercise; id: string }) {
+  const [solved, toggle] = useSolved();
+  const reviewed = solved.includes(id);
+  const [checks, setChecks] = useState<string[]>([]);
+  const complete = exercise.criteria.every(item => checks.includes(item));
   return (
     <fieldset>
       <legend className="font-semibold">Review your solution</legend>
@@ -31,9 +37,17 @@ export function ReviewChecks({ exercise }: { exercise: ReviewExercise }) {
       </p>
       {exercise.criteria.map(criterion => (
         <label key={criterion} className="flex cursor-pointer items-start gap-3 py-2 text-sm leading-5">
-          <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-primary" /> {criterion}
+          <input type="checkbox" checked={checks.includes(criterion)}
+            onChange={event => setChecks(event.target.checked
+              ? [...checks, criterion] : checks.filter(item => item !== criterion))}
+            className="mt-0.5 size-4 shrink-0 accent-primary" /> {criterion}
         </label>
       ))}
+      <button type="button" aria-pressed={reviewed} disabled={!reviewed && !complete}
+        onClick={() => toggle(id)}
+        className="mt-3 rounded-lg border px-4 py-2 text-sm font-semibold enabled:hover:bg-muted disabled:opacity-60">
+        {reviewed ? "Undo self-review" : "Mark self-reviewed"}
+      </button>
     </fieldset>
   );
 }

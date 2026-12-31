@@ -24,7 +24,7 @@
   gap: 12px;
 }
 .header[data-home="true"] .bar { height: 4.5rem; border-radius: 21px; }
-.identity { gap: 6px; }
+.identity { gap: 6px; flex: none; }
 .links { gap: clamp(1px, .45vw, 8px); }
 .navItem, .actions, .drawerActions {
   font-size: 15px;
@@ -162,13 +162,13 @@
 }
 .drawerActions a { flex: 1; }
 
-@media (width < 72rem) {
+@media (width < 76rem) {
   .bar { padding-inline: 14px; }
   .navItem { padding-inline: 7px; }
   .actions { gap: 4px; }
   .actions a { padding-inline: 10px; }
 }
-@media (width < 64rem) {
+@media (width < 72rem) {
   .links { display: none; }
   .header .bar { height: 3.5rem; padding-inline: 8px 16px; }
   .header[data-home="true"] { padding: 8px 8px 0; }

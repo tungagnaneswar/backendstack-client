@@ -1,4 +1,5 @@
 import { CatalogNavbar } from "@/shared/components/layout/catalog-navbar";
+import { Footer } from "@/shared/components/layout/footer";
 
 export default function PublicLayout({
   children,
@@ -7,7 +8,10 @@ export default function PublicLayout({
 }) {
   return (
     <CatalogNavbar>
-      <main>{children}</main>
+      <div className="flex min-h-screen flex-col">
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </div>
     </CatalogNavbar>
   );
 }

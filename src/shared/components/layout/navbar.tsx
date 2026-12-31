@@ -70,6 +70,7 @@ function DesktopLinks({ tracks }: { tracks: PracticeTrack[] }) {
       </NavigationMenu>
       <Link className={styles.navItem} href={destinations.articles.href}>Articles</Link>
       <Link className={styles.navItem} href={destinations.resources.href}>Resources</Link>
+      <Link className={styles.navItem} href={destinations.pricing.href}>Pricing</Link>
     </div>
   );
 }
@@ -80,7 +81,7 @@ export function Navbar({ tracks = [] }: { tracks?: PracticeTrack[] }) {
     <header data-slot="navbar-header" className={styles.header} data-home={path === "/"}>
       <nav aria-label="Main" className={brand.navigation + " " + styles.bar}>
         <div className={styles.identity}>
-          <NavigationDrawer key={path} tracks={tracks} className="lg:hidden" />
+          <NavigationDrawer key={path} tracks={tracks} className="min-[72rem]:hidden" />
           <Link href="/" aria-label="BackendStack home" aria-current={path === "/" ? "page" : undefined} className="flex items-center">
             <Wordmark />
           </Link>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, LoaderCircle, Play, Send, Square, X } from "lucide-react";
 import { DownloadJava } from "./Checks";
 import { useLearning } from "@/shared/context/LearningContext";
+import { usePracticeHistory } from "@/shared/hooks/usePracticeHistory";
 import { useSolved } from "./progress";
 import { execute } from "./runner/execute";
 import { passed, preview, testsFor, type CaseResult, type Mode, type Report, type Runnable } from "./runner/results";
@@ -11,6 +12,7 @@ type Props = { revision: number; id: string; code: string; exercise: Runnable };
 
 export function TestRunner({ id, code, exercise, revision }: Props) {
   const { store } = useLearning();
+  const submissions = usePracticeHistory("submissions");
   const [, setSolved] = useSolved();
   const controller = useRef<AbortController | null>(null);
   const [busy, setBusy] = useState<Mode>();
@@ -42,12 +44,15 @@ export function TestRunner({ id, code, exercise, revision }: Props) {
       if (request.signal.aborted) return;
       setAttempt({ mode, report, code });
       record(report, report.error ? "error" : undefined);
-      if (!store.account && mode === "submit" && passed(report)) setSolved(id, true);
+      if (mode === "submit") {
+        submissions.record(id, passed(report) ? "passed" : "retry");
+        if (!store.account && passed(report)) setSolved(id, true);
+      }
     } catch (error) {
       const message = error instanceof Error ? error.message : "Could not finish this attempt.";
       const report = { cases: [], error: message };
       record(report, request.signal.aborted ? "stopped" : message.startsWith("Time limit") ? "timeout" : "error");
-      setAttempt({ mode, code, report });
+      if (!request.signal.aborted) setAttempt({ mode, code, report });
     } finally {
       controller.current = null;
       setBusy(undefined);
@@ -96,11 +101,18 @@ export function TestRunner({ id, code, exercise, revision }: Props) {
           </p>
         ) : (
           <p className="leading-6 text-muted-foreground">
-            {attempt && "Draft changed. "}Run checks two examples. Submit checks all {total} cases and marks a passing solution solved.
+            {attempt && "Draft changed. "}Run checks two examples. Submit checks all {total} cases and records your result.
           </p>
         )}
       </div>
 
+      {current?.mode === "submit" && report && !report.error && (
+        <p className="text-sm leading-6 text-muted-foreground">
+          {passed(report)
+            ? "Explain your solution aloud. Which edge case would break a simpler approach?"
+            : "Compare the first failing case with your output, then submit again. Find this problem under Retry on this browser."}
+        </p>
+      )}
       {report?.console && <details>
         <summary className="cursor-pointer text-sm font-semibold">Console output</summary>
         <pre className="max-h-32 overflow-auto p-2 text-xs">{report.console}</pre>

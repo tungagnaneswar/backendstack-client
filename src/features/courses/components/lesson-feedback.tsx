@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { accountRequest, useLearning } from "@/shared/context/LearningContext";
 
-export function LessonFeedback({ course, lesson }: { course: string; lesson: string }) {
+export function LessonFeedback({ course, lesson, title }: { course: string; lesson: string; title: string }) {
   const { store } = useLearning();
   const account = store.account;
 
@@ -30,11 +30,11 @@ export function LessonFeedback({ course, lesson }: { course: string; lesson: str
 
   return (
     <div className="my-7 rounded-xl border bg-card p-4 text-sm text-muted-foreground">
-      Spot something unclear in <span className="font-medium text-foreground">{course}/{lesson}</span>?{" "}
-      <Link href="/contact" className="font-semibold text-primary underline">
+      Something unclear?{" "}
+      <Link href={{ pathname: "/contact", query: { lesson: title }, hash: "enquiry" }} className="font-semibold text-primary underline">
         Contact us
       </Link>{" "}
-      with the lesson title and section.
+      with the section and what you expected.
     </div>
   );
 }

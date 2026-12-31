@@ -1,7 +1,6 @@
 import { siteUrl } from "@/shared/constants/site";
 import { Metadata } from "next";
 import { SectionWrapper, FadeIn } from "@/shared/ui/motion-wrapper";
-import { CTASection } from "@/features/home/components/cta";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
@@ -113,8 +112,6 @@ export default function CookiePolicyPage() {
           </div>
         </div>
       </SectionWrapper>
-      
-      <CTASection />
     </>
   );
 }
