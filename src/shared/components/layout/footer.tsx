@@ -9,7 +9,7 @@ const groups = [
   {
     title: "Learn",
     Icon: BookOpen,
-    links: [destinations.courses, destinations.project, destinations.articles, destinations.resources],
+    links: [destinations.roadmap, destinations.courses, destinations.project, destinations.articles, destinations.resources],
   },
   {
     title: "Practice",

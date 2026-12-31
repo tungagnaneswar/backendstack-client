@@ -114,6 +114,7 @@ export function SideLinks({ tracks, compact = false, close }: NavProps) {
           </div>
         )}
         {group("Learn", <>
+          {item(destinations.roadmap)}
           {item(destinations.courses)}
           {item(destinations.practice, practice)}
           {user && item(destinations.quizzes)}

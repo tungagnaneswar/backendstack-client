@@ -46,7 +46,28 @@ function generateTargets(shape: OrbShape, particles: Particle[]) {
     const v = seededRand(i, 2);
     const w = seededRand(i, 3);
 
-    if (shape === "nebula") {
+    if (shape === "stack" || shape === "database") {
+      // Three tiers of the BackendStack mark, or circular database platters.
+      const layer = i % 3;
+      const side = Math.floor(i / 3) % 4;
+      const lid = w < .24;
+      const edge = w > .58;
+      const light = !lid && !edge && side === 0 && u > .68 && u < .88;
+      const radius = shape === "stack" ? .78 : .87;
+      const along = (u * 2 - 1) * radius;
+      const theta = 2 * Math.PI * u;
+      const distance = lid ? Math.sqrt(v) : 1;
+      p.tx = shape === "database" ? distance * radius * Math.cos(theta)
+        : lid ? along : [along, radius, -along, -radius][side];
+      p.tz = shape === "database" ? distance * radius * Math.sin(theta)
+        : lid ? (v * 2 - 1) * radius : [radius, -along, -radius, along][side];
+      p.ty = (layer - 1) * .54 + (lid ? -.115 : edge ? (v > .5 ? .115 : -.115) : (v - .5) * .23);
+      const gold = light || (layer === 0 && edge && v <= .5);
+      p.tr = gold ? 255 : edge ? 172 : 74;
+      p.tg = gold ? 205 : edge ? 255 : 215;
+      p.tb = gold ? 100 : edge ? 215 : 171;
+      p.tsize = edge ? 1.55 : light ? 2.5 : 1.1;
+    } else if (shape === "nebula") {
       // Screenshot #2: dense glowing core surrounded by soft swirling 3D spherical energy cloud
       const radius = 0.25 + Math.pow(u, 0.55) * 1.12;
       const theta = v * Math.PI * 2;
@@ -399,11 +420,17 @@ export function OrbParticleCanvas({
   shape,
   compact = false,
   appearance = "cosmic",
+  paused = false,
+  label = "Interactive 3D model",
 }: {
   shape: OrbShape;
   compact?: boolean;
   appearance?: "cosmic" | "adaptive";
+  paused?: boolean;
+  label?: string;
 }) {
+  const pausedRef = useRef(paused);
+  useEffect(() => { pausedRef.current = paused; }, [paused]);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const shapeRef = useRef<OrbShape>(shape);
   const appearanceRef = useRef(appearance);
@@ -449,8 +476,14 @@ export function OrbParticleCanvas({
     let rafId = 0;
     let width = 480;
     let height = 480;
-    let rotY = 0.25;
-    let rotX = 0.18;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const stack = shapeRef.current === "stack" || shapeRef.current === "database";
+    const tilt = stack ? .43 : .18;
+    let rotY = stack ? .68 : .18;
+    let rotX = tilt;
+    let visible = false;
+    let dirty = true;
+    let clock = 0;
     let velY = 0;
     let isDragging = false;
     let lastDragX = 0;
@@ -467,6 +500,7 @@ export function OrbParticleCanvas({
     let pointerAlpha = 0;
 
     const resize = () => {
+      dirty = true;
       const parent = canvas.parentElement;
       if (!parent) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -493,6 +527,7 @@ export function OrbParticleCanvas({
       const rect = canvas.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
       const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+      dirty = true;
       hoverTargetY = nx * 0.08;
       hoverTargetX = ny * 0.06;
       pointerTargetX = e.clientX - rect.left;
@@ -515,6 +550,7 @@ export function OrbParticleCanvas({
       }
     };
     const onPointerLeave = () => {
+      dirty = true;
       hoverTargetX = 0;
       hoverTargetY = 0;
       pointerTargetAlpha = 0;
@@ -530,13 +566,21 @@ export function OrbParticleCanvas({
     const render = (now: number) => {
       const dt = Math.min(35, now - lastTime);
       lastTime = now;
-      const tSec = now / 1000;
+      const still = reduced.matches || pausedRef.current;
+      if (still && !dirty) {
+        rafId = requestAnimationFrame(render);
+        return;
+      }
+      dirty = false;
+      if (!still) clock += dt;
+      const tSec = clock / 1000;
 
       // Calm rotation when idle, smooth inertia glide after holding & dragging
-      if (!isDragging) {
-        rotY += dt * 0.00024 + velY;
+      if (!isDragging && !still) {
+        // Keep recognizable silhouettes facing the reader while idling.
+        rotY += dt * .00012 * Math.cos(tSec * .48) + velY;
         velY *= Math.exp(-dt * 0.0045);
-        const baseTiltX = 0.18 + 0.03 * Math.sin(tSec * 0.45);
+        const baseTiltX = tilt + 0.03 * Math.sin(tSec * 0.45);
         rotX += (baseTiltX - rotX) * (1 - Math.exp(-dt * 0.002));
       }
 
@@ -551,7 +595,7 @@ export function OrbParticleCanvas({
 
       const activeShape = shapeRef.current;
       const particles = particlesRef.current!;
-      const scale = Math.min(width, height) * (compact ? 0.33 : 0.34);
+      const scale = Math.min(width, height) * (stack ? .305 : compact ? .405 : .34);
       const cx = width / 2;
       const cy = height / 2;
 
@@ -591,7 +635,7 @@ export function OrbParticleCanvas({
       const cosX = Math.cos(rotX + hoverX);
       const sinX = Math.sin(rotX + hoverX);
 
-      const lerpRate = Math.min(1, dt * 0.0075);
+      const lerpRate = still || clock === dt ? 1 : Math.min(1, dt * 0.0075);
       const springRate = 1 - Math.exp(-dt * 0.009);
       const sigma = compact ? 30 : 38;
       const twoSigmaSq = 2 * sigma * sigma;
@@ -632,7 +676,8 @@ export function OrbParticleCanvas({
         const y2 = py * cosX - z1 * sinX;
         const z2 = py * sinX + z1 * cosX;
 
-        const perspective = 3.1 / (3.1 - z2);
+        const focal = stack ? 5.4 : 3.1;
+        const perspective = focal / (focal - z2);
         const baseX = cx + x1 * scale * perspective;
         const baseY = cy + y2 * scale * perspective;
 
@@ -657,7 +702,7 @@ export function OrbParticleCanvas({
         const sy = baseY + p.oy;
 
         const depthAlpha = Math.max(
-          isLightSurface ? 0.28 : 0.14,
+          stack ? 0.38 : isLightSurface ? 0.28 : 0.14,
           Math.min(1, (z2 + 1.25) / 2.2)
         );
         const dotR = Math.max(0.55, p.size * perspective * (compact ? 0.85 : 1));
@@ -665,6 +710,12 @@ export function OrbParticleCanvas({
         let pr = p.r;
         let pg = p.g;
         let pb = p.b;
+        if (appearanceRef.current === "cosmic" && pb > pr && pb > pg) {
+          // Mint and warm white replace the blue cast on the forest-green surface.
+          pr = Math.max(85, pr);
+          pg = Math.min(255, pg + 46);
+          pb = Math.min(217, pb);
+        }
         if (isLightSurface) {
           // Adapt pale cosmic tones to crisp high-contrast teal/indigo/amber/emerald on light backgrounds
           if (p.g > p.r + 35 && p.g > p.b + 20) {
@@ -697,9 +748,16 @@ export function OrbParticleCanvas({
       rafId = requestAnimationFrame(render);
     };
 
-    rafId = requestAnimationFrame(render);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (visible === entry.isIntersecting) return;
+      visible = entry.isIntersecting;
+      if (visible) rafId = requestAnimationFrame(render);
+      else cancelAnimationFrame(rafId);
+    });
+    observer.observe(canvas);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(rafId);
       ro.disconnect();
       canvas.removeEventListener("pointerdown", onPointerDown);
@@ -708,13 +766,13 @@ export function OrbParticleCanvas({
       canvas.removeEventListener("pointercancel", onPointerUp);
       canvas.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, [compact]);
+  }, [compact, shape]);
 
   return (
     <canvas
       ref={canvasRef}
-      className="w-full h-full touch-none cursor-grab active:cursor-grabbing"
-      aria-label="Interactive animated 3D AI learning orb"
+      className="w-full h-full touch-pan-y cursor-grab active:cursor-grabbing"
+      aria-label={label}
     />
   );
 }

@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import brand from "@/shared/components/layout/brand.module.css";
+import { LessonTutor, type TutorStart } from "./lesson-tutor";
 import { LessonHeader } from "./lesson-header";
 import type { ProblemSummary } from "@/features/practice/catalog";
 import { LessonPractice } from "./lesson-practice";
@@ -11,6 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clipboard,
+  MessagesSquare,
   Check,
   List,
   X,
@@ -387,10 +390,11 @@ type CourseRendererProps = {
 
 export function CourseRenderer({ lesson, problems, courseLessons, courseSlug, courseTitle, courseLevel }: CourseRendererProps) {
   const { completeLesson, isLessonCompleted } = useProgress();
+  const [tutor, setTutor] = useState<TutorStart | null>(null);
   const [openProblem, setOpenProblem] = useState<string>();
   const [showTocMobile, setShowTocMobile] = useState(false);
   const sectionIds = useMemo(() => lesson.sections.map(section => section.id), [lesson.sections]);
-  const { progress: readProgress, showScrollTop, scrollToTop, atEnd } = useReadingProgress();
+  const { progress: readProgress, showScrollTop, scrollToTop } = useReadingProgress();
   const { activeSection, visitedSections, completionPercent, scrollToSection: goTo } = useScrollSpy(sectionIds);
   const scrollToSection = useCallback((id: string) => {
     setShowTocMobile(false);
@@ -413,7 +417,7 @@ export function CourseRenderer({ lesson, problems, courseLessons, courseSlug, co
   // Keyboard navigation between sections
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || (e.target instanceof Element && e.target.closest("input, textarea, select, button, a, [contenteditable]"))) return;
+      if (tutor || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || (e.target instanceof Element && e.target.closest("input, textarea, select, button, a, [contenteditable]"))) return;
       const currentIdx = lesson.sections.findIndex(s => s.id === activeSection);
       if (e.key === "ArrowDown" && currentIdx < lesson.sections.length - 1) {
         e.preventDefault();
@@ -425,19 +429,19 @@ export function CourseRenderer({ lesson, problems, courseLessons, courseSlug, co
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeSection, lesson.sections, scrollToSection]);
+  }, [activeSection, lesson.sections, scrollToSection, tutor]);
 
   return (
-    <>
+    <div className={brand.brand}>
       {/* Reading progress bar */}
-      <div className="fixed top-16 lg:top-[72px] left-[var(--rail,0px)] right-0 z-40 h-[3px] bg-transparent">
+      <div className="fixed top-14 lg:top-16 left-[var(--rail,0px)] right-0 z-40 h-[3px] bg-transparent">
         <div
           className="h-full bg-primary"
           style={{ width: `${readProgress}%` }}
         />
       </div>
 
-      <div className="pt-16 lg:pt-[72px]">
+      <div className="pt-14 lg:pt-16">
         <LessonHeader
           lesson={lesson}
           courseTitle={courseTitle}
@@ -445,8 +449,22 @@ export function CourseRenderer({ lesson, problems, courseLessons, courseSlug, co
           courseLevel={courseLevel}
           lessons={lessonLinks}
           current={currentIndex}
+          openTutor={check => setTutor({ section: activeSection || sectionIds[0], check })}
         />
       </div>
+
+      {!openProblem && (
+        <div className="sticky top-14 z-30 flex items-center border-b bg-card px-4 lg:hidden">
+          <button className="flex h-12 min-w-0 flex-1 items-center gap-2 text-sm font-semibold text-primary"
+            onClick={() => setShowTocMobile(true)} aria-expanded={showTocMobile} aria-label="Table of contents">
+            <List className="size-5 shrink-0" />
+            <span className="truncate">{lesson.sections.find(s => s.id === activeSection)?.title ?? "On this page"}</span>
+          </button>
+          {showScrollTop && <button className="grid size-11 shrink-0 place-items-center" onClick={scrollToTop} aria-label="Back to top">
+            <ChevronUp className="size-5" />
+          </button>}
+        </div>
+      )}
 
       {/* Content Area */}
       <section className="pt-6 pb-12 lg:pt-8 lg:pb-16">
@@ -457,16 +475,6 @@ export function CourseRenderer({ lesson, problems, courseLessons, courseSlug, co
                 <StudyList current={currentIndex} items={lessonLinks} label="Course lessons" />
               </div>
             </aside>
-
-            {/* Mobile TOC toggle */}
-            <button
-              hidden={atEnd || !!openProblem}
-              onClick={() => setShowTocMobile(!showTocMobile)}
-              className="fixed bottom-20 right-4 z-40 lg:hidden w-12 h-12 rounded-full bg-neutral-900 text-white shadow-xl flex items-center justify-center hover:bg-neutral-800 transition-colors"
-              aria-expanded={showTocMobile} aria-label="Table of contents"
-            >
-              <List className="w-5 h-5" />
-            </button>
 
             {/* Mobile TOC overlay */}
             <AnimatePresence>
@@ -557,6 +565,10 @@ export function CourseRenderer({ lesson, problems, courseLessons, courseSlug, co
                           {section.title}
                         </h2>
                       </div>
+                      <button className="ml-auto inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border bg-card px-2.5 text-sm font-semibold text-primary hover:border-primary"
+                        aria-label={"Ask about " + section.title} onClick={() => setTutor({ section: section.id })}>
+                        <MessagesSquare size={17} aria-hidden /><span className="hidden sm:inline">Ask</span>
+                      </button>
                     </div>
 
                     <div className="lesson-content">
@@ -689,7 +701,7 @@ export function CourseRenderer({ lesson, problems, courseLessons, courseSlug, co
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={scrollToTop}
-            className="fixed bottom-6 right-4 lg:right-8 z-40 w-10 h-10 rounded-full bg-neutral-900/90 text-white shadow-lg flex items-center justify-center hover:bg-neutral-800 transition-all duration-300 backdrop-blur-sm hover:scale-110"
+            className="fixed bottom-6 right-8 z-40 hidden w-10 h-10 rounded-full bg-neutral-900/90 text-white shadow-lg lg:flex items-center justify-center hover:bg-neutral-800 transition-all duration-300 backdrop-blur-sm hover:scale-110"
             aria-label="Scroll to top"
           >
             <ChevronUp className="w-5 h-5" />
@@ -698,6 +710,8 @@ export function CourseRenderer({ lesson, problems, courseLessons, courseSlug, co
       </AnimatePresence>
 
 
-    </>
+      {tutor && <LessonTutor course={courseSlug} lesson={lesson} start={tutor}
+        close={() => setTutor(null)} jump={scrollToSection} />}
+    </div>
   );
 }

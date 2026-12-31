@@ -1,6 +1,6 @@
 import {
   BookOpen, Boxes, Bug, CodeXml, FolderGit2, Coffee, Compass, Database, GraduationCap,
-  Layers, LayoutDashboard, Leaf, ListChecks, Mic, Network, Newspaper,
+  Route, Layers, LayoutDashboard, Leaf, ListChecks, Mic, Network, Newspaper,
   Tickets, UserRound, type LucideIcon,
 } from "lucide-react";
 import type { PracticeTrack } from "@/features/practice/catalog";
@@ -9,6 +9,7 @@ export type NavigationItem = { href: string; label: string; icon: LucideIcon };
 
 export const destinations = {
   dashboard: { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  roadmap: { href: "/roadmap", label: "Roadmap", icon: Route },
   courses: { href: "/courses", label: "Courses", icon: GraduationCap },
   project: { href: "/project", label: "Reservation API", icon: FolderGit2 },
   debugging: { href: "/debugging", label: "Debugging lab", icon: Bug },

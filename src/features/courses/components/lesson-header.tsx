@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, ChartNoAxesColumnIncreasing, ChevronLeft, ChevronRight, Clock } from "lucide-react";
+import { BookOpen, ChartNoAxesColumnIncreasing, ChevronLeft, ChevronRight, Clock, MessagesSquare, ScanEye } from "lucide-react";
 import type { Course } from "@/data/content/courses";
 import { StudyDrawer } from "@/shared/components/layout/study-navigation";
 
@@ -12,6 +12,7 @@ type LessonHeaderProps = {
   lesson: Course;
   lessons: LessonLink[];
   current: number;
+  openTutor: (check: boolean) => void;
 };
 
 function LessonStep({ direction, target }: {
@@ -40,10 +41,10 @@ function LessonStep({ direction, target }: {
   );
 }
 
-export function LessonHeader({ courseTitle, courseHref, courseLevel, lesson, lessons, current }: LessonHeaderProps) {
+export function LessonHeader({ courseTitle, courseHref, courseLevel, lesson, lessons, current, openTutor }: LessonHeaderProps) {
   const count = lesson.sections.length;
   return (
-    <header className="border-b border-border bg-card">
+    <header className="border-b border-border bg-primary/[.045]">
       <div className="container-page lesson-columns">
         <div className="col-span-full min-w-0 py-5 lg:py-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -72,7 +73,7 @@ export function LessonHeader({ courseTitle, courseHref, courseLevel, lesson, les
             </div>
           </div>
 
-          <h1 className="mt-4 text-[26px] font-bold leading-[1.18] tracking-tight text-balance [overflow-wrap:anywhere] sm:text-[32px] lg:text-[36px]">
+          <h1 className="mt-4 text-[26px] font-bold leading-[1.18] tracking-tight text-balance [overflow-wrap:anywhere] sm:text-[32px] lg:text-[42px] lg:tracking-[-.045em]">
             {lesson.title}
           </h1>
           <p className="mt-2 max-w-3xl text-base leading-6 text-muted-foreground">{lesson.description}</p>
@@ -90,6 +91,16 @@ export function LessonHeader({ courseTitle, courseHref, courseLevel, lesson, les
               </span>
             )}
           </div>
+          {count > 0 && (
+            <div className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
+              <button type="button" onClick={() => openTutor(false)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 text-primary-foreground hover:opacity-90">
+                <MessagesSquare size={18} aria-hidden /> Lesson tutor
+              </button>
+              <button type="button" onClick={() => openTutor(true)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-card px-4 hover:border-primary">
+                <ScanEye size={18} aria-hidden /> Quick check
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </header>

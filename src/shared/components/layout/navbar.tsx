@@ -36,11 +36,10 @@ function MenuPanel({ label, children, account = false }: {
   );
 }
 
-function NavigationMenu({ label, children, voice }: { label: string; children: ReactNode; voice?: boolean }) {
+function NavigationMenu({ label, children }: { label: string; children: ReactNode }) {
   return (
     <Popover.Root>
       <Popover.Trigger className={styles.navItem}>
-        {voice && <span className={styles.wave} aria-hidden><i /><i /><i /><i /><i /></span>}
         {label}<ChevronDown className={styles.chevron} size={15} aria-hidden />
       </Popover.Trigger>
       <MenuPanel label={label}>{children}</MenuPanel>
@@ -51,6 +50,7 @@ function NavigationMenu({ label, children, voice }: { label: string; children: R
 function DesktopLinks({ tracks }: { tracks: PracticeTrack[] }) {
   return (
     <div className={styles.links}>
+      <Link className={styles.navItem} href={destinations.roadmap.href}>Roadmap</Link>
       <Link className={styles.navItem} href={destinations.courses.href}>Courses</Link>
       {tracks.length ? (
         <NavigationMenu label="Practice">
@@ -65,12 +65,16 @@ function DesktopLinks({ tracks }: { tracks: PracticeTrack[] }) {
         </NavigationMenu>
       ) : <Link className={styles.navItem} href={destinations.practice.href}>Practice</Link>}
 
-      <NavigationMenu label="Interview prep" voice>
+      <NavigationMenu label="Interview prep">
         <InterviewLinks />
       </NavigationMenu>
-      <Link className={styles.navItem} href={destinations.articles.href}>Articles</Link>
-      <Link className={styles.navItem} href={destinations.resources.href}>Resources</Link>
-      <Link className={styles.navItem} href={destinations.pricing.href}>Pricing</Link>
+      <NavigationMenu label="Explore">
+        <div className={styles.explore}>
+          {[destinations.articles, destinations.resources, destinations.pricing].map(({ href, label, icon: Icon }) => (
+            <Link key={href} href={href}><Icon size={18} aria-hidden />{label}</Link>
+          ))}
+        </div>
+      </NavigationMenu>
     </div>
   );
 }

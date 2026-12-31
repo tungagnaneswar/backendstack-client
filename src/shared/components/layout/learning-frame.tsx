@@ -12,7 +12,7 @@ import brand from "./brand.module.css";
 import sidebar from "./sidebar.module.css";
 import { Wordmark } from "./wordmark";
 
-const layouts = ["courses", "practice", "articles", "blog", "resources",
+const layouts = ["courses", "roadmap", "practice", "articles", "blog", "resources",
   "dashboard", "interview-prep", "profile", "quizzes"];
 
 // Keep the reading/editor preference separate so expanding a course list
@@ -57,7 +57,7 @@ function Location({ path, tracks }: { path: string; tracks: PracticeTrack[] }) {
   return (
     <nav aria-label="Current section" className="flex items-center gap-2 text-sm font-medium">
       <Link href={section.href} className={child ? "text-muted-foreground hover:text-primary" : "font-semibold"}>
-        {section.label}
+        {section === destinations.interviews && !slug ? "Question bank" : section.label}
       </Link>
       {child && <><ChevronRight size={15} className="text-muted-foreground" /><span>{child}</span></>}
     </nav>

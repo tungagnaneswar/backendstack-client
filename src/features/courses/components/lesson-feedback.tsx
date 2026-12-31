@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import { rememberLesson } from "@/shared/hooks/useReadingBookmark";
 import { accountRequest, useLearning } from "@/shared/context/LearningContext";
 
 export function LessonFeedback({ course, lesson, title }: { course: string; lesson: string; title: string }) {
@@ -17,6 +18,7 @@ export function LessonFeedback({ course, lesson, title }: { course: string; less
       if (document.visibilityState !== "visible") return;
       timer = window.setTimeout(() => {
         document.removeEventListener("visibilitychange", schedule);
+        rememberLesson(account, course, lesson);
         void accountRequest(account, "/lessons/visit", "POST", { course, lesson }).catch(() => {});
       }, 5000);
     };

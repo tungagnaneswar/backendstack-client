@@ -1,5 +1,5 @@
 import { siteUrl } from "@/shared/constants/site";
-import { getCourse } from "@/shared/api/catalog";
+import { getCourse, getProblems } from "@/shared/api/catalog";
 import type { Metadata } from "next";
 import { CourseOverviewPage } from "@/features/courses/pages/CourseOverviewPage";
 
@@ -34,5 +34,7 @@ export async function generateMetadata({
 
 export default async function Page({ params }: Props) {
     const { slug } = await params;
-    return <CourseOverviewPage track={await getCourse(slug)} />;
+    const [track, problems] = await Promise.all([getCourse(slug), getProblems().catch(() => [])]);
+    const practice = problems.map(p => p.resource).filter(path => path.startsWith("/courses/" + slug + "/"));
+    return <CourseOverviewPage track={track} practice={practice} />;
 }

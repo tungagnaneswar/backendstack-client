@@ -25,7 +25,7 @@
 }
 .header[data-home="true"] .bar { height: 4.5rem; border-radius: 21px; }
 .identity { gap: 6px; flex: none; }
-.links { gap: clamp(1px, .45vw, 8px); }
+.links { gap: clamp(6px, .8vw, 12px); }
 .navItem, .actions, .drawerActions {
   font-size: 15px;
   font-weight: 620;
@@ -48,7 +48,7 @@
   color: var(--primary);
   background: color-mix(in srgb, var(--primary) 9%, transparent);
 }
-.chevron { transition: transform .18s; }
+.chevron { color: var(--muted-foreground); transition: transform .18s; }
 [aria-expanded="true"] > .chevron { transform: rotate(180deg); }
 .actions { gap: 8px; flex: none; }
 .actions a { padding-inline: 14px; }
@@ -115,7 +115,8 @@
   background-color: color-mix(in srgb, var(--primary) 8%, var(--card));
 }
 .practice a:first-child svg:last-child { margin-left: auto; }
-.practice svg { color: var(--primary); }
+.explore { width: 204px; }
+.practice svg, .explore svg { color: var(--primary); }
 .popup .interviews { width: 320px; }
 .interviews a { display: flex; align-items: center; gap: 14px; font-weight: 640; border-radius: 11px; font-size: 16px; line-height: 1.38; padding: 13px 12px; }
 .interviews small {
@@ -209,7 +210,7 @@
   border-color: transparent;
   box-shadow: none;
 }
-.bar .theme { border-radius: 50%; border: 1px solid var(--border); }
+.bar .theme { border-radius: 50%; }
 .bar .navItem { position: relative; border-radius: 24px; }
 .navItem::after {
   content: "";
@@ -225,23 +226,14 @@
   transition: transform .18s;
 }
 .navItem:is(:hover, :focus-visible, [aria-expanded="true"])::after { transform: scaleX(1); }
-.wave { display: flex; align-items: center; gap: 2px; margin-right: 3px; }
-.wave i { width: 2px; height: 6px; background: var(--gold); border-radius: 4px; }
-.wave i:nth-child(2) { height: 14px; }
-.wave i:nth-child(3) { height: 20px; }
-.wave i:nth-child(4) { height: 11px; }
 @media (prefers-reduced-motion: no-preference) {
-  .navItem:is(:hover, :focus-visible) .wave i { animation: speak .45s ease-in-out 3 alternate; }
-  .navItem .wave i:nth-child(even) { animation-delay: -.25s; }
   .bar .signup:hover { transform: translateY(-2px); }
 }
-@keyframes speak { to { transform: scaleY(.35); } }
-@media (prefers-reduced-motion: reduce) { .navItem::after, .wave i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .navItem::after { transition: none; } }
 :global(#site-sidebar) .interviews a:last-child:not([aria-current]), .drawer .interviews a:last-child { background: #ffffff10; }
 :global(#site-sidebar) .interviews a:last-child:not([aria-current]):hover, .drawer .interviews a:last-child:hover { background: #ffffff20; }
 @media (width < 40rem) {
   .bar .login { background: var(--gold); color: #10382f; border-radius: 40px; }
-  .bar .theme { border: 0; }
 }
 @media (width < 23rem) {
   .bar .actions .login { padding-inline: 7px; font-size: 14px; }

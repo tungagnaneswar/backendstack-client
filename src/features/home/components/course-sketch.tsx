@@ -1,4 +1,7 @@
-import { CodeXml } from "lucide-react";
+import {
+  ArrowLeftRight, Atom, Boxes, Braces, Cable, Cloud, CodeXml, Database, FileCheck2,
+  GitBranch, Layers, Leaf, Network, RadioTower, Search, ShieldCheck, Timer, Workflow, Zap,
+} from "lucide-react";
 
 function Mug() {
   return (
@@ -39,16 +42,52 @@ function Chip() {
   );
 }
 
+const symbols = {
+  concurrency: ArrowLeftRight, dsa: GitBranch, jdbc: Cable, hibernate: Database,
+  "spring-core": Leaf, "spring-security": ShieldCheck, rest: Braces, testing: FileCheck2,
+  microservices: Boxes, kafka: RadioTower, redis: Zap, lld: Workflow, "system-design": Network,
+  devops: Cloud, production: Search, react: Atom, jvm: Timer, "advanced-java": Layers,
+};
+
 const sketches: Record<string, React.ReactNode> = {
   java: <Mug />,
-  databases: <Books />,
-  "spring-boot": <Chip />,
+  "advanced-java": <Books />,
+  jvm: <Chip />,
+  databases: (
+    <g transform="rotate(-7 48 42)">
+      <ellipse cx="48" cy="72" rx="34" ry="5" fill="currentColor" />
+      {[50, 33, 16].map((y, index) => <g key={y} transform={"translate(0 " + y + ")"}>
+        <path d="M21 1v15c0 15 54 15 54 0V1Z" fill={["#519f8d","#72c6a9","#a2e4c3"][index]} />
+        <ellipse cx="48" cy="1" rx="27" ry="10" fill="#fff8da" />
+        <path d="M30 12v5m6-3v5" />
+        <circle cx="64" cy="15" r="3" fill="#ffbe44" />
+      </g>)}
+      <path d="M6 36h8m-4-4v8M84 12v10m-5-5h10" />
+    </g>
+  ),
+  "spring-boot": (
+    <g transform="rotate(8 48 42)">
+      <path d="M16 24 47 6l31 18v37L47 79 16 61Z" fill="#4f9870" />
+      <path d="M16 20 47 3l31 17v36L47 74 16 56Z" fill="#afe687" />
+      <path d="M54 22a18 18 0 1 1-14 0M47 16v21" strokeWidth="6" />
+      <path d="M4 31h6m-3-3v6M85 42v10m-5-5h10" />
+    </g>
+  ),
 };
 
 export function CourseSketch({ slug }: { slug: string }) {
+  const Icon = Object.hasOwn(symbols, slug) ? symbols[slug as keyof typeof symbols] : CodeXml;
   return (
     <svg viewBox="0 0 96 84" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      {sketches[slug] ?? <CodeXml x={20} y={14} size={56} />}
+      {Object.hasOwn(sketches, slug) ? sketches[slug] : (
+        <g transform="rotate(-6 48 42)">
+          <rect x="14" y="16" width="68" height="54" rx="8" fill="currentColor" />
+          <rect x="12" y="11" width="68" height="54" rx="8" fill="#fff7d9" />
+          <path d="M13 22h66M22 17h1m5 0h1m5 0h1M7 70v6m-3-3h6M84 6v10m-5-5h10" />
+          <Icon x={30} y={27} size={33} strokeWidth={1.9} />
+          <path d="M74 48q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13Z" fill="#ffbc4c" />
+        </g>
+      )}
     </svg>
   );
 }

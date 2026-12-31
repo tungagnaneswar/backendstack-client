@@ -4,6 +4,8 @@ export type OrbShape =
   | "nebula"
   | "wave"
   | "javaCup"
+  | "stack"
+  | "database"
   | "springHex"
   | "globe"
   | "orbit"
