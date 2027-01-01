@@ -1,8 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { LockKeyhole, Pencil } from "lucide-react";
 import { accountRequest } from "@/shared/context/LearningContext";
-import { AccountTable } from "@/shared/components/AccountTable";
+import { Button } from "@/shared/ui/button";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/shared/ui/sheet";
+import { Identity, UserDirectory } from "./UserDirectory";
+import { ReportState, SearchField, useReport } from "./reports";
+import css from "./admin.module.css";
 import { useAuth, type Permission } from "@/shared/context/AuthContext";
 
 import { collectionNames } from "./navigation";
@@ -30,66 +35,87 @@ export function AccountAccess() {
   if (!user) return null;
   if (user.role === "superadmin") return <Manager key={user.id} actor={String(user.id)} />;
   return user.permissions?.includes("users")
-    ? <AccountTable title="Latest 100 accounts" path="/admin/users" />
+    ? <UserDirectory />
     : <p>Account access requires permission.</p>;
 }
 
 function Manager({ actor }: { actor: string }) {
-  const [page, setPage] = useState<AccessPage>();
   const [cursors, setCursors] = useState<string[]>([]);
-  const [revision, setRevision] = useState(0);
-  const [failed, setFailed] = useState(false);
+  const [editing, setEditing] = useState<Account>();
+  const [query, setQuery] = useState("");
+  const [role, setRole] = useState("");
   const [notice, setNotice] = useState("");
   const before = cursors.at(-1);
-  useEffect(() => {
-    let active = true;
-    accountRequest<AccessPage>(actor, "/admin/access" + (before ? "?before=" + before : ""))
-      .then(data => { if (active) setPage(data); })
-      .catch(() => { if (active) setFailed(true); });
-    return () => { active = false; };
-  }, [actor, before, revision]);
+  const report = useReport<AccessPage>("/admin/access" + (before ? "?before=" + before : ""));
+  const page = report.data;
+  const matches = page?.accounts.filter(account => (!role || account.role === role) &&
+    [account.name, account.email, account.id].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
 
   function reload(message = "") {
-    setPage(undefined);
-    setFailed(false);
+    setEditing(undefined);
     setNotice(message);
-    setRevision(version => version + 1);
+    report.retry();
   }
 
   return <>
-    <section className="rounded-2xl border bg-card">
-      <header className="border-b p-6">
-        <h1 className="text-2xl font-bold">Account access</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Manage learners and admins. Saving a change signs the affected account out on every device.</p>
-        {notice && <p role="status" className="mt-3 text-sm font-medium">{notice}</p>}
-      </header>
-      {failed ? <p role="alert" className="p-6">Could not load accounts. <button className="underline" onClick={() => reload()}>Retry</button></p>
-        : !page ? <p className="p-6" role="status">Loading accounts…</p>
-        : <>
-          {page.accounts.map(account => <AccessRow key={account.id} actor={actor}
-            account={account} options={page.permissions} reload={reload} />)}
-          <footer className="flex items-center justify-between border-t px-6 py-4 text-sm">
-            <button className="font-medium disabled:opacity-40" disabled={!before}
-              onClick={() => { setCursors(cursors.slice(0,-1)); reload(); }}>Previous</button>
-            <span>Page {cursors.length + 1}</span>
-            <button className="font-medium disabled:opacity-40" disabled={!page.more}
-              onClick={() => { setCursors([...cursors, page.accounts[page.accounts.length - 1].id]); reload(); }}>Next</button>
-          </footer>
-        </>}
+    <div className={css.heading}><h1>Users &amp; permissions</h1></div>
+    {notice && <p role="status" className="rounded-lg bg-accent p-3 text-sm break-all text-accent-foreground">{notice}</p>}
+    <section className={css.panel}>
+      <div className={css.toolbar}>
+        <SearchField value={query} onChange={setQuery} label="Search accounts on this page" />
+        <select className={css.select} value={role} aria-label="Filter by role on this page" onChange={event => setRole(event.target.value)}>
+          <option value="">All roles</option><option value="user">User</option>
+          <option value="admin">Admin</option><option value="superadmin">Superadmin</option>
+        </select>
+      </div>
+      <ReportState report={report} label="accounts" />
+      {page && matches && <>
+        {!matches.length ? <p className="p-5 text-sm text-muted-foreground">No matching accounts on this page.</p> :
+          <table className={css.table}>
+            <thead><tr><th>Account</th><th className="hidden sm:table-cell">Role</th><th className="hidden md:table-cell">Permissions</th>
+              <th className="hidden sm:table-cell">Sign-in</th><th className="text-right">Access</th></tr></thead>
+            <tbody>{matches.map(account => {
+              const protectedAccount = account.role === "superadmin" || account.id === actor;
+              return <tr key={account.id}>
+                <td><Identity name={account.name} email={account.email} />
+                  <p className="mt-1 text-xs capitalize sm:hidden">{account.role} · {account.suspended ? "Suspended" : "Active"}</p></td>
+                <td className="hidden capitalize sm:table-cell">{account.role}</td>
+                <td className="hidden text-muted-foreground md:table-cell">
+                  {protectedAccount ? "Full access" : account.role === "user" ? "—" : account.permissions.length + " assigned"}
+                </td>
+                <td className="hidden sm:table-cell"><span className={account.suspended ? "text-red-700 dark:text-red-300" : "text-primary"}>
+                  {account.suspended ? "Suspended" : "Active"}</span></td>
+                <td className="text-right">{protectedAccount ?
+                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"><LockKeyhole size={14} /> Protected</span> :
+                  <Button variant="outline" className="bg-card" aria-label={"Edit access for " + account.email} onClick={() => setEditing(account)}>
+                    <Pencil /> Edit
+                  </Button>}
+                </td>
+              </tr>;
+            })}</tbody>
+          </table>}
+        <footer className={css.pager}>
+          <Button variant="outline" disabled={!before}
+            onClick={() => { setCursors(cursors.slice(0,-1)); setNotice(""); }}>Previous</Button>
+          <span>Page {cursors.length + 1}</span>
+          <Button variant="outline" disabled={!page.more || !page.accounts.length}
+            onClick={() => { setCursors([...cursors, page.accounts[page.accounts.length - 1].id]); setNotice(""); }}>Next</Button>
+        </footer>
+        {editing && <AccessEditor actor={actor} account={editing} options={page.permissions}
+          reload={reload} close={() => setEditing(undefined)} />}
+      </>}
     </section>
   </>;
 }
 
-function AccessRow({ actor, account, options, reload }: {
-  actor: string; account: Account; options: Permission[]; reload: (message?: string) => void;
+function AccessEditor({ actor, account, options, reload, close }: {
+  actor: string; account: Account; options: Permission[]; reload: (message?: string) => void; close: () => void;
 }) {
   const [draft, setDraft] = useState(account);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const changed = draft.role !== account.role || draft.suspended !== account.suspended ||
     options.some(key => draft.permissions.includes(key) !== account.permissions.includes(key));
-  const identity = <span className="min-w-0 break-all font-medium">{account.email}</span>;
-  if (account.role === "superadmin") return <div className="flex justify-between gap-3 border-b p-5 text-sm">{identity}<span>Superadmin · Protected</span></div>;
 
   async function save() {
     setSaving(true);
@@ -104,16 +130,16 @@ function AccessRow({ actor, account, options, reload }: {
     }
   }
 
-  return <details className="border-b p-5 text-sm">
-    <summary className="cursor-pointer">
-      {identity}
-      <span className="ml-3 inline-block rounded-full bg-muted px-3 py-1 capitalize">{account.role}</span>
-      {account.suspended && <span className="ml-2 text-destructive">Suspended</span>}
-    </summary>
-    <fieldset className="mt-4 space-y-4 rounded-xl bg-muted/40 p-4" disabled={saving}>
+  return <Sheet open onOpenChange={open => { if (!open && !saving) close(); }}>
+    <SheetContent showCloseButton={!saving} className={css.sheet + " gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-lg"}>
+    <SheetHeader className="border-b p-5 pr-12">
+      <SheetTitle className="text-xl font-bold">Edit access</SheetTitle>
+      <SheetDescription className="break-all">{account.email}</SheetDescription>
+    </SheetHeader>
+    <fieldset className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5 [&_input]:size-4" disabled={saving}>
       <legend className="sr-only">Access for {account.email}</legend>
       <label className="flex items-center gap-3">Role
-        <select className="rounded-md border bg-background p-2" value={draft.role} onChange={event => {
+        <select className={css.select} value={draft.role} onChange={event => {
           const role = event.target.value === "admin" ? "admin" : "user";
           setDraft({ ...draft, role, permissions: role === "user" ? [] : account.role === "admin" ? account.permissions : [] });
         }}>
@@ -123,10 +149,11 @@ function AccessRow({ actor, account, options, reload }: {
       {draft.role === "admin" && <>
         <p className="font-semibold">Content library</p>
         <p className="text-muted-foreground">Editors can create, publish, move to Trash and restore items in selected collections.</p>
-        {["content", "other"].map(section => <div key={section} className="grid gap-3 border-t pt-3 md:grid-cols-2">
+        {["content", "other"].map(section => <div key={section} className="grid gap-3 border-t pt-3 sm:grid-cols-2">
+          {section === "other" && <p className="font-semibold sm:col-span-2">Accounts and reports</p>}
           {options.filter(key => (section === "content") === (key === "content" || key in collectionNames)).map(key => {
             const inherited = key in collectionNames && draft.permissions.includes("content");
-            return <label key={key} className={"flex items-center gap-2 " + (key === "content" ? "md:col-span-2 font-medium" : "")}>
+            return <label key={key} className={"flex items-center gap-2 " + (key === "content" || section === "other" ? "sm:col-span-2 font-medium" : "")}>
               <input type="checkbox" checked={inherited || draft.permissions.includes(key)} disabled={inherited}
                 onChange={event => {
                   const retained = draft.permissions.filter(p => p !== key && !(key === "content" && p in collectionNames));
@@ -141,12 +168,17 @@ function AccessRow({ actor, account, options, reload }: {
         <input type="checkbox" checked={draft.suspended} onChange={event => setDraft({ ...draft, suspended: event.target.checked })} />
         Suspend sign-in
       </label>
-      {failed && <p role="alert">Unable to save. The account may have changed. <button onClick={() => reload()} className="underline">Reload accounts</button></p>}
-      <div className="flex items-center gap-4">
-        <button className="rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground disabled:opacity-40"
-          disabled={!changed} onClick={save}>{saving ? "Saving…" : "Save access"}</button>
-        <button onClick={() => { setDraft(account); setFailed(false); }}>Reset</button>
-      </div>
     </fieldset>
-  </details>;
+    <footer className="space-y-4 border-t p-5">
+      {failed && <p role="alert">Unable to save. The account may have changed. <button onClick={() => reload()} className="underline">Reload accounts</button></p>}
+      <p className="text-muted-foreground">Saving changes signs this account out on every device.</p>
+      <div className="flex justify-end gap-2">
+        <Button variant="ghost" className="mr-auto" disabled={saving || !changed}
+          onClick={() => { setDraft(account); setFailed(false); }}>Reset</Button>
+        <Button variant="outline" disabled={saving} onClick={close}>Cancel</Button>
+        <Button disabled={saving || !changed} onClick={save}>{saving ? "Saving…" : "Save access"}</Button>
+      </div>
+    </footer>
+    </SheetContent>
+  </Sheet>;
 }

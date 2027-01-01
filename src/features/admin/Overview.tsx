@@ -1,125 +1,129 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowUpRight, BookOpen, ChevronRight, CodeXml, Layers3, ShieldCheck, Users } from "lucide-react";
-import { useAuth, type User } from "@/shared/context/AuthContext";
-import { accountRequest } from "@/shared/context/LearningContext";
-import { adminNavigation } from "./navigation";
-
-type Metric = { Metric: string; Total: string | number };
-type Collection = { Collection: string; Total: string | number; Published: string | number };
-type Event = { Actor: number | null; Action: string; Time: string; Target: string; Type: string };
-type Summary = { metrics: Metric[]; content: Collection[]; events: Event[] };
-
-function eventTitle(action: string) {
-  if (action === "bootstrap.superadmin") return "Superadmin activated";
-  if (action.startsWith("access.")) {
-    const [,role,state] = action.split(".");
-    return state.startsWith("suspended") ? "Account suspended" : role === "admin" ? "Admin access updated" : "User access updated";
-  }
-  return { insert: "Created", update: "Updated", delete: "Deleted", trash: "Moved to Trash", restore: "Restored as draft" }[action] ?? action;
-}
+import { useState } from "react";
+import { ArrowRight, BadgeCheck, BookOpenCheck, BookOpen, CircleHelp, CodeXml, FileText,
+  FolderOpen, GraduationCap, IndianRupee, Library, MessagesSquare, RefreshCw, Send, UserCog, Users } from "lucide-react";
+import { useAuth, type Collection, type User } from "@/shared/context/AuthContext";
+import { Button } from "@/shared/ui/button";
+import { adminNavigation, collectionNames, permittedCollections } from "./navigation";
+import { currency, metric, Metrics, number, ReportState, useReport, type Metric, type Stats } from "./reports";
+import { AuditLog } from "./AuditLog";
+import { UserDirectory } from "./UserDirectory";
+import { Billing } from "./Billing";
+import { Learning, Lessons } from "./Learning";
+import css from "./admin.module.css";
+import styles from "./overview.module.css";
 
 export function Overview() {
   const { user } = useAuth();
-  return user ? <Workspace key={user.id} user={user} /> : null;
+  const [revision, setRevision] = useState(0);
+  if (!user) return null;
+  const links = adminNavigation(user).slice(1);
+  const owner = user.role === "superadmin";
+  const primary = owner ? links[0] : links.find(link => link.href === "/content") ?? links[0];
+  const Action = owner ? UserCog : primary?.icon ?? FolderOpen;
+
+  return <>
+    <div className={css.heading}>
+      <h1>{owner ? "Platform overview" : "Admin overview"}</h1>
+      {primary && <div className="flex items-center gap-2">
+        <Button variant="outline" className="h-[39px] bg-card px-3" aria-label="Refresh overview" title="Refresh overview"
+          onClick={() => setRevision(v => v + 1)}><RefreshCw key={revision} className={revision ? styles.refresh : ""} />
+          <span className="hidden xl:inline">Refresh</span>
+        </Button>
+        <Link className={css.action} href={primary.href}>
+          <Action size={17} />{owner ? "Manage access" : primary.href === "/content" ? "Open library" : "View " + primary.label.toLowerCase()}
+        </Link>
+      </div>}
+    </div>
+    {links.length ? <Workspace key={revision} user={user} /> :
+      <section className={css.panel + " p-6"}>
+        <h2 className="text-lg font-semibold">No permissions assigned</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Ask a superadmin to give you access to the collections or reports you need.</p>
+      </section>}
+  </>;
 }
 
 function Workspace({ user }: { user: User }) {
-  const [summary, setSummary] = useState<Summary>();
-  const [failed, setFailed] = useState(false);
-  const [retry, setRetry] = useState(0);
   const owner = user.role === "superadmin";
-  const links = adminNavigation(user).slice(1);
-  const analytics = links.some(item => item.href === "/analytics");
-  const content = links.some(item => item.href === "/content");
-  const action = links[0];
-  useEffect(() => {
-    let active = true;
-    const account = String(user.id);
-    Promise.all([
-      analytics ? accountRequest<Metric[]>(account, "/admin/analytics") : [],
-      content ? accountRequest<Collection[]>(account, "/admin/content") : [],
-      owner ? accountRequest<Event[]>(account, "/admin/audit") : [],
-    ]).then(([metrics, content, events]) => {
-      if (active) setSummary({ metrics, content, events });
-    }).catch(() => { if (active) setFailed(true); });
-    return () => { active = false; };
-  }, [analytics, content, owner, retry, user.id]);
-
-  const total = (label: string) => summary?.metrics.find(row => row.Metric === label)?.Total;
-  const stats = [
-    { label: "Accounts", value: total("Accounts"), icon: Users, color: "bg-teal-500/10 text-teal-700 dark:text-teal-300" },
-    { label: "Lessons completed", value: total("Completed lessons"), icon: BookOpen, color: "bg-sky-500/10 text-sky-700 dark:text-sky-300" },
-    { label: "Practice runs", value: total("Practice runs"), icon: CodeXml, color: "bg-violet-500/10 text-violet-700 dark:text-violet-300" },
-    { label: "Submissions", value: total("Practice submissions"), icon: Layers3, color: "bg-amber-500/10 text-amber-700 dark:text-amber-300" },
-  ];
-
+  const analytics = owner || user.permissions.includes("analytics");
+  const billing = owner || user.permissions.includes("billing");
+  const users = user.permissions.includes("users");
+  const collections = permittedCollections(user);
+  const hasContent = collections.length > 0;
+  const activity = useReport<Metric[]>(analytics ? "/admin/analytics" : null);
+  const revenue = useReport<Stats>(analytics && billing ? "/payments/admin/stats" : null);
+  const total = (label: string) => number(metric(activity.data, label));
   return <>
-    <section className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-teal-950 to-teal-700 p-6 text-white sm:p-8">
-      <svg aria-hidden="true" viewBox="0 0 320 220" className="absolute inset-y-0 right-0 -z-10 hidden h-full max-w-[40%] sm:block">
-        {[90,60,30,0].map((offset,i) => <path key={offset} transform={`translate(0 ${offset})`}
-          d="M45 65 165 9 285 65 165 121Z" fill="#5eead4" fillOpacity={0.04 + i * .06}
-          stroke="#99f6e4" strokeOpacity={.2 + i * .13} strokeWidth="1.5" />)}
-        <circle cx="165" cy="65" r="7" fill="#ccfbf1" />
-      </svg>
-      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.16em] text-teal-200">
-        <ShieldCheck size={16} />{owner ? "Superadmin" : "Admin"}
-      </p>
-      <h1 className="mt-3 break-words text-3xl font-bold tracking-tight sm:max-w-[65%] sm:text-4xl">
-        Welcome back{user.name?.trim() ? ", " + user.name.trim().split(/\s+/)[0] : ""}
-      </h1>
-      {action ? <Link href={action.href} className="mt-6 inline-flex items-center gap-3 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-teal-950 hover:bg-teal-50">
-        {owner ? "Manage access" : action.label}<ArrowUpRight size={16} /></Link>
-        : <p className="mt-4 text-sm">Ask a superadmin to assign permissions.</p>}
-    </section>
-    {failed ? <p role="alert" className="rounded-xl border bg-card p-5">Couldn’t load the overview. <button
-      onClick={() => { setFailed(false); setRetry(retry + 1); }} className="underline">Try again</button></p>
-      : !summary ? <div className="h-32 animate-pulse rounded-2xl bg-muted" role="status"><span className="sr-only">Loading overview</span></div>
-      : <>
-        {analytics && <section aria-label="Activity totals" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-          {stats.map(({label,value,icon:Icon,color}) => <div key={label} className="rounded-2xl border bg-card p-4 shadow-xs sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm font-medium text-muted-foreground">{label}</span>
-              <span className={"rounded-xl p-2 " + color}><Icon size={18} /></span>
-            </div>
-            <p className="mt-2 text-3xl font-bold tracking-tight tabular-nums">{value == null ? "—" : Number(value).toLocaleString()}</p>
-          </div>)}
-        </section>}
-        <div className="grid gap-5 xl:grid-cols-2">
-          {content && <section className="rounded-2xl border bg-card p-5 sm:p-6">
-            <div className="mb-5 flex items-center justify-between gap-3">
-              <h2 className="text-lg font-semibold">Published content</h2>
-              <Link className="text-sm font-medium hover:underline" href="/content">View library ↗</Link>
-            </div>
-            <div className="space-y-4">{summary.content.map(row => <div key={row.Collection} className="grid grid-cols-[5.5rem_1fr_auto] items-center gap-3 text-sm">
-              <span>{row.Collection}</span>
-              <div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-gradient-to-r from-teal-600 to-teal-400"
-                style={{width: (Number(row.Published) / (Number(row.Total) || 1)) * 100 + "%"}} /></div>
-              <span className="min-w-16 text-right tabular-nums">{row.Published} <span className="text-muted-foreground">/ {row.Total}</span></span>
-            </div>)}</div>
-          </section>}
-          {owner && <section className="min-w-0 rounded-2xl border bg-card p-5 sm:p-6">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 className="text-lg font-semibold">Recent changes</h2>
-              <Link className="text-sm font-medium hover:underline" href="/superadmin/audit">Audit log ↗</Link>
-            </div>
-            {!summary.events.length && <p className="py-5 text-sm text-muted-foreground">No changes recorded yet.</p>}
-            <ul className="divide-y">{summary.events.slice(0,5).map((event,index) => <li key={index} className="flex gap-3 py-4">
-              <ShieldCheck size={18} className="mt-0.5 shrink-0 text-teal-600 dark:text-teal-300" />
-              <div className="min-w-0 text-sm">
-                <p className="font-medium">{eventTitle(event.Action)}</p>
-                <p className="mt-1 break-words text-xs text-muted-foreground">{event.Type} #{event.Target} · {new Date(event.Time).toLocaleString()}</p>
-              </div>
-            </li>)}</ul>
-          </section>}
-          {!owner && !!links.length && <section className="rounded-2xl border bg-card p-5">
-            <h2 className="mb-3 text-lg font-semibold">Admin tools</h2>
-            {links.map(({href,label,icon:Icon}) => <Link key={href} href={href} className="flex items-center gap-3 rounded-xl p-3 text-sm font-medium hover:bg-muted">
-              <Icon size={18}/>{label}<ChevronRight size={16} className="ml-auto"/></Link>)}
-          </section>}
-        </div>
-      </>}
+    {analytics && <>
+      <Metrics title="Platform totals" stats={[
+        {label: "Total accounts", value: total("Accounts"), icon: Users},
+        {label: "Active subscriptions", value: total("Active subscriptions"), icon: BadgeCheck},
+        {label: "Lessons completed", value: total("Completed lessons"), icon: BookOpenCheck},
+        billing ? {label: "Revenue this month", value: revenue.data ? currency.format(revenue.data.this_month_revenue_inr) : "—", icon: IndianRupee}
+          : {label: "Practice submissions", value: total("Practice submissions"), icon: Send},
+      ]} />
+      {activity.failed && <ReportState report={activity} label="platform totals" />}
+      {revenue.failed && <ReportState report={revenue} label="monthly revenue" />}
+    </>}
+    {(hasContent || analytics) && <div className={collections.length >= 5 && analytics ? styles.columns : "space-y-5"}>
+      {hasContent && <Publishing collections={collections} owner={owner} />}
+      {analytics && <Learning compact={collections.length >= 5} />}
+    </div>}
+    {owner ? <AuditLog preview /> : <>
+      {users && <UserDirectory preview />}
+      {billing && !analytics && <Billing preview />}
+      {analytics && !hasContent && <Lessons />}
+    </>}
   </>;
+}
+
+type Summary = { Collection: string; Total: string | number; Published: string | number };
+const icons = { resources: Library, courses: GraduationCap, lessons: BookOpen, problems: CodeXml,
+  articles: FileText, interviews: MessagesSquare, quizzes: CircleHelp };
+
+function Publishing({ collections, owner }: { collections: Collection[]; owner: boolean }) {
+  const report = useReport<Summary[]>("/admin/content");
+  const rows = collections.flatMap(key => {
+    const item = report.data?.find(row => row.Collection.toLowerCase() === key);
+    return item ? [{key, total: Number(item.Total), published: Number(item.Published)}] : [];
+  }).sort((a, b) => b.total - a.total);
+  const max = rows[0]?.total || 1;
+  const draftCount = rows.reduce((sum, row) => sum + row.total - row.published, 0);
+  return <section className={css.panel}>
+    <div className={css.panelHead}>
+      <h2>Content library</h2>
+      {owner ? <Link href="/content" className={css.more}>View library <ArrowRight size={15} /></Link>
+        : report.data && <span className="text-sm text-muted-foreground">{number(draftCount)} {draftCount === 1 ? "draft" : "drafts"}</span>}
+    </div>
+    <ReportState report={report} label="content totals" />
+    {report.data && (!rows.length ? <p className="px-6 pb-6 text-sm text-muted-foreground">No collections to show.</p> :
+      <div className={styles.publishing}>
+        <div className={styles.collectionHead}>
+          <span>Collection</span>
+          <span><i />Published</span>
+          <span><i />Drafts</span>
+        </div>
+        {rows.map(({key, total, published}) => {
+          const Icon = icons[key];
+          const drafts = total - published;
+          const url = "/content?collection=" + key;
+          return <div key={key} className={styles.collection}>
+            <Link className={styles.collectionName} href={url}>
+              <Icon size={16} />{collectionNames[key]}
+            </Link>
+            <div aria-hidden className={styles.track}>
+              <span style={{width: published / max * 100 + "%"}} />
+              <span style={{width: drafts / max * 100 + "%"}} />
+            </div>
+            <Link href={url + "&status=Published"} aria-label={number(published) + " published " + key}>{number(published)}</Link>
+            <Link href={url + "&status=Drafts"} aria-label={number(drafts) + " draft " + key}>{number(drafts)}</Link>
+            <Link className={css.more + " " + styles.review} href={drafts ? url + "&status=Drafts" : url}>
+              {drafts ? "Review drafts" : "View items"} <ArrowRight size={14} />
+            </Link>
+          </div>;
+        })}
+      </div>)}
+  </section>;
 }

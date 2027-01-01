@@ -6,6 +6,7 @@ import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/shared/ui/sheet";
 import { Textarea } from "@/shared/ui/textarea";
+import css from "./admin.module.css";
 
 type Choice = string | { value: string; label: string };
 type Field = {
@@ -134,7 +135,7 @@ export function ContentEditor({ account, endpoint, singular, library, item, clos
   }
 
   return <Sheet open onOpenChange={open => { if (!open && !busy) close(); }}>
-    <SheetContent className="gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-xl" showCloseButton={!busy}>
+    <SheetContent className={css.sheet + " gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-xl"} showCloseButton={!busy}>
       <SheetHeader className="border-b p-5 pr-12">
         <SheetTitle className="text-xl font-bold">{restore ? "Restore " : item ? "Edit " : "Add "}{singular}</SheetTitle>
         <SheetDescription>{restore ? "Restored items stay private until published." :

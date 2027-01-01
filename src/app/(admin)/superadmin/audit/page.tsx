@@ -1,5 +1,5 @@
-import { AccountTable } from "@/shared/components/AccountTable";
+import { AuditLog } from "@/features/admin/AuditLog";
 
 export default function Page() {
-  return <AccountTable title="Last 100 administrative changes" path="/admin/audit" />;
+  return <AuditLog />;
 }

@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Pencil, Plus, Search, Trash2, Undo2 } from "lucide-react";
+import { ArrowUpRight, Pencil, Plus, Trash2, Undo2 } from "lucide-react";
 import { useAuth, type Collection } from "@/shared/context/AuthContext";
 import { accountRequest } from "@/shared/context/LearningContext";
 import { Button } from "@/shared/ui/button";
-import { Input } from "@/shared/ui/input";
+import { SearchField } from "./reports";
+import css from "./admin.module.css";
 import { collectionNames, permittedCollections } from "./navigation";
 import { ContentEditor, type Library, type Item } from "./ContentEditor";
 
@@ -20,37 +22,40 @@ type Filter = typeof filters[number];
 
 export function ContentLibrary() {
   const { user } = useAuth();
-  const [selected, setSelected] = useState<Collection>();
+  const params = useSearchParams();
   if (!user) return null;
   const allowed = permittedCollections(user);
   if (!allowed.length) return <p>Content access required.</p>;
-  const current = selected && allowed.includes(selected) ? selected : allowed[0];
+  const current = allowed.find(key => key === params.get("collection")) ?? allowed[0];
+  const filter = filters.find(label => label === params.get("status")) ?? "All";
 
   return <>
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <h1 className="text-2xl font-bold tracking-tight">Content library</h1>
-      <Link href={publicPaths[current]} target="_blank" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">
+    <div className={css.heading}>
+      <h1>Content library</h1>
+      <Link href={publicPaths[current]} target="_blank" className={css.more}>
         View on site <ArrowUpRight size={15} />
       </Link>
     </div>
-    <nav aria-label="Content collections" className="flex flex-wrap gap-1 border-b pb-3">
-      {allowed.map(key => <button key={key} aria-pressed={current === key} onClick={() => setSelected(key)}
-        className={"rounded-lg px-3 py-2 text-sm font-medium " + (key === current
-          ? "bg-teal-600/10 text-teal-800 dark:text-teal-300" : "text-muted-foreground hover:bg-muted")}>
+    <nav aria-label="Content collections" className="flex flex-wrap gap-x-4 gap-y-1 border-b sm:gap-x-6">
+      {allowed.map(key => <Link key={key} aria-current={current === key ? "page" : undefined} href={"/content?collection=" + key}
+        className={"border-b-2 py-2 text-sm font-semibold " + (key === current
+          ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground")}>
         {collectionNames[key]}
-      </button>)}
+      </Link>)}
     </nav>
-    <CollectionView key={user.id + current} account={String(user.id)} name={current} />
+    <CollectionView key={user.id + current} account={String(user.id)} name={current} filter={filter} />
   </>;
 }
 
-function CollectionView({ account, name }: { account: string; name: Collection }) {
+function CollectionView({ account, name, filter }: { account: string; name: Collection; filter: Filter }) {
   const [library, setLibrary] = useState<Library>();
   const [failed, setFailed] = useState(false);
   const [revision, setRevision] = useState(0);
   const [editing, setEditing] = useState<Item | "new" | null>(null);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<Filter>("All");
+  function setFilter(next: Filter) {
+    window.history.replaceState(null, "", "/content?collection=" + name + "&status=" + next);
+  }
   const [page, setPage] = useState(0);
   const [notice, setNotice] = useState("");
   const endpoint = "/admin/content/" + name;
@@ -89,39 +94,35 @@ function CollectionView({ account, name }: { account: string; name: Collection }
   const start = current * pageSize;
   const trash = filter === "Trash";
 
-  return <section className="overflow-hidden rounded-2xl border bg-card" aria-labelledby="collection-heading">
-    <header className="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-6">
-      <h2 id="collection-heading" className="text-xl font-semibold">{collectionNames[name]}</h2>
+  return <section className={css.panel} aria-labelledby="collection-heading">
+    <header className={css.panelHead}>
+      <h2 id="collection-heading">{collectionNames[name]}</h2>
       <Button size="lg" disabled={!library} onClick={() => setEditing("new")}><Plus /> Add {singular}</Button>
     </header>
     {notice && <p role="status" className="mx-5 mb-4 break-words rounded-lg bg-teal-500/10 p-3 text-sm sm:mx-6">{notice}</p>}
     {failed ? <p role="alert" className="px-6 pb-6">Couldn’t load content. <button className="underline" onClick={() => refresh()}>Retry</button></p>
       : !library ? <p role="status" className="px-6 pb-6 text-sm text-muted-foreground">Loading…</p>
       : <>
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex flex-wrap gap-1">
-            {filters.map(label => <Button key={label} variant={filter === label ? "secondary" : "ghost"} size="sm"
+            {filters.map(label => <Button key={label} variant="ghost" size="sm" className="h-9 text-muted-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground"
               aria-pressed={filter === label} onClick={() => { setPage(0); setFilter(label); setNotice(""); }}>
               {label === "Trash" && <Trash2 />}{label} {counts[label]}
             </Button>)}
           </div>
-          <div className="relative w-full sm:max-w-xs">
-            <Search size={16} className="absolute top-2.5 left-3 text-muted-foreground" />
-            <Input type="search" aria-label={"Search " + name} placeholder={"Search " + name}
-              className="h-9 pl-9" value={search} onChange={e => { setSearch(e.target.value); setPage(0); }} />
-          </div>
+          <SearchField label={"Search " + name} value={search} onChange={value => { setSearch(value); setPage(0); }} />
         </div>
         {!matches.length && <p className="border-t p-6 text-sm">{query ? "No matches found." : trash ? "Trash is empty." : "No items here yet."}</p>}
         <ul>
           {matches.slice(start, start + pageSize).map(item =>
-            <li key={item.id} className="flex items-center gap-3 border-t px-4 py-3 text-sm sm:gap-5 sm:px-6">
+            <li key={item.id} className="flex items-center gap-3 border-t px-4 py-3 text-sm hover:bg-muted/50 sm:gap-5 sm:px-6">
               <div className="min-w-0 flex-1">
-                <span className="block truncate font-semibold" title={item.title}>{item.title}</span>
+                <span className="line-clamp-2 font-semibold [overflow-wrap:anywhere] sm:block sm:truncate" title={item.title}>{item.title}</span>
                 <p className="mt-0.5 truncate text-xs text-muted-foreground">{item.subtitle}</p>
               </div>
               {trash ? <span className="text-xs text-muted-foreground">{new Date(item.deletedAt!).toLocaleDateString()}</span>
-                : <span className={"rounded-full px-2 py-1 text-xs font-medium " + (item.published
-                  ? "bg-teal-500/10 text-teal-800 dark:text-teal-300" : "bg-muted text-muted-foreground")}>
+                : <span className={"flex items-center gap-1.5 text-xs font-medium before:size-2 before:rounded-full " + (item.published
+                  ? "before:bg-[var(--published)]" : "before:bg-[var(--draft)]")}>
                   {item.published ? "Published" : "Draft"}
                 </span>}
               <Button variant="outline" aria-label={(trash ? "Restore " : "Edit ") + item.title} onClick={() => setEditing(item)}>
