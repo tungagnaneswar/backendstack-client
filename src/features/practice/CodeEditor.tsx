@@ -12,7 +12,7 @@ type Props = {
 };
 
 const editorTheme = EditorView.theme({
-  "&": { height: "clamp(300px, 43vh, 620px)", backgroundColor: "#101e29" },
+  "&": { height: "var(--editor-height, clamp(230px, 39svh, 580px))", backgroundColor: "#101e29" },
   ".cm-scroller": { fontFamily: "var(--font-mono)", fontSize: "14px", lineHeight: "1.75", overflow: "auto" },
   ".cm-content": { padding: "16px 0" },
   ".cm-line": { paddingLeft: "12px" },
@@ -39,5 +39,5 @@ export function CodeEditor({ initial, isSql, onChange }: Props) {
     });
     return () => editor.destroy();
   }, [initial, isSql, onChange]);
-  return <div ref={container} className="practice-editor" />;
+  return <div ref={container} className="practice-editor min-h-0 flex-1" />;
 }

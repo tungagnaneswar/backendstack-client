@@ -31,7 +31,7 @@ function createStore(account: string | null, checking: boolean) {
   }
 
   // Serialize changes so rapid toggles observe the previous committed state.
-  function sync(change?: (data: Data) => Promise<unknown>) {
+  function sync(change?: (data: Data) => Promise<unknown>, refresh = true) {
     if (!account) return;
     const id = account;
     outstanding++;
@@ -39,6 +39,7 @@ function createStore(account: string | null, checking: boolean) {
     queue = queue.then(async () => {
       try {
         if (change) await change(snapshot.data);
+        if (!refresh && snapshot.loaded && !snapshot.error) return;
         const data = await accountRequest<Data>(id, "");
         update({ data, loaded: true, error: "" });
       } catch {
@@ -67,8 +68,12 @@ function createStore(account: string | null, checking: boolean) {
       if (account) sync(data => accountRequest(account, "/lists/" + list + "/" + encodeURIComponent(id),
         "PUT", { saved: value ?? !data[list].includes(id) }));
     },
-    attempt(problem: string, report: unknown) {
-      if (account) sync(() => accountRequest(account, "/attempts/" + encodeURIComponent(problem), "POST", report));
+    attempt(problem: string, report: { requestId: string; revision: number; mode: "run" | "submit";
+      duration: number; statuses: string[]; interruption?: string }) {
+      // Only a passing submission can add a solve. Other attempts are write-only.
+      const canSolve = report.mode === "submit" && !report.interruption && report.statuses.length > 0
+        && report.statuses.every(status => status === "passed");
+      if (account) sync(() => accountRequest(account, "/attempts/" + encodeURIComponent(problem), "POST", report), canSolve);
     },
     theme(darkMode: boolean) {
       if (account) sync(() => accountRequest(account, "/theme", "PUT", { darkMode }));

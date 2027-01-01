@@ -37,7 +37,7 @@ export function ProblemDescription({ problem }: { problem: ProblemDetails }) {
         </ul>
       </section>
 
-      <section id="problem-hints" className="scroll-mt-28">
+      <section id="problem-hints" className="scroll-mt-32 lg:scroll-mt-20">
         <h2 className="mb-2 text-base font-semibold">Hints</h2>
         <div className="divide-y rounded-xl border">
           {problem.hints.map((hint, index) => (

@@ -17,6 +17,7 @@ export function useDraft(account: string | null, id: string, starter: string) {
     const path = "/drafts/" + encodeURIComponent(id);
     let active = true;
     let version = 0;
+    let saved: string | undefined;
     let pending: string | undefined;
     let saving = false;
     let conflict = false;
@@ -28,15 +29,22 @@ export function useDraft(account: string | null, id: string, starter: string) {
       if (!account || saving || conflict || pending === undefined) return;
       const code = pending;
       pending = undefined;
+      if (code === saved) {
+        status(version ? "Saved to your account" : "Drafts save to your account");
+        return;
+      }
       saving = true;
       try {
         const result = await accountRequest<Draft>(account, path, "PUT", { version, code });
         version = result.version;
+        saved = code;
         saving = false;
         if (pending !== undefined) void flush();
         else status("Saved to your account");
       } catch (error) {
         saving = false;
+        // A lost response may still have committed the write.
+        saved = undefined;
         pending ??= code;
         conflict = isAxiosError(error) && error.response?.status === 409;
         status(conflict ? "Draft changed elsewhere. Copy your code before reloading."
@@ -66,7 +74,8 @@ export function useDraft(account: string | null, id: string, starter: string) {
         const draft = account ? await accountRequest<Draft>(account, path) : { code: guest, version: 0 };
         if (!active) return;
         version = draft.version;
-        setReady({ initial: draft.code ?? starter, save, guest: account && !version ? guest : null });
+        saved = draft.code ?? starter;
+        setReady({ initial: saved, save, guest: account && !version ? guest : null });
         status(account ? (version ? "Saved to your account" : "Drafts save to your account") : "Drafts stay on this browser");
       } catch {
         status("Unable to load your draft.");

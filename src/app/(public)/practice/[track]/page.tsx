@@ -19,6 +19,7 @@ export async function generateMetadata(props: Props) {
 }
 
 export default async function Page(props: Props) {
-  const [track, problems, tracks] = await Promise.all([getTrack(props), getProblems(), getTracks()]);
+  const { track: slug } = await props.params;
+  const [track, problems, tracks] = await Promise.all([getTrack(props), getProblems(slug), getTracks()]);
   return <Practice key={track.slug} track={track.slug} problems={problems} tracks={tracks} />;
 }

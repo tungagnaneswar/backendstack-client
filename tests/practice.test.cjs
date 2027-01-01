@@ -2,7 +2,18 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { problems, matches, companies, levels } = require("../src/features/practice/problems.ts");
 const { tracks } = require("../src/features/practice/tracks.ts");
+const { problemProgress } = require("../src/features/practice/catalog.ts");
 const { availableTracks } = require("../src/data/content/courses/curriculum.ts");
+
+test("progress filters distinguish retry, passing tests, synced marks and framework review", () => {
+  const coding = { track: "java" };
+  assert.equal(problemProgress(coding, undefined, false).group, "To do");
+  assert.deepEqual(problemProgress(coding, undefined, true), { group: "Done", label: "Marked complete" });
+  assert.deepEqual(problemProgress(coding, "passed", false), { group: "Done", label: "Tests passed" });
+  assert.equal(problemProgress(coding, "retry", true).group, "Retry");
+  assert.equal(problemProgress({ track: "hibernate" }, undefined, true).label, "Self-reviewed");
+  assert.equal(problemProgress({ track: "spring-boot" }, "passed", false).group, "To do");
+});
 
 test("practice tracks have complete exercises, resources and distinct progress keys", () => {
   const lessons = new Set(availableTracks.flatMap(t => t.lessons.map(l => "/courses/" + t.slug + "/" + l.slug)));

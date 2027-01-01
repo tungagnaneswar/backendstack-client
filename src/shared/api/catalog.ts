@@ -46,9 +46,11 @@ const segment = encodeURIComponent;
 export const getLesson = (course: string, slug: string) =>
   read<Course>("catalog/courses/" + segment(course) + "/" + segment(slug));
 export const getTracks = () => read<PracticeTrack[]>("catalog/tracks");
-export const getProblems = () => read<ProblemSummary[]>("catalog/practice");
+export const getProblems = (track?: string) =>
+  read<ProblemSummary[]>("catalog/practice" + (track ? "?track=" + segment(track) : ""));
 export const getProblem = (track: string, id: string) =>
-  read<{ problem: ProblemDetails; exercise: Exercise }>("catalog/practice/" + segment(track) + "/" + segment(id));
+  read<{ problem: ProblemDetails; exercise: Exercise; siblings?: Pick<ProblemSummary, "id" | "title">[] }>(
+    "catalog/practice/" + segment(track) + "/" + segment(id));
 export const getArticles = () => read<(ArticleSummary & Pick<Article, "author" | "publishedAt">)[]>("catalog/articles");
 export const getArticle = (slug: string) => read<Article>("catalog/articles/" + segment(slug));
 export const getResources = () => read<DeveloperResource[]>("catalog/resources");

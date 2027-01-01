@@ -1,8 +1,16 @@
 # Practice
 
-The server components read published content from `/api/catalog/practice` and `/api/catalog/practice/:track/:id`. Start with `Practice.tsx` for the searchable list. Each title opens
-`/practice/[track]/[problem]`. The route validates both segments and builds
-previous and next links from the catalog order.
+The searchable list in `Practice.tsx` reads published problems from `/api/catalog/practice`.
+Track pages add `?track=<slug>`. A problem page reads `/api/catalog/practice/:track/:id`.
+The response includes the exercise and an ordered `siblings` list of IDs and titles for that track.
+During a rolling deployment, the client falls back to a track request if the API omits this list.
+
+The progress filters combine local submissions with saved completion marks. A failed submission
+takes priority over an older completion mark. Start practice opens the first matching retry,
+then the first remaining exercise in catalog order. The desktop split view and the phone
+instructions switch keep the same editor mounted so drafts and test results survive view changes.
+The editor fills the available space until Run or Submit opens the results panel from below.
+Select **Test cases** to preview examples, collapse results or reopen the last result.
 
 | File | Responsibility |
 | --- | --- |
@@ -20,10 +28,11 @@ previous and next links from the catalog order.
 
 ## From the editor to a result
 
-1. **Run** selects the first two cases. **Submit** selects every case. Both use the current draft.
+1. **Run** selects the first two cases. **Submit** selects every case. In the editor, press Ctrl or Command with Enter to run. Add Shift to submit.
 2. A fresh worker loads Java or PostgreSQL. Editing the draft or leaving the problem cancels the attempt. Stop and the 45-second deadline also terminate the worker.
 3. The Java worker compiles a generated Main class. Each test emits a marked line with its name, status, expected value and actual value. Other output appears in the console. SQL creates fresh tables per fixture and compares rows in order, including the column count.
 4. Only a passing Submit automatically marks the problem solved. Learners can also maintain their own checklist. Signed-in learners save versioned drafts, personal solves and run or submit results through `/api/learning`. Guests keep their drafts and checklist on this browser. Account drafts never replace guest work automatically.
+5. The account queue refreshes progress after a passing submission. Runs and other submissions skip that read when the account snapshot is healthy. Draft saves skip unchanged code and keep the existing version check.
 
 ## Publish a problem
 
